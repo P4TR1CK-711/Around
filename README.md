@@ -1,73 +1,53 @@
-# AROUND – klickbarer Prototyp (HTML)
+# AROUND – klickbarer Prototyp (Handy-Web-App)
 
-Prototyp der App **AROUND** aus dem Kurs *Digital Entrepreneurship* (Case Study 3).
-Nachgebaut aus dem Figma-Entwurf, Seite „02 Prototyp“.
+Prototyp der App **AROUND** aus dem Kurs *Digital Entrepreneurship* (Case Study 3),
+nachgebaut aus unserem Figma-Entwurf. Man klickt sich **selbst** durch: eigenes Konto anlegen,
+eigene Kontakte hinzufügen, swipen, Angebote erstellen, zusagen, bewerten.
 
-**Die Geschichte:** Lena (36) ist Vertrauensperson. Sie swipt für ihren Papa Rolf (66) und
-ihre Oma Inge (86) passende Aktivitäten, kleine Jobs und Ehrenamt in der Nähe und schickt
-Rolf den Vorschlag per WhatsApp.
+Alles, was man eingibt, bleibt im Browser gespeichert. *Mein Konto → Alles zurücksetzen* startet neu.
 
-## Auf dem Handy benutzen (Hauptweg)
+## Auf dem Handy öffnen
 
-AROUND ist eine **Web-App**: Sie läuft im Handy-Browser und lässt sich wie eine echte App
-auf den Startbildschirm legen (eigenes Icon, Vollbild, läuft auch offline).
+Link: **https://p4tr1ck-711.github.io/Around/** (sobald GitHub Pages eingeschaltet ist)
 
-1. Link der App auf dem Handy öffnen (GitHub Pages, siehe unten).
-2. **iPhone (Safari):** Teilen-Knopf → *Zum Home-Bildschirm*.
-   **Android (Chrome):** Menü ⋮ → *App installieren* bzw. *Zum Startbildschirm hinzufügen*.
-3. AROUND startet ab dann vom Startbildschirm, ohne Browser-Leisten.
+Als App installieren: **iPhone (Safari)** Teilen → *Zum Home-Bildschirm* ·
+**Android (Chrome)** Menü ⋮ → *App installieren*. Dann startet AROUND mit eigenem Icon im Vollbild.
 
-**Link einrichten (einmalig, GitHub Pages):** Im Repo auf GitHub → *Settings* → *Pages* →
-bei *Branch* `main` und `/ (root)` wählen → *Save*. Nach 1–2 Minuten ist die App unter
-`https://<github-name>.github.io/around-prototyp/` erreichbar.
-(Bei privaten Repos geht Pages nur mit GitHub Pro, das es für Studierende kostenlos über das
-GitHub Student Developer Pack gibt. Sonst das Repo auf *public* stellen.)
+GitHub Pages einschalten (einmalig): Repo → *Settings* → *Pages* → Branch `main`, Ordner `/ (root)` → *Save*.
+Bei privaten Repos braucht Pages GitHub Pro (für Studierende kostenlos über das Student Pack), sonst Repo auf *Public* stellen.
 
 ## Am Laptop starten
 
-**Am einfachsten:** Doppelklick auf `index.html`. Die App öffnet sich im Browser.
+Doppelklick auf `index.html`, oder in Cursor mit der Erweiterung **Live Server**: Rechtsklick auf `index.html` → *Open with Live Server*.
 
-**In Cursor (mit automatischem Neuladen):**
-1. Ordner in Cursor öffnen (*File → Open Folder*).
-2. Erweiterung **Live Server** installieren (links bei *Extensions* suchen).
-3. Rechtsklick auf `index.html` → **Open with Live Server**.
+## Was man alles machen kann
 
-Am Laptop sieht man die App in einem Handy-Rahmen. Am Handy füllt sie den ganzen Bildschirm.
-
-## Was man schon klicken kann
-
-| Menüpunkt | Was passiert |
+| Bereich | Flows aus Figma |
 |---|---|
-| **Swipen** | Karte nach rechts ziehen (oder ✓) = passt, nach links (oder ✗) = eher nicht. Karte antippen oder ⓘ = Details. Pfeil oben rechts = Person wechseln (Rolf / Inge). Reiter Aktivitäten, Jobs, Ehrenamt. |
-| Vorschlag senden | Nach ✓: Kanal wählen (WhatsApp, SMS, Anruf), Nachricht, „Ich komme mit“. Danach Status-Seite mit Knopf *Demo: Rolf sagt zu*. |
-| **Erstellen** | Anbieter stellt einen Bingo-Abend ein. *Veröffentlichen* legt ihn als neue Karte beim Swipen für Oma Inge an. |
-| **Aktivitäten** | Offen / Zugesagt / Vorbei, mit Zusagen und Absagen. |
-| **Kontakte** | Oma Inge und Papa Rolf aufklappen, direkt für sie swipen. |
-| Profil-Knopf oben rechts | Mein Konto (Lena). |
-
-Hinweis: Alles ist ein Prototyp. Nach dem Neuladen der Seite ist alles wieder wie am Anfang.
+| **Start** | Willkommen, Konto erstellen, Code bestätigen (jeder Code geht), Anmelden, Rolle wählen |
+| **Für mich selbst** | Lesbarkeit (große Schrift, Kontraste), Über mich, Was passt zu dir, Interessen, Vertrauensperson |
+| **Für Angehörige** | Person anlegen oder einladen, Was traut sie sich zu, Was passt, Einverständnis. Oder Beispielkontakte (Papa Rolf, Oma Inge) laden |
+| **Swipen** | Für mich oder einen Kontakt, Reiter Aktivitäten / Jobs / Ehrenamt (Kinderseite bei Kindern). Rechts = merken bzw. vorschlagen, links = eher nicht, Tippen = Details mit Bewertungen |
+| **Vorschlag** | Per WhatsApp/SMS senden (Antwort kommt nach ein paar Sekunden als Benachrichtigung) oder „Ich rufe an“ mit Gesprächshilfe |
+| **Erstellen** | Als Privatperson, Verein oder Unternehmen. Vorschau, Anbieter-Prüfung, Preise. Nach der Prüfung erscheint das Angebot beim Swipen |
+| **Aktivitäten** | Offen / Zugesagt / Vorbei, Filter pro Person, Kalender, Erinnerung, „Wie war's?“, Rückblick |
+| **Kontakte** | Community, Kontakt-Details, bearbeiten, Partner & Treffpunkte vor Ort |
+| **Mein Konto** | Daten, Einstellungen, Datenschutz, Preise, Kommunen-Dashboard, Abmelden |
 
 ## Wo ändere ich was?
 
 | Datei | Inhalt |
 |---|---|
-| `js/data.js` | **Texte und Inhalte**: Personen, Angebote, Aktivitäten, Kontakte. Hier fängt man am besten an. |
+| `js/data.js` | **Inhalte**: alle Angebote, Interessen, Beispielkontakte, Partner. Hier fängt man an. |
 | `css/style.css` | **Aussehen**: Farben ganz oben (Orange `#F98E19`, Lila `#8469C7`, Aubergine `#33213F`). |
-| `js/app.js` | **Bildschirme und Klick-Logik**. Jeder Bildschirm ist eine Funktion (`bildschirmSwipen`, `bildschirmKontakte` …). |
-| `js/icons.js` | Icons |
-| `assets/img/` | Fotos, Logo und App-Icons. Neues Bild hier ablegen und in `data.js` den Dateinamen eintragen. |
-| `manifest.webmanifest` | Name, Farbe und Icon der installierten App. |
-| `sw.js` | Speichert die App für offline. **Nach Änderungen dort `VERSION` um 1 erhöhen**, sonst zeigt das Handy noch die alte Version. |
+| `js/screens-*.js` | Die Bildschirme, nach Bereich sortiert (Start, Swipen, Erstellen, Aktivitäten, Kontakte). |
+| `js/app.js` | Navigation: welche Adresse welchen Bildschirm zeigt. |
+| `js/store.js` | Speichern im Browser. |
+| `js/ui.js`, `js/icons.js` | Bausteine (Knöpfe, Chips, Meldungen) und Icons. |
+| `assets/img/` | Fotos, Logo, App-Icons. Fotos sind KI-generiert (Figma AI) für den Prototyp. |
+| `manifest.webmanifest`, `sw.js` | Installierbare App und Offline-Speicher. Neue Dateien in `sw.js` bei `DATEIEN` eintragen. |
 
 ## Stil
 
-- Schriften: Poppins SemiBold (Titel), Nunito Sans (Text), von Google Fonts
-- Orange = Hauptaktion, Auswahl, Zusagen · Lila = zweite Farbe (Kopfbereich, Reiter) · Ehrenamt = Verlauf Lila → Orange
-- Hintergrund `#F8F5F9`, kein Blau
-
-## Als Nächstes geplant
-
-Registrierung (Lena lädt Rolf ein), Sicht von Rolf (Nachricht, Zusagen, „Wie war's?“),
-Kalender, Vereinsansicht und Preise für Anbieter.
-
-Fotos: KI-generiert (Figma AI) für den Prototyp.
+Poppins SemiBold (Titel), Nunito Sans (Text) · Orange = Hauptaktion, Auswahl, Zusagen · Lila = zweite Farbe ·
+Ehrenamt = Verlauf Lila → Orange · Hintergrund `#F8F5F9` · kein Blau.
