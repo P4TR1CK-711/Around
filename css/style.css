@@ -1,0 +1,402 @@
+/* =========================================================
+   AROUND – Stil
+   Farben und Schriften stehen ganz oben als Variablen.
+   Ändert man hier eine Farbe, ändert sie sich überall.
+   ========================================================= */
+
+:root {
+  --orange: #F98E19;        /* Hauptaktion, Auswahl, Zusagen */
+  --orange-dunkel: #C9690A; /* Orange für Text */
+  --orange-hell: #FFF1E0;   /* Hintergrund für Hinweise */
+  --lila: #8469C7;          /* zweite Markenfarbe */
+  --lila-hell: #EFEAF8;
+  --aubergine: #33213F;     /* Text */
+  --grau: #7A6E85;          /* Nebentext */
+  --linie: #E6DFEA;
+  --hintergrund: #F8F5F9;
+  --weiss: #FFFFFF;
+
+  --radius: 18px;
+  --schatten: 0 6px 24px rgba(51, 33, 63, 0.08);
+
+  --titel: "Poppins", system-ui, sans-serif;
+  --text: "Nunito Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+body {
+  font-family: var(--text);
+  color: var(--aubergine);
+  background: #E9E2EE;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---------- Handy-Rahmen (nur am Laptop sichtbar) ---------- */
+.handy {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  max-height: 100vh;
+  background: var(--hintergrund);
+  border-radius: 44px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(51, 33, 63, 0.25), 0 0 0 10px #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Auf dem Handy (oder als installierte App): ganzer Bildschirm, kein Rahmen */
+@media (max-width: 500px), (display-mode: standalone) {
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { background: var(--hintergrund); align-items: stretch; }
+  .handy { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; box-shadow: none; }
+  .screen { padding-top: calc(env(safe-area-inset-top, 0px) + 20px); }
+  .menue { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
+  .swipe-kopf { height: calc(256px + env(safe-area-inset-top, 0px)); }
+  .fuer-wen { margin: 8px 0; }
+  .aktionen { margin-top: 10px; }
+  .toast { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Handy-Feinschliff: kein blauer Tipp-Rahmen, keine Text-Markierung beim Wischen */
+* { -webkit-tap-highlight-color: transparent; }
+button, .karte, .menue { -webkit-user-select: none; user-select: none; }
+.screen { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+input, textarea { font-size: 16px; } /* verhindert Zoomen auf dem iPhone */
+
+/* ---------- Bildschirme ---------- */
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 54px 24px 24px;
+  position: relative;
+  isolation: isolate;
+  animation: einblenden 0.25s ease;
+}
+.screen::-webkit-scrollbar { display: none; }
+
+@keyframes einblenden {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+h1 { font-family: var(--titel); font-weight: 600; font-size: 26px; line-height: 1.2; margin: 16px 0; }
+h2 { font-family: var(--titel); font-weight: 600; font-size: 22px; line-height: 1.25; }
+h3 { font-family: var(--titel); font-weight: 600; font-size: 16px; line-height: 1.3; }
+.klein { font-size: 13px; color: var(--grau); }
+
+/* ---------- Kopfzeile: Logo + Profil ---------- */
+.kopfzeile { display: flex; justify-content: space-between; align-items: center; }
+.logo {
+  background: var(--weiss);
+  border-radius: 12px;
+  padding: 6px 10px;
+  height: 52px;
+  display: flex; align-items: center;
+}
+.logo img { height: 40px; }
+.rund-knopf {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--weiss);
+  display: grid; place-items: center;
+  box-shadow: var(--schatten);
+}
+.rund-knopf svg { width: 22px; height: 22px; }
+
+/* ---------- Menüleiste unten ---------- */
+.menue {
+  display: flex;
+  justify-content: space-around;
+  background: var(--weiss);
+  border-top: 1px solid var(--linie);
+  padding: 10px 8px 22px;
+}
+.menue button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--grau);
+  min-width: 72px;
+}
+.menue .icon-wrap { padding: 4px 14px; border-radius: 14px; }
+.menue svg { width: 22px; height: 22px; }
+.menue button.aktiv { color: var(--orange-dunkel); font-weight: 700; }
+.menue button.aktiv .icon-wrap { background: var(--orange-hell); }
+
+/* ---------- Swipen ---------- */
+.swipe-kopf {
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 290px;
+  background: linear-gradient(160deg, var(--lila), #A48BDB);
+  border-radius: 0 0 32px 32px;
+  z-index: 0;
+}
+.swipe-inhalt { position: relative; z-index: 1; }
+.swipe-inhalt .logo { background: var(--weiss); }
+.fuer-wen { display: flex; align-items: center; gap: 12px; margin: 12px 0; color: #fff; }
+.fuer-wen img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+.fuer-wen .klein { color: rgba(255,255,255,0.85); }
+.fuer-wen h2 { color: #fff; font-size: 20px; }
+.fuer-wen .rund-knopf { margin-left: auto; }
+
+.reiter {
+  display: flex; background: var(--weiss); border-radius: 14px; padding: 4px; gap: 4px;
+}
+.reiter button {
+  flex: 1; padding: 10px 4px; border-radius: 10px; font-weight: 700; font-size: 14px;
+}
+.reiter button.aktiv { background: var(--lila); color: #fff; }
+.reiter.hell { background: transparent; border-bottom: 1px solid var(--linie); border-radius: 0; }
+.reiter.hell button.aktiv { background: var(--weiss); color: var(--orange-dunkel); box-shadow: var(--schatten); }
+
+.stapel { position: relative; height: 430px; margin-top: 12px; }
+.karte {
+  position: absolute; inset: 0;
+  background: var(--weiss);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 12px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.karte.hinten { transform: scale(0.95) translateY(12px); opacity: 0.6; pointer-events: none; }
+.karte.zieht { transition: none; cursor: grabbing; }
+.karte .foto { position: relative; height: 150px; border-radius: 12px; overflow: hidden; }
+.karte .foto img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.foto-zaehler {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(51,33,63,0.7); color: #fff; font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 12px;
+}
+.karte .text { padding: 10px 6px 0; }
+.karte h3 { font-size: 19px; margin: 8px 0; }
+.zeile { display: flex; align-items: center; gap: 6px; font-size: 14px; margin: 6px 0; color: var(--aubergine); }
+.zeile svg { width: 16px; height: 16px; flex-shrink: 0; }
+.weil { background: var(--orange-hell); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; }
+.weil b { color: var(--orange-dunkel); display: block; font-size: 13px; margin-bottom: 2px; }
+
+.stempel {
+  position: absolute; top: 30px; padding: 6px 14px; border-radius: 10px;
+  font-family: var(--titel); font-weight: 600; font-size: 20px; opacity: 0;
+  border: 3px solid; background: rgba(255,255,255,0.9);
+}
+.stempel.ja { left: 24px; color: var(--orange); transform: rotate(-12deg); }
+.stempel.nein { right: 24px; color: var(--grau); transform: rotate(12deg); }
+
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  background: var(--orange-hell); color: var(--orange-dunkel);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 14px;
+}
+.tag.lila { background: var(--lila-hell); color: var(--lila); }
+.tag.ehrenamt { background: linear-gradient(90deg, var(--lila), var(--orange)); color: #fff; }
+
+.aktionen { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 12px; }
+.aktion { border-radius: 50%; display: grid; place-items: center; box-shadow: var(--schatten); transition: transform 0.15s; }
+.aktion:active { transform: scale(0.92); }
+.aktion.nein { width: 64px; height: 64px; background: var(--weiss); color: var(--orange-dunkel); }
+.aktion.info { width: 46px; height: 46px; background: var(--weiss); color: var(--aubergine); }
+.aktion.ja { width: 64px; height: 64px; background: var(--orange); color: #fff; }
+.aktion svg { width: 26px; height: 26px; }
+.aktion.info svg { width: 20px; height: 20px; }
+
+.leer { text-align: center; padding: 60px 20px; background: var(--weiss); border-radius: var(--radius); box-shadow: var(--schatten); }
+.leer p { margin: 10px 0 20px; color: var(--grau); }
+
+/* ---------- Buttons ---------- */
+.knopf {
+  display: block; width: 100%;
+  padding: 16px; border-radius: 16px;
+  font-family: var(--titel); font-weight: 600; font-size: 17px;
+  text-align: center;
+}
+.knopf.primaer { background: var(--orange); color: #fff; }
+.knopf.zweit { background: var(--lila); color: #fff; }
+.knopf.rand { background: var(--weiss); border: 1.5px solid var(--linie); }
+.knopf:active { transform: scale(0.98); }
+.knopf-reihe { display: flex; gap: 10px; }
+.knopf-reihe .knopf { flex: 1; }
+.unten-fix { position: sticky; bottom: 0; padding-top: 16px; background: linear-gradient(transparent, var(--hintergrund) 30%); }
+
+.zurueck { display: flex; align-items: center; gap: 14px; color: var(--grau); font-size: 14px; }
+
+/* ---------- Details ---------- */
+.detail-bild { height: 160px; border-radius: var(--radius); overflow: hidden; margin: 16px 0 10px; }
+.detail-bild img { width: 100%; height: 100%; object-fit: cover; }
+.mini-bilder { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.mini-bilder img { width: 60px; height: 44px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+.mini-bilder img.aktiv { border-color: var(--orange); }
+.mini-bilder span { font-size: 13px; color: var(--grau); }
+.info-zeile { display: flex; gap: 12px; margin: 12px 0; }
+.info-zeile .icon { width: 32px; height: 32px; border-radius: 8px; background: var(--orange-hell); color: var(--orange-dunkel); display: grid; place-items: center; flex-shrink: 0; }
+.info-zeile .icon svg { width: 18px; height: 18px; }
+.info-zeile .klein { font-size: 12px; }
+.bewertung { color: var(--lila); font-size: 14px; margin: 14px 0; }
+
+/* ---------- Karten / Boxen ---------- */
+.box { background: var(--weiss); border-radius: var(--radius); box-shadow: var(--schatten); padding: 14px; margin-bottom: 12px; }
+.box .label { font-size: 13px; font-weight: 700; color: var(--grau); margin-bottom: 8px; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 20px;
+  border: 1.5px solid var(--linie); background: var(--weiss); font-size: 14px;
+}
+.chip svg { width: 16px; height: 16px; }
+.chip.aktiv { background: var(--orange-hell); border-color: var(--orange); color: var(--orange-dunkel); font-weight: 700; }
+
+textarea, input[type="text"] {
+  width: 100%; font: inherit; color: inherit;
+  border: 1.5px solid var(--linie); border-radius: 12px; padding: 12px;
+  background: var(--hintergrund); resize: none;
+}
+textarea:focus, input:focus { outline: none; border-color: var(--orange); }
+
+.schalter-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.schalter { width: 50px; height: 28px; border-radius: 14px; background: var(--linie); position: relative; flex-shrink: 0; transition: background 0.2s; }
+.schalter::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left 0.2s; }
+.schalter.an { background: var(--lila); }
+.schalter.an::after { left: 25px; }
+
+.hinweis { background: var(--orange-hell); border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; font-size: 14px; }
+.hinweis svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--orange-dunkel); margin-top: 1px; }
+
+/* ---------- Vorschlag gesendet ---------- */
+.erfolg { text-align: center; padding-top: 40px; }
+.erfolg .kreis { width: 96px; height: 96px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; margin: 0 auto 20px; box-shadow: 0 0 0 14px var(--orange-hell); }
+.erfolg .kreis svg { width: 44px; height: 44px; }
+.erfolg p { color: var(--grau); margin: 10px 0 24px; }
+.status-liste { text-align: left; }
+.status { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+.status:last-child { border: 0; }
+.status .punkt { width: 12px; height: 12px; border-radius: 50%; background: var(--linie); }
+.status .punkt.fertig { background: var(--orange); }
+.status .rechts { margin-left: auto; font-size: 13px; color: var(--grau); }
+
+/* ---------- Aktivitäten ---------- */
+.titel-zeile { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.knopf-klein { background: var(--orange); color: #fff; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 12px; display: flex; align-items: center; gap: 6px; }
+.knopf-klein svg { width: 16px; height: 16px; }
+.akt { display: flex; gap: 12px; }
+.akt > img { width: 70px; height: 70px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.akt h3 { font-size: 16px; }
+.akt .klein { margin: 4px 0; }
+.wer { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--orange-dunkel); }
+.wer img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+.akt-knoepfe { display: flex; gap: 10px; margin-top: 12px; }
+.akt-knoepfe button { flex: 1; padding: 10px; border-radius: 12px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.akt-knoepfe svg { width: 16px; height: 16px; }
+.akt-knoepfe .ab { border: 1.5px solid var(--linie); color: var(--orange-dunkel); }
+.akt-knoepfe .zu { background: var(--orange); color: #fff; }
+.akt-status { margin-top: 12px; background: var(--orange-hell); color: var(--orange-dunkel); border-radius: 12px; padding: 10px 12px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.akt-status svg { width: 16px; height: 16px; }
+.akt-status.grau { background: var(--hintergrund); color: var(--grau); }
+
+/* ---------- Kontakte ---------- */
+.kontakt { cursor: pointer; border: 1.5px solid transparent; }
+.kontakt.offen { border-color: var(--orange); }
+.kontakt-kopf { display: flex; align-items: center; gap: 12px; }
+.kontakt-kopf img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); }
+.kontakt-kopf .pfeil { margin-left: auto; transition: transform 0.2s; }
+.kontakt.offen .pfeil { transform: rotate(180deg); }
+.kontakt-details { display: none; margin-top: 12px; }
+.kontakt.offen .kontakt-details { display: block; }
+.naechste { background: var(--orange-hell); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.naechste svg { width: 16px; height: 16px; color: var(--orange-dunkel); }
+.zugeordnet { background: var(--hintergrund); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; margin-top: 8px; }
+.zugeordnet .icon { width: 28px; height: 28px; border-radius: 8px; background: var(--orange-hell); color: var(--orange-dunkel); display: grid; place-items: center; }
+.zugeordnet .icon svg { width: 16px; height: 16px; }
+.zugeordnet b { font-size: 14px; }
+.hinzufuegen { width: 100%; border: 1.5px dashed #CFC4D6; border-radius: var(--radius); padding: 14px; font-weight: 700; color: var(--orange-dunkel); display: flex; justify-content: center; gap: 8px; }
+.hinzufuegen svg { width: 18px; height: 18px; }
+
+/* ---------- Erstellen ---------- */
+input.titel-feld { font-family: var(--titel); font-weight: 600; font-size: 20px; border: 1.5px solid var(--orange) !important; background: var(--weiss) !important; margin: 12px 0; }
+.bild-wahl { width: 120px; height: 120px; margin: 4px auto 14px; position: relative; }
+.bild-wahl img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--orange); }
+.bild-wahl .plus { position: absolute; right: 0; bottom: 4px; width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; border: 3px solid var(--hintergrund); }
+.bild-wahl .plus svg { width: 16px; height: 16px; }
+.feld-zeile { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 15px; }
+.feld-zeile svg { width: 20px; height: 20px; color: var(--orange-dunkel); }
+.feld-zeile .wert { margin-left: auto; color: var(--grau); }
+.zaehler { margin-left: auto; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; }
+.zaehler button { width: 32px; height: 32px; border-radius: 50%; background: var(--hintergrund); font-size: 20px; line-height: 1; }
+.zaehler button.plus { background: var(--orange-hell); color: var(--orange-dunkel); }
+.preis-hinweis { text-align: center; font-size: 13px; color: var(--grau); margin: 10px 0; }
+
+/* ---------- Konto ---------- */
+.profil { display: flex; align-items: center; gap: 14px; margin: 12px 0 20px; }
+.profil img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--orange); }
+.liste-punkt { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+.liste-punkt:last-child { border: 0; }
+.liste-punkt .pfeil { margin-left: auto; color: var(--grau); }
+.liste-punkt b { display: block; font-size: 15px; }
+
+/* ---------- Person wechseln (Auswahl von unten) ---------- */
+.overlay { position: absolute; inset: 0; background: rgba(51,33,63,0.4); z-index: 20; display: flex; align-items: flex-end; animation: einblenden 0.2s; }
+.blatt { background: var(--weiss); width: 100%; border-radius: 24px 24px 0 0; padding: 20px 24px 34px; }
+.blatt h3 { margin-bottom: 12px; }
+.person-wahl { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; width: 100%; text-align: left; }
+.person-wahl img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.person-wahl.aktiv { background: var(--orange-hell); }
+
+/* ---------- Kurze Meldung ---------- */
+.toast {
+  position: absolute; left: 24px; right: 24px; bottom: 100px; z-index: 30;
+  background: var(--aubergine); color: #fff; padding: 12px 16px; border-radius: 14px;
+  font-size: 14px; text-align: center; animation: einblenden 0.2s;
+}
+
+/* ---------- Deko-Kreise ---------- */
+.deko { position: absolute; border-radius: 50%; z-index: -1; pointer-events: none; }
+.deko.lila { width: 220px; height: 220px; right: -60px; top: -40px; background: var(--lila-hell); }
+.deko.orange { width: 180px; height: 180px; left: -60px; bottom: 40px; background: var(--orange-hell); }
+.screen > *:not(.deko):not(.swipe-kopf) { position: relative; }
+
+/* ---------- Swipen passt sich der Bildschirmhöhe an ---------- */
+.screen.swipe-modus { display: flex; flex-direction: column; padding-bottom: 12px; }
+.swipe-modus .swipe-inhalt { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.swipe-modus .stapel { flex: 1; height: auto; min-height: 0; max-height: 470px; }
+.karte { display: flex; flex-direction: column; }
+.karte .foto { flex: 1 1 150px; height: auto; min-height: 70px; max-height: 190px; }
+.karte .text { flex: none; }
+@media (max-height: 760px) {
+  .swipe-modus .logo { height: 44px; padding: 4px 8px; }
+  .swipe-modus .logo img { height: 34px; }
+  .swipe-modus .rund-knopf { width: 40px; height: 40px; }
+  .swipe-modus .fuer-wen { margin: 6px 0; }
+  .swipe-modus .reiter button { padding: 8px 4px; }
+  .karte { padding: 10px; }
+  .karte .text { padding: 6px 4px 0; }
+  .karte .tags { flex-wrap: nowrap; overflow: hidden; }
+  .karte .foto { min-height: 60px; }
+  .aktion.info { width: 42px; height: 42px; }
+  .karte h3 { font-size: 17px; margin: 6px 0; }
+  .karte .zeile { margin: 3px 0; font-size: 13px; }
+  .weil { padding: 8px 10px; font-size: 13px; margin-top: 6px; }
+  .tag { font-size: 10px; padding: 3px 9px; }
+  .aktion.nein, .aktion.ja { width: 56px; height: 56px; }
+  .swipe-modus .aktionen { margin-top: 8px; }
+}
+/* Sehr kleine Handys (z. B. iPhone SE im Browser) */
+.karte { overflow: hidden; }
+@media (max-height: 640px) {
+  .swipe-modus.screen { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+  .swipe-modus .fuer-wen .klein { display: none; }
+  .swipe-modus .fuer-wen img { width: 36px; height: 36px; }
+  .swipe-modus .rund-knopf { width: 36px; height: 36px; }
+  .karte h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .weil b { display: inline; font-size: 13px; }
+  .weil b::after { content: " "; }
+  .weil { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .aktion.nein, .aktion.ja { width: 52px; height: 52px; }
+}
