@@ -47,6 +47,18 @@ Doppelklick auf `index.html`, oder in Cursor mit der Erweiterung **Live Server**
 | `assets/img/` | Fotos, Logo, App-Icons. Fotos sind KI-generiert (Figma AI) für den Prototyp. |
 | `manifest.webmanifest`, `sw.js` | Installierbare App und Offline-Speicher. Neue Dateien in `sw.js` bei `DATEIEN` eintragen. |
 
+## Automatischer Test
+
+`tests/klicktest.js` klickt die App auf iPhone-14- und iPhone-SE-Größe durch (34 Schritte, alle Bereiche)
+und schreibt einen Bericht mit Bildschirmfotos nach `tests/ergebnis/bericht.html`.
+
+```
+npm install playwright
+npx playwright install chromium
+node tests/klicktest.js                                   # lokale Version
+node tests/klicktest.js https://p4tr1ck-711.github.io/Around/   # Online-Version
+```
+
 ## Stil
 
 Poppins SemiBold (Titel), Nunito Sans (Text) · Orange = Hauptaktion, Auswahl, Zusagen · Lila = zweite Farbe ·
