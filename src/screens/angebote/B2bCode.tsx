@@ -17,7 +17,7 @@ export default function B2bCode() {
   const shown = p.ok ? p.pretty : self.phone;
   return (
     <ScreenFrame gap={16}>
-      <StepHeader back="b2-handynummer" label={schrittLabels[1]} progress={{ current: 2, total: REGISTRIERUNG_SCHRITTE }} />
+      <StepHeader back="b2-handynummer" label={schrittLabels[1]} progress={{ current: 1, total: REGISTRIERUNG_SCHRITTE }} />
       <Heading size={30}>Gib vier Zahlen ein</Heading>
       <Lead size={19}>{`Später kommt hier ein Code per SMS an ${shown}.`}</Lead>
       <CodeStep destination={shown} next="b3-ueber-mich" onDone={() => go('b3-ueber-mich')} />

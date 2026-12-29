@@ -67,7 +67,7 @@ export default function Konto() {
   };
 
   const rolle: Row = { icon: 'user-b35f00-20', title: 'Rolle wechseln', sub: 'Für dich, für andere oder als Anbieter', to: '02-rolle-waehlen' };
-  const beispiele: Row = { icon: 'users-b35f00-20', title: persona ? 'Beispielperson wechseln' : 'Beispielpersonen ansehen', sub: 'Die fünf Personen aus dem Projekt', to: 'p1-personas' };
+  const beispiele: Row = { icon: 'users-b35f00-20', title: persona ? 'Beispielperson wechseln' : 'Beispielpersonen ansehen', sub: 'AROUND aus fünf Blickwinkeln', to: 'p1-personas' };
   const empfaenger = role === 'empfaenger';
   const rollenZeilen: Record<typeof role, Row[]> = {
     empfaenger: [{ icon: 'sparkles-b35f00-20', title: 'Deine Vorschläge', sub: `Von ${userName(state)}`, to: 'r1-fuer-mich' }],

@@ -1,7 +1,7 @@
-import type { ProviderKind } from '../../../lib/store';
+import type { Audience, ProviderKind } from '../../../lib/store';
 
 // Kleine Bildauswahl je Anbieterart, aus den vorhandenen Angebotsfotos.
-const files = import.meta.glob<string>('../../../assets/offers/{a,e,j,v}*.jpg', { eager: true, import: 'default' });
+const files = import.meta.glob<string>('../../../assets/offers/{a,e,j,k,v}*.jpg', { eager: true, import: 'default' });
 export const photoUrl = (id: string) => files[`../../../assets/offers/${id}.jpg`];
 
 /** Bild, Name fürs Vorlesen, Stichwörter im Titel. Die Reihenfolge entscheidet beim Treffer. */
@@ -18,6 +18,19 @@ const galleries: Record<ProviderKind, Pick[]> = {
 };
 const standard: Record<ProviderKind, string> = { verein: 'a18', privat: 'a18', firma: 'j23', kommune: 'e07' };
 
-export const gallery = (kind: ProviderKind) => galleries[kind].map(([id, label]) => ({ id, label, url: photoUrl(id) }));
+// Kinder und Jung & Alt: Kinderbilder. Noch fehlende Dateien werden übersprungen.
+const kids = ([
+  ['k11', 'Tanzen', /tanz/i], ['k13', 'Singen', /chor|sing|lied/i], ['k15', 'Malen', /\bmal|malen|aquarell/i], ['k20', 'Zoo und Tiere', /zoo|tier/i],
+  ['k22', 'Brettspiele', CARDS], ['k24', 'Experimente', /experiment|forsch/i], ['k01', 'Basteln', CRAFT], ['k05', 'Backen', BAKE], ['k03', 'Fußball', /fu(ß|ss)ball/i],
+  ['k02', 'Turnen', SPORT], ['k04', 'Vorlesen', /lesen|buch|bücher/i], ['k06', 'Im Wald', /wald|natur|wander/i], ['k09', 'Trommeln', /trommel|musik/i],
+] as Pick[]).filter(([id]) => photoUrl(id));
+
+const picks = (kind: ProviderKind, audience?: Audience) => (audience && audience !== 'erwachsene' ? kids : galleries[kind]);
+
+export const gallery = (kind: ProviderKind, audience?: Audience) => picks(kind, audience).map(([id, label]) => ({ id, label, url: photoUrl(id) }));
 /** Vorauswahl nach einem Stichwort im Titel. */
-export const suggestPhoto = (kind: ProviderKind, title: string) => galleries[kind].find(([, , words]) => words?.test(title))?.[0] ?? standard[kind];
+export const suggestPhoto = (kind: ProviderKind, title: string, audience?: Audience) =>
+  picks(kind, audience).find(([, , words]) => words?.test(title))?.[0] ?? (picks(kind, audience) === kids ? 'k01' : standard[kind]);
+/** Das gewählte Bild, wenn es zur Auswahl gehört, sonst der Vorschlag. */
+export const galleryChoice = (kind: ProviderKind, title: string, audience?: Audience, picked?: string) =>
+  picks(kind, audience).some(([id]) => id === picked) ? picked! : suggestPhoto(kind, title, audience);

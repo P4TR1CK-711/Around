@@ -4,13 +4,14 @@ import { Button } from '../../components/Button';
 import { Header } from '../../components/Header';
 import { Icon } from '../../components/Icon';
 import { TabBar } from '../../components/TabBar';
-import { categories, deckFor, offerById, poolFor, reasonFor, whenText, withKm, type Offer } from '../../lib/offers';
+import { categories, deckFor, kidsArten, offerById, poolFor, reasonFor, whenText, withKm, type Offer } from '../../lib/offers';
 import { photoOf } from '../../lib/live';
 import { activePerson, clearSeen, displayName, firstName, getState, markSeen, setDemo, unmarkSeen, update, userName, useStore, type Person, type State } from '../../lib/store';
-import type { Category } from '../../data/offers/types';
+import type { Category, KidsArt } from '../../data/offers/types';
 import { useNav } from '../../nav';
 import { editPerson } from '../onboarding/flow';
-import { accept, direct } from './accept';
+import { waehle } from '../uebersicht/parts/daten';
+import { accept, direct, grownUpFor, inviteAlong, kidsNote } from './accept';
 import { spokenText, Vorlesen } from './Vorlesen';
 import { pillsOf } from './pills';
 import s from './SwipeScreen.module.css';
@@ -53,13 +54,14 @@ function CardFace({ offer: o, person: p, progress }: { offer: Offer; person: Per
   );
 }
 
-function Deck({ person: p, category, state }: { person: Person; category: Category; state: State }) {
+function Deck({ person: p, category, art, state }: { person: Person; category: Category; art?: KidsArt; state: State }) {
   const { go } = useNav();
-  const pool = poolFor(p, category, state);
-  const deck = deckFor(p, category, state);
+  // Was schon vor dem Wischen vereinbart war, zählt nicht mit: Der erste Vorschlag ist „1 von …“
+  const pool = poolFor(p, category, state, art).filter((o) => (state.seen[p.id] ?? []).includes(o.id) || !state.proposals.some((x) => x.personId === p.id && x.offerId === o.id && x.status !== 'abgesagt'));
+  const deck = deckFor(p, category, state, art);
   const offer: Offer | undefined = deck[0];
   const next: Offer | undefined = deck[1];
-  const key = `${p.id}/${category}`;
+  const key = `${p.id}/${category}/${art ?? ''}`;
 
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -85,10 +87,10 @@ function Deck({ person: p, category, state }: { person: Person; category: Catego
       setFly(0);
       setDx(0);
       if (yes) {
-        const proposalId = accept(p, offer, go, p.me);
+        const proposalId = accept(p, offer, go, true);
         if (!direct(p)) return;
         (steps[key] ??= []).push({ offerId: offer.id, proposalId });
-        if (p.me) setDone({ offerId: offer.id, proposalId, title: offer.title, page: pageOf(offer) });
+        setDone({ offerId: offer.id, proposalId, title: offer.title, page: pageOf(offer) });
       } else {
         (steps[key] ??= []).push({ offerId: offer.id });
         markSeen(p.id, offer.id);
@@ -118,10 +120,13 @@ function Deck({ person: p, category, state }: { person: Person; category: Catego
   };
   const open = () => offer && show(offer.id, pageOf(offer));
 
+  const doneOffer = done ? offerById(done.offerId) : undefined;
+  const along = p.kids ? grownUpFor(doneOffer, state) : undefined;
   const confirmation = done && (
     <div className={s.done} role="status">
-      <p>{offerById(done.offerId)?.category === 'job' ? 'Interesse gemeldet' : 'Du bist dabei'}: {done.title}. Du kannst jederzeit absagen.</p>
+      <p>{p.kids ? `${firstName(p.name)} ist angemeldet: ${done.title}. ${along ? 'Wer kommt mit?' : kidsNote}` : `${doneOffer?.category === 'job' ? 'Interesse gemeldet' : 'Du bist dabei'}: ${done.title}. Du kannst jederzeit absagen.`}</p>
       <div>
+        {along && <button type="button" className={s.along} onClick={() => inviteAlong(along, doneOffer!, go)}>{displayName(along)} dazu einladen</button>}
         <button type="button" onClick={takeBack}>Doch nicht</button>
         <button type="button" onClick={() => show(done.offerId, done.page)}>Ansehen</button>
       </div>
@@ -178,7 +183,7 @@ function Deck({ person: p, category, state }: { person: Person; category: Catego
       {confirmation}
       <div className={s.empty}>
         <h2 className={s.title}>
-          {pool.length ? `Das waren alle ${categories.find((c) => c.id === category)!.label}-Vorschläge${p.ort ? ` im Umkreis von ${p.km} km` : ''}.` : p.ort ? `Im Umkreis von ${p.km} km gibt es hier gerade nichts.` : 'Hier gibt es gerade nichts.'}
+          {pool.length ? `Das waren alle ${p.kids ? `Vorschläge für ${firstName(p.name)}` : `${categories.find((c) => c.id === category)!.label}-Vorschläge`}${p.ort ? ` im Umkreis von ${p.km} km` : ''}.` : p.ort ? `Im Umkreis von ${p.km} km gibt es hier gerade nichts.` : 'Hier gibt es gerade nichts.'}
         </h2>
         <p className={s.emptyText}>Du kannst von vorn beginnen oder die Suche anpassen.</p>
         {pool.length > 0 && (
@@ -234,7 +239,7 @@ function Deck({ person: p, category, state }: { person: Person; category: Catego
           <button type="button" className={`${s.round} ${s.undo}`} onClick={undo} disabled={!steps[key]?.length} aria-label="Rückgängig">
             <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
           </button>
-          <span aria-hidden>Zurück</span>
+          <span aria-hidden>Rückgängig</span>
         </div>
         <div className={s.action}>
           <button type="button" className={`${s.round} ${s.big}`} onClick={() => decide(false)} aria-label="Nein"><Icon name="x-b35f00-30" /></button>
@@ -276,13 +281,19 @@ export function SwipeScreen() {
 
   const tabs = p.kids ? [] : categories.filter((c) => c.id !== 'kinder' && p.kinds.includes(c.id));
   const category: Category = p.kids ? 'kinder' : tabs.some((c) => c.id === state.category) ? state.category : tabs[0]?.id ?? 'aktivitaet';
+  // Leere Reiter ausblenden, z. B. bei ganz kleinen Kindern
+  const arten = kidsArten.filter((a) => p.kids && poolFor(p, 'kinder', state, a.id).length > 0);
+  const art = !p.kids ? undefined : arten.some((a) => a.id === state.kidsArt) ? state.kidsArt : arten[0]?.id ?? 'einmal';
+  const reiter = p.kids
+    ? arten.map((a) => ({ id: a.id, label: a.label, on: a.id === art, pick: () => update({ kidsArt: a.id }) }))
+    : tabs.map((c) => ({ id: c.id, label: c.label, on: c.id === category, pick: () => update({ category: c.id }) }));
   const suggestion = p.me ? state.proposals.find((x) => x.personId === p.id && x.status === 'gesendet' && x.from) : undefined;
   const who = (
     <>
       <span className={s.avatar} style={cover(photoOf(p))} />
       <span className={s.whoText}>
-        <span className={s.forLabel}>{p.me ? 'Vorschläge für' : 'Du suchst für'}</span>
-        <span className={s.forName}>{p.me ? `dich, ${firstName(p.name) || userName(state)}` : displayName(p)}</span>
+        <span className={s.forLabel}>Vorschläge für</span>
+        <span className={s.forName}>{`dich, ${firstName(p.name) || userName(state)}`}</span>
       </span>
     </>
   );
@@ -295,11 +306,18 @@ export function SwipeScreen() {
         {p.me ? (
           <div className={s.who}>{who}</div>
         ) : (
-          <button type="button" className={`${s.who} ${s.whoButton}`} onClick={() => go('d1-deine-community')}>
-            {who}
-            <span className={s.switchPerson}><Icon name="person-wechseln-33213f-22" /></span>
-            <span className="sr-only">Person wechseln</span>
-          </button>
+          <div className={s.people} role="group" aria-label="Für wen suchst du?">
+            {state.people.map((x) => (
+              <button key={x.id} type="button" className={s.person} aria-pressed={x.id === p.id} onClick={() => update(waehle(state, x))}>
+                <span className={s.avatar} style={cover(photoOf(x))} />
+                <span className={s.personName}>{x.me ? 'Ich' : displayName(x)}</span>
+              </button>
+            ))}
+            <button type="button" className={s.person} onClick={() => go('a5-wen-unterstuetzt-du')} aria-label="Person hinzufügen">
+              <span className={`${s.avatar} ${s.add}`} aria-hidden>+</span>
+              <span className={s.personName} aria-hidden>Neu</span>
+            </button>
+          </div>
         )}
         {p.channel === 'Anruf' && !p.me && !p.kids && (
           <button type="button" className={s.call} onClick={() => {
@@ -319,14 +337,14 @@ export function SwipeScreen() {
           <span aria-hidden>›</span>
         </button>
       )}
-      {tabs.length > 0 && (
+      {reiter.length > 0 && (
         <div className={s.tabs} role="tablist" aria-label="Art der Vorschläge">
-          {tabs.map((c) => (
-            <button key={c.id} type="button" role="tab" aria-selected={c.id === category} className={s.tab} onClick={() => update({ category: c.id })}>{c.label}</button>
+          {reiter.map((c) => (
+            <button key={c.id} type="button" role="tab" aria-selected={c.on} className={s.tab} onClick={c.pick}>{c.label}</button>
           ))}
         </div>
       )}
-      <Deck key={`${p.id}/${category}`} person={p} category={category} state={state} />
+      <Deck key={`${p.id}/${category}/${art ?? ''}`} person={p} category={category} art={art} state={state} />
       <TabBar active="swipen" />
     </div>
   );

@@ -6,7 +6,7 @@ export const dashboardStadt = { name: 'Stadt Homburg', lizenz: 'Kommunen-Lizenz'
 
 export const dashboardNavigation: { icon: string; label: string; active?: boolean }[] = [
   { icon: 'home-b35f00-18', label: 'Übersicht', active: true },
-  { icon: 'users-white-18', label: 'Senioren & Teilnahme' },
+  { icon: 'users-white-18', label: 'Alter & Teilnahme' },
   { icon: 'pin-white-18', label: 'Stadtteile' },
   { icon: 'star-white-18', label: 'Angebote & Anbieter' },
   { icon: 'msg-white-18', label: 'Feedback' },
@@ -15,16 +15,16 @@ export const dashboardNavigation: { icon: string; label: string; active?: boolea
 
 export const dashboardBeispiel = 'Beispieldaten: Alle Zahlen sind erfunden.';
 
-export const dashboardDatenschutz = 'Nur anonymisierte Daten · DSGVO-konform · Server in Deutschland';
+export const dashboardDatenschutz = 'Beispieldaten · Nur anonyme Summen, keine einzelnen Personen';
 
 export const dashboardKopf = {
   titel: 'Quartiersbericht',
-  untertitel: 'Wie gut erreicht AROUND die Menschen 50+ in Homburg?',
+  untertitel: 'Wie gut erreicht AROUND die Menschen in Homburg, vom Kind bis ins hohe Alter?',
   button: { icon: 'send-white-16', label: 'Bericht für den Stadtrat' },
 };
 
 export const dashboardKennzahlen: { icon: string; value: string; label: string; note: string; hervorgehoben?: boolean }[] = [
-  { icon: 'users-white-18', value: '412', label: 'aktive Menschen 50+', note: '+18 % zum Vormonat', hervorgehoben: true },
+  { icon: 'users-white-18', value: '412', label: 'aktive Menschen', note: '+18 % zum Vormonat', hervorgehoben: true },
   { icon: 'check-b35f00-18', value: '1.236', label: 'Teilnahmen', note: 'davon 64 % mit Familie' },
   { icon: 'star-b35f00-18', value: '58', label: 'Angebote von 31 Anbietern', note: '12 Vereine · 6 Firmen · 13 Privatpersonen' },
   { icon: 'smile-b35f00-18', value: '71 %', label: 'kommen wieder', note: 'Ø Bewertung 4,6 / 5' },
@@ -42,6 +42,17 @@ export const stadtteile = {
   ] as { label: string; value: number; ton: 'orange' | 'lila' }[],
 };
 
+/** Die 412 aktiven Menschen nach Alter; Personen ergeben 412, Prozente 100. */
+export const altersgruppen = {
+  titel: 'Wer macht mit?',
+  zeilen: [
+    { label: '0 bis 17 Jahre', personen: 74, prozent: 18 },
+    { label: '18 bis 49 Jahre', personen: 119, prozent: 29 },
+    { label: '50 bis 74 Jahre', personen: 148, prozent: 36 },
+    { label: 'ab 75 Jahre', personen: 71, prozent: 17 },
+  ],
+};
+
 export const nutzung = {
   titel: 'Was wird genutzt?',
   segmente: [
@@ -54,10 +65,10 @@ export const nutzung = {
 export const handlungsbedarf = {
   icon: 'info-5b3fa8-18',
   titel: 'Handlungsbedarf',
-  text: 'Jägersburg: nur 3 Angebote für Ü80, Fahrdienst fehlt. 41 Personen haben „Hinkommen schwierig“ angegeben.',
+  text: 'Jägersburg: nur 3 Angebote für Ü80, Fahrdienst fehlt. 41 Personen haben „Fahrdienst nötig“ angegeben.',
 };
 
 export const dashboardLizenz = {
   icon: 'euro-b35f00-18',
-  text: 'Kommunen-Lizenz 1.200 € / Jahr · inkl. Quartiersberichte, eigene Angebote und Schulung für Seniorenbeauftragte',
+  text: 'Kommunen-Lizenz 1.200 € / Jahr · inkl. Quartiersberichte, eigene Angebote und Schulung für Senioren- und Familienbeauftragte',
 };

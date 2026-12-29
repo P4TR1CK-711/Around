@@ -4,9 +4,11 @@ import { Button } from '../../components/Button';
 import { ChipSelect, Stepper, TextInput } from '../../components/form/Fields';
 import { useForm } from '../../components/form/useForm';
 import { privatAngebot as d } from '../../data/angebote/angebot';
+import type { Audience } from '../../lib/store';
 import { place, text, time } from '../../lib/validate';
 import { useNav } from '../../nav';
 import { draftFor, draftKey, fromTomorrow, LIMIT_TEXT, limitReached, minTomorrow, orgName, requirementOptions, saveDraft, useKeepDraft } from './parts/offer';
+import { AudienceFields, audienceRules, audienceValues, withAudience } from './parts/Audience';
 import { PhotoPicker } from './parts/PhotoPicker';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { StepHeader } from './parts/StepHeader';
@@ -33,24 +35,25 @@ function Formular() {
   const { go } = useNav();
   const draft = draftFor('privat');
   const f = useForm(
-    { title: draft.title, description: draft.description, date: draft.date, time: draft.time, place: draft.place },
-    { title: text('einen Titel', 3, 60), description: text('eine Beschreibung', 20, 400), date: fromTomorrow, time, place },
+    { title: draft.title, description: draft.description, date: draft.date, time: draft.time, place: draft.place, ...audienceValues(draft) },
+    { title: text('einen Titel', 3, 60), description: text('eine Beschreibung', 20, 400), date: fromTomorrow, time, place, ...audienceRules },
     draftKey(draft),
   );
   const [seats, setSeats] = useState(draft.seats);
   const [req, setReq] = useState(draft.requirements);
   const [photos, setPhotos] = useState(draft.photos);
   const [pic, setPic] = useState(draft.gallery);
-  const current = { ...draft, ...f.values, seats, requirements: req, photos, gallery: pic };
+  const current = { ...draft, ...withAudience(f.values), seats, requirements: req, photos, gallery: pic };
   useKeepDraft(current);
-  const next = () => f.submit((v) => { saveDraft({ ...current, ...v }); go('c4-vorschau-und-pruefung'); });
+  const next = () => f.submit((v) => { saveDraft({ ...current, ...withAudience(v) }); go('c4-vorschau-und-pruefung'); });
   return (
     <ScreenFrame gap={12}>
       <StepHeader back="back" label={d.headerLabel} />
       <Label>{`Angeboten von ${orgName('privat')}`}</Label>
       <TextInput {...f.field('title')} label="Titel" placeholder="z. B. Bingo-Abend bei mir" maxLength={60} hint={`${f.values.title.length} / 60 Zeichen`} />
       <TextInput {...f.field('description')} label="Worum geht es?" rows={3} maxLength={400} counter placeholder="Was habt ihr vor? Was sollte man mitbringen?" />
-      <PhotoPicker kind="privat" title={f.values.title} photos={photos} onPhotos={setPhotos} picked={pic} onPick={setPic} max={3} />
+      <AudienceFields f={f} />
+      <PhotoPicker audience={f.values.audience as Audience} kind="privat" title={f.values.title} photos={photos} onPhotos={setPhotos} picked={pic} onPick={setPic} max={3} />
       <div className={s.twoCols} ref={minTomorrow}>
         <TextInput {...f.field('date')} label="Datum" type="date" />
         <TextInput {...f.field('time')} label="Uhrzeit" type="time" />

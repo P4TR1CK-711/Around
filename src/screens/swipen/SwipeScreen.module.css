@@ -8,12 +8,18 @@
 
 .forWhom { position: relative; flex-shrink: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .who { flex: 1 1 210px; min-width: 0; min-height: 48px; display: flex; gap: 12px; align-items: center; }
-.whoButton { padding: 0; border: 0; background: none; text-align: left; }
 .avatar { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--weiss); }
+/* Familie nebeneinander: antippen wechselt die Person */
+.people { flex: 1 1 210px; min-width: 0; display: flex; gap: 6px; margin: 0 -6px; padding: 4px 2px 0; overflow-x: auto; scrollbar-width: none; }
+.person { flex: 0 0 auto; min-width: 62px; max-width: 86px; display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 0 2px; border: 0; background: none; color: var(--head-fg); font: 600 13px/17px var(--font-text); }
+.person .avatar { opacity: 0.8; box-shadow: none; }
+.person[aria-pressed='true'] { font-weight: 800; }
+.person[aria-pressed='true'] .avatar { opacity: 1; box-shadow: 0 0 0 2px var(--dunkel), 0 0 0 5px var(--weiss); }
+.personName { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person .add { opacity: 1; display: grid; place-items: center; background: var(--weiss); color: var(--orange-dunkel); font: 700 26px/1 var(--font-display); }
 .whoText { flex: 1; min-width: 0; display: flex; flex-direction: column; color: var(--head-fg); }
 .forLabel { font: 600 13px/17px var(--font-text); }
 .forName { font: 700 19px/26px var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.switchPerson { flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #292e3d14; }
 .call { flex-shrink: 0; min-height: 44px; display: flex; gap: 6px; align-items: center; padding: 0 14px; border: 0; border-radius: 999px; background: var(--orange); color: var(--dunkel); font: 700 14px/19px var(--font-text); box-shadow: 0 0 0 1.5px var(--weiss); }
 .call img { filter: brightness(0.2); }
 
@@ -55,6 +61,7 @@
 .done { position: relative; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--lila-hell); font: 700 15px/20px var(--font-text); color: var(--dunkel); }
 .done div { display: flex; flex-wrap: wrap; gap: 8px; }
 .done button { flex: 1 1 110px; min-height: 44px; border: 0; border-radius: var(--radius-control); background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark); font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.done .along { flex-basis: 100%; background: var(--orange); box-shadow: none; }
 .round { flex-shrink: 0; display: flex; border: 0; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #292e3d1f; }
 .round:active { transform: scale(0.96); }
 .big { width: 68px; height: 68px; padding: 19px; }

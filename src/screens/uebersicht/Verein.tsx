@@ -9,6 +9,7 @@ import { avatar } from '../../lib/live';
 import { offerById, shortDate, whenText } from '../../lib/offers';
 import { firstName, getState, personById, update, updateProposal, useStore, type Published } from '../../lib/store';
 import { useNav } from '../../nav';
+import { audienceText } from '../angebote/parts/Audience';
 import { formRoute, LIMIT_TEXT, limitReached, plaetze } from '../angebote/parts/offer';
 import s from './Verein.module.css';
 
@@ -55,6 +56,7 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
           <p className={s.angebotName}>{item.title}</p>
           <p className={s.angebotMeta}>{o && whenText(o)}</p>
           <p className={s.angebotMeta}>{item.kind === 'firma' ? o?.price : plaetze(item.seats)} · {item.place}</p>
+          {audienceText(item) && <p className={s.angebotMeta}>{audienceText(item)}</p>}
           <p className={`${s.status} ${online ? s.online : ''}`}>{online ? 'Online' : 'In Prüfung'}</p>
         </div>
       </div>

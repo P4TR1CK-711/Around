@@ -1,9 +1,9 @@
 import type { ToggleData } from './types';
 
 /** Registrierung „Für mich selbst“, B1 bis B6. */
-export const REGISTRIERUNG_SCHRITTE = 6;
+export const REGISTRIERUNG_SCHRITTE = 5;
 
-export const schrittLabels = [1, 2, 3, 4, 5, 6].map((n) => `Schritt ${n} von 6`);
+export const schrittLabels = [1, 1, 2, 3, 4, 5].map((n) => `Schritt ${n} von 5`);
 
 export const lesbarkeit = {
   title: 'Wie gut kannst du das hier lesen?',
@@ -32,7 +32,7 @@ export const ueberMich = {
 
 export const zutrauen = {
   title: 'Was passt gut zu dir?',
-  lead: 'Damit wir nur Passendes vorschlagen. Das sieht niemand außer dir.',
+  lead: 'Damit wir nur Passendes vorschlagen. Kein Anbieter sieht deine Angaben.',
   groups: [
     { id: 'unterwegs', icon: 'walk-b35f00-20', title: 'Zu Fuß unterwegs', chips: ['Gut zu Fuß', 'Kurze Strecken', 'Rollator', 'Rollstuhl'] },
     { id: 'gern', icon: 'sparkles-b35f00-20', title: 'Gern dabei', chips: ['Bewegung', 'Knobeln & Lernen', 'Ruhiges'] },

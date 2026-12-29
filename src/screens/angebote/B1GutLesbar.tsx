@@ -16,13 +16,13 @@ export default function B1GutLesbar() {
   const { go } = useNav();
   const { self, user, loggedIn, persona } = useStore();
   const next = () => {
-    // Ist die Handynummer des Kontos schon bestätigt, fragen wir nicht noch einmal.
+    // Das Konto ist schon bestätigt (Nummer oder E-Mail): nicht noch einmal fragen.
     const konto = loggedIn && !persona && user.kontakt && !isEmail(user.kontakt) ? parsePhone(user.kontakt) : null;
     if (konto?.ok && konto.mobile) {
       update({ self: { ...self, phone: konto.pretty, cc: konto.e164.startsWith('+49') ? '49' : self.cc } });
       return go('b3-ueber-mich');
     }
-    go('b2-handynummer');
+    go(loggedIn && !persona && user.kontakt ? 'b3-ueber-mich' : 'b2-handynummer');
   };
   return (
     <ScreenFrame gap={16}>

@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { offers } from '../data/offers/offers';
-import type { Category } from '../data/offers/types';
+import type { Category, KidsArt } from '../data/offers/types';
 import { dateIn } from './dates';
+import miaPhoto from '../assets/images/mia.jpg';
 import ingePhoto from '../assets/images/1314240ea1.jpg';
 import rolfPhoto from '../assets/images/1ef0fb39cb.jpg';
 
@@ -70,6 +71,8 @@ export type Proposal = {
 export type ProviderKind = 'privat' | 'verein' | 'firma' | 'kommune';
 export type Provider = { kind: ProviderKind; name: string; register: string; contact: string; email: string; phone: string; cc: string; ort: string; plan: string; verified: boolean };
 
+/** Für wen ein Angebot gedacht ist; ohne Angabe für Erwachsene */
+export type Audience = 'erwachsene' | 'kinder' | 'gemeinsam';
 export type Draft = {
   /** Gesetzt, wenn ein veröffentlichtes Angebot bearbeitet wird */
   id?: string;
@@ -89,6 +92,9 @@ export type Draft = {
   /** Nur Jobs, freiwillig */
   workTime?: string;
   start?: string;
+  /** Nur Aktivitäten: Kinder- oder Jung-&-Alt-Angebote mit Alter von bis */
+  audience?: Audience;
+  ages?: [number, number];
 };
 /** `online`: Der Anbieter ist geprüft, das Angebot erscheint beim Swipen. */
 export type Published = Draft & { id: string; org: string; online?: boolean };
@@ -117,16 +123,19 @@ export type State = {
   /** Schon gewischte Angebote je Person */
   seen: Record<string, string[]>;
   category: Category;
+  /** Gewählter Reiter, wenn für ein Kind gesucht wird */
+  kidsArt: KidsArt;
   /** Zuletzt als Lena gewählte Person */
   lenaPick?: string;
 };
 
-const KEY = 'around-prototyp-v7';
+const KEY = 'around-prototyp-v8';
 
 const base = { phone: '', cc: '49', status: 'dabei' as const, demo: true, surprise: 'Alles zeigen', abilities: {} };
 export const demoPeople: Person[] = [
-  { ...base, id: 'rolf', name: 'Rolf Becker', relation: 'Papa', age: 66, ort: 'Homburg', channel: 'WhatsApp', phone: '0171 3920012', photo: rolfPhoto, interests: ['Fußball', 'Wandern', 'Werkeln'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 30 },
+  { ...base, id: 'mia', name: 'Mia', relation: 'Kind', age: 6, ort: 'Homburg', channel: 'WhatsApp', phone: '0171 5550199', photo: miaPhoto, kids: true, interests: ['Tiere', 'Basteln & Malen', 'Sport'], kinds: ['kinder'], km: 30 },
   { ...base, id: 'inge', name: 'Inge Müller', relation: 'Oma', age: 86, ort: 'Bischmisheim', channel: 'Anruf', phone: '069 90009012', photo: ingePhoto, interests: ['Singen & Musik', 'Kaffee & Kuchen', 'Karten & Spiele'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 20 },
+  { ...base, id: 'rolf', name: 'Rolf Becker', relation: 'Papa', age: 66, ort: 'Homburg', channel: 'WhatsApp', phone: '0171 3920012', photo: rolfPhoto, interests: ['Fußball', 'Wandern', 'Werkeln'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 30 },
 ];
 
 const ago = (days: number) => new Date(Date.now() - days * 864e5).toISOString();
@@ -135,6 +144,7 @@ const demoProposals = (): Proposal[] => [
   { id: 'd1', personId: 'inge', offerId: 'a03', date: demoDate('a03'), channel: 'Anruf', message: '', companion: true, status: 'zugesagt', at: ago(3) },
   { id: 'd2', personId: 'rolf', offerId: 'a04', date: demoDate('a04'), channel: 'WhatsApp', message: '', companion: true, status: 'gesendet', at: ago(1) },
   { id: 'd3', personId: 'inge', offerId: 'a18', date: demoDate('a18'), channel: 'Anruf', message: '', companion: true, status: 'anruf', callback: false, at: ago(1) },
+  { id: 'd5', personId: 'mia', offerId: 'k02', date: demoDate('k02'), channel: 'WhatsApp', message: '', companion: false, status: 'zugesagt', at: ago(2) },
 ];
 
 export const newPerson = (): Person => ({
@@ -152,7 +162,7 @@ export const initial = (): State => ({
   loggedOut: false,
   user: { vorname: '', kontakt: '', photo: '' },
   people: demoPeople,
-  activeId: 'rolf',
+  activeId: 'mia',
   self: { phone: '', cc: '49', vorname: '', geburtsjahr: '', ort: '', trustName: '', trustPhone: '', trustCc: '49' },
   provider: null,
   offer: null,
@@ -163,6 +173,7 @@ export const initial = (): State => ({
   offerPersonId: 'rolf',
   seen: {},
   category: 'aktivitaet',
+  kidsArt: 'einmal',
 });
 
 function load(): State {

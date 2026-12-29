@@ -73,7 +73,7 @@ export default function B5Interessen() {
   };
   return (
     <ScreenFrame gap={14}>
-      <StepHeader back="back" label={schrittLabels[4]} progress={{ current: 5, total: REGISTRIERUNG_SCHRITTE }} />
+      <StepHeader back="back" label={schrittLabels[4]} progress={{ current: 4, total: REGISTRIERUNG_SCHRITTE }} />
       <Heading size={28}>{d.title}</Heading>
       <Lead size={17}>{`${d.lead} (${interests.length} gewählt)`}</Lead>
       <ChipSelect id="interessen" multi label="Interessen" options={INTERESTS.map((label) => ({ label }))} value={interests} onChange={(v) => save({ interests: v })} error={tried && !interests.length ? 'Bitte wähle mindestens ein Interesse.' : null} />

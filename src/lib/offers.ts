@@ -1,5 +1,5 @@
 import { offers } from '../data/offers/offers';
-import type { Category, OfferItem } from '../data/offers/types';
+import type { Category, KidsArt, OfferItem } from '../data/offers/types';
 import fallback from '../assets/images/486531f329.jpg';
 import { addDays, dateIn, today } from './dates';
 import { distance } from './places';
@@ -12,6 +12,11 @@ export const categories: { id: Category; label: string; single: string }[] = [
   { id: 'ehrenamt', label: 'Ehrenamt', single: 'Ehrenamt' },
   { id: 'verein', label: 'Vereine', single: 'Verein' },
   { id: 'kinder', label: 'Kinder', single: 'Für Kinder' },
+];
+export const kidsArten: { id: KidsArt; label: string; single: string }[] = [
+  { id: 'einmal', label: 'Ausprobieren', single: 'Einmal ausprobieren' },
+  { id: 'hobby', label: 'Hobbys', single: 'Hobby' },
+  { id: 'zusammen', label: 'Jung & Alt', single: 'Für Jung und Alt' },
 ];
 
 const files = import.meta.glob<string>('../assets/offers/*.{jpg,webp,png}', { eager: true, import: 'default' });
@@ -31,9 +36,11 @@ const fromPublished = (p: Published): Offer => {
     return parts.filter((t) => t && !street.test(t)).pop() ?? 'In deiner Nähe';
   };
   const privat = p.kind === 'privat';
+  // Kinder und Jung & Alt erscheinen bei der Suche für Kinder.
+  const kids = !job && !!p.audience && p.audience !== 'erwachsene';
   const regular = [`${p.hours.replace('.', ',')} Std. pro Woche`, p.workTime?.trim(), p.start?.trim() && `Beginn: ${p.start.trim()}`].filter(Boolean).join(' · ');
   return {
-    id: p.id, category: job ? 'job' : 'aktivitaet', title: p.title, org: p.org, place: privat ? town() : p.place, address: privat ? p.place : undefined, km: 1,
+    id: p.id, category: job ? 'job' : kids ? 'kinder' : 'aktivitaet', art: kids ? (p.audience === 'kinder' ? 'einmal' : 'zusammen') : undefined, ages: kids ? p.ages : undefined, title: p.title, org: p.org, place: privat ? town() : p.place, address: privat ? p.place : undefined, km: 1,
     inDays: job ? undefined : days, time: job ? undefined : p.time, regular: job ? regular : undefined,
     price: job ? `${p.wage.replace('.', ',')} € pro Stunde` : 'Kostenlos', interests: offers.find((o) => o.id === p.gallery)?.interests ?? [], about: p.description || 'Neues Angebot aus deiner Nähe.',
     needs: p.requirements.join(', ') || 'Keine besonderen Voraussetzungen.', hint: 'Etwas Neues in der Nähe', photo: p.photos[0] || photos[p.gallery ?? (job ? 'j23' : 'a18')] || fallback, own: true, online: p.online, seats: job ? undefined : p.seats,
@@ -48,11 +55,16 @@ export const offerById = (id: string, s: State = getState(), p?: Person): Offer 
 
 const matches = (p: Person, o: Offer) => o.interests.filter((i) => p.interests.includes(i));
 
+/** Passt das Alter des Kindes? Ohne Altersangabe am Angebot immer. */
+const forAge = (p: Person, o: Offer) => !p.kids || !o.ages || p.age === undefined || (p.age >= o.ages[0] && p.age <= o.ages[1]);
+/** „4 bis 10 Jahre“ */
+export const agesText = (o: Offer) => o.ages && `${o.ages[0]} bis ${o.ages[1]} Jahre`;
+
 /** Alle Angebote einer Kategorie im Umkreis der Person, passende zuerst (auch schon gewischte). */
-export function poolFor(p: Person, c: Category, s: State = getState()): Offer[] {
+export function poolFor(p: Person, c: Category, s: State = getState(), art?: KidsArt): Offer[] {
   return allOffers(s, p)
     // Eigene Angebote erscheinen erst, wenn der Anbieter geprüft ist.
-    .filter((o) => o.category === c && o.km <= p.km && (!o.own || o.online)
+    .filter((o) => o.category === c && o.km <= p.km && (!o.own || o.online) && forAge(p, o) && (!art || o.art === art)
       // Das eigene Angebot schlägt man sich nicht selbst vor (Beispielpersonen teilen sich eine Welt).
       && !(o.own && p.me && s.provider && !s.persona))
     .map((o, i) => ({ o, i, score: (o.own ? 100 : 0) + matches(p, o).length }))
@@ -60,7 +72,7 @@ export function poolFor(p: Person, c: Category, s: State = getState()): Offer[] 
     .map((x) => x.o);
 }
 /** Was noch nicht gewischt wurde. */
-export const deckFor = (p: Person, c: Category, s: State = getState()): Offer[] => poolFor(p, c, s).filter((o) => !(s.seen[p.id] ?? []).includes(o.id) && !s.proposals.some((x) => x.personId === p.id && x.offerId === o.id && x.status !== 'abgesagt'));
+export const deckFor = (p: Person, c: Category, s: State = getState(), art?: KidsArt): Offer[] => poolFor(p, c, s, art).filter((o) => !(s.seen[p.id] ?? []).includes(o.id) && !s.proposals.some((x) => x.personId === p.id && x.offerId === o.id && x.status !== 'abgesagt'));
 
 const and = (l: string[]) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1]);
 /** Warum das Angebot passt, aus den echten Interessen der Person. */

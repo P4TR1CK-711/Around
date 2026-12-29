@@ -16,7 +16,7 @@ export const routes = { 'a5-wen-unterstuetzt-du': WenUnterstuetzt };
 
 export default function WenUnterstuetzt() {
   const { go } = useNav();
-  const [mode, setMode] = useState<Mode>(getFlow().mode === 'einladen' ? 'einladen' : 'profil');
+  const [mode, setMode] = useState<Mode>(getFlow().mode === 'bearbeiten' ? 'profil' : (getFlow().mode as Mode));
   const next = () => {
     // Nur eine noch nicht gefragte Person wird weiter bearbeitet, sonst beginnt eine neue.
     const current = personById(getFlow().id);

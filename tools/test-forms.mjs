@@ -2,11 +2,11 @@
 import { run } from './browser.mjs';
 
 /** Creates an account as Mia and leaves the browser on the role screen. */
-const account = async (p, h, start = true) => {
+const account = async (p, h, start = true, to = '02-rolle-waehlen') => {
   if (start) await h.open('a2-konto-erstellen');
   await h.type('Vorname', 'Mia'); await h.type('E-Mail oder Handynummer', 'mia@web.de'); await h.type('Passwort', 'geheim123');
   await p.click('label[for="consent"]'); await h.next(); await h.at('a4-bestaetigen');
-  await p.type('#code', '1234'); await h.next(); await h.at('02-rolle-waehlen');
+  await p.type('#code', '1234'); await h.next(); await h.at(to);
 };
 
 const flows = {
@@ -22,7 +22,7 @@ const flows = {
     await h.open('a1-start'); await h.clickText('button', 'Konto erstellen'); await h.at('a2-konto-erstellen');
     await h.type('Vorname', 'Mia'); await h.back(); await h.at('a1-start');
     await h.clickText('button', 'Konto erstellen'); await h.expectText('Mia');
-    await account(p, h, false); await h.pick('Für Angehörige'); await h.next(); await h.at('a5-wen-unterstuetzt-du');
+    await account(p, h, false); await h.pick('Für Oma'); await h.next(); await h.at('a5-wen-unterstuetzt-du');
     await p.reload(); await h.at('a5-wen-unterstuetzt-du'); await h.back(); await h.at('02-rolle-waehlen');
   },
   async login(p, h) {
@@ -33,7 +33,7 @@ const flows = {
   },
   /** Mama einladen, Zustimmung, swipen, vorschlagen: überall die richtigen Namen. */
   async inviteMama(p, h) {
-    await account(p, h); await h.pick('Für Angehörige'); await h.next(); await h.next(); await h.at('a6-profil-anlegen');
+    await account(p, h); await h.pick('Für Oma'); await h.next(); await h.next(); await h.at('a6-profil-anlegen');
     await h.next(); await h.expectErrors(['Namen', 'Ort', 'Telefonnummer']);
     await h.type('Vor- und Nachname', 'Maria Schmidt'); await h.clickText('[role=radio]', 'Mama'); await h.type('Wohnort', '66424 Homburg');
     await h.type('Handynummer', '06841 12345'); await h.next(); await h.expectError('Handynummer');
@@ -61,7 +61,7 @@ const flows = {
   },
   /** Alle Kategorien haben genug Karten; Nein, Rückgängig und Wischen mit der Maus. */
   async deck(p, h) {
-    await h.open('05-swipen');
+    await h.open('05-swipen'); await h.clickText('button', 'Papa Rolf'); await h.sleep(150);
     const first = await h.card(); await h.label('Nein'); await h.sleep(400); if ((await h.card()) === first) throw new Error('card did not change');
     await h.label('Rückgängig'); await h.sleep(300); if ((await h.card()) !== first) throw new Error('undo failed');
     await h.drag(-170); await h.sleep(500); if ((await h.card()) === first) throw new Error('drag left did nothing'); await h.at('05-swipen');
@@ -76,15 +76,43 @@ const flows = {
   /** Lena schlägt vor, Rolf nimmt an und lehnt ab, Sabine nimmt Peters Vorschlag an, Peter sieht es; eigenes Konto bleibt erhalten. */
   async personas(p, h) {
     const as = async (n, at) => { await h.goto('p1-personas'); await h.clickText('[data-screen] button,[data-screen] [role=button],[data-screen] [role=radio]', n); await h.at(at); };
-    await account(p, h); await as('Lena Schneider', '05-swipen'); await h.expectText('Papa Rolf');
+    await account(p, h); await as('Lena Schneider', '05-swipen'); await h.expectText('Papa Rolf'); await h.expectText('Mia');
     await h.goto('d1-deine-community'); await h.noText('Karl', 'Ayla', 'Ben,'); await h.clickText('[role=button],[role=radio],button', 'Papa Rolf'); await h.at('05-swipen');
     const t = await h.card(); await h.label('Ja'); await h.at('07-vorschlag-senden'); await h.next(); await h.at('08-vorschlag-gesendet');
     await as('Rolf Becker', 'r1-fuer-mich'); await h.expectText(t); await h.expectText('Wanderung im Bliesgau'); await h.noText('Vorschau');
     await h.clickText('button', 'Annehmen'); await h.expectText('Du bist dabei'); await h.clickText('button', 'Ablehnen'); await h.clickText('button', 'Keine Zeit'); await h.clickText('button', 'Absenden'); await h.expectText('Du hast abgelehnt');
-    await as('Lena Schneider', '05-swipen'); await h.goto('16-deine-naechsten-aktivitaeten'); await h.clickText('button', 'Zugesagt'); await h.expectText('Papa Rolf ist dabei'); await h.clickText('button', 'Vorbei'); await h.expectText('Papa Rolf möchte lieber nicht'); await h.expectText('Keine Zeit');
+    await as('Lena Schneider', '05-swipen'); await h.goto('16-deine-naechsten-aktivitaeten'); await h.clickText('button', 'Zugesagt'); await h.expectText('Papa Rolf ist dabei'); await h.clickText('button', 'Erledigt'); await h.expectText('Papa Rolf möchte lieber nicht'); await h.expectText('Keine Zeit');
     await as('Sabine Klein', '05-swipen'); await h.expectText('Peter hat dir etwas vorgeschlagen'); await h.goto('16-deine-naechsten-aktivitaeten'); await h.noText('Lena', 'Rolf', 'Inge'); await h.clickText('button', 'Annehmen'); await h.clickText('button', 'Zugesagt'); await h.expectText('Gymnastik zum Mitmachen');
     await as('Peter Schmitt', '13-verein-uebersicht'); await h.expectText('Hallo Peter'); await h.expectText('Sabine');
     await h.goto('p1-personas'); await h.clickText('button', 'Zurück zu meinem Konto'); await h.sleep(300); await h.goto('24-mein-konto-lena'); await h.expectText('Mia'); await h.goto('16-deine-naechsten-aktivitaeten'); await h.noText('Rolf', 'Sabine');
+  },
+  /** Eigenes Kind anlegen, Fehler prüfen, wischen, anmelden, zurücknehmen; danach Oma dazu, beides nebeneinander. */
+  async kind(p, h) {
+    await h.open('a1-start'); await h.clickText('button', 'Mein Kind'); await h.at('a2-konto-erstellen'); await account(p, h, false, 'a6-profil-anlegen'); await h.expectText('Mein Kind'); await h.noText('WhatsApp');
+    await h.next(); await h.expectErrors(['Namen', '0 bis 17', 'Ort', 'Telefonnummer']); await h.type('Deine Telefonnummer', '0171 2345678'); await h.type('Alter', '19'); await h.next(); await h.expectError('0 bis 17');
+    await h.type('Vorname', 'Emil'); await h.type('Alter', '9'); await h.type('Wohnort', '66424 Homburg'); await h.next(); await h.at('04-was-passt-zu-rolf'); await h.expectText('Was macht Emil Spaß'); await h.noText('Jobs', 'Ehrenamt', 'Überraschung');
+    await h.next(); await h.expectError('mindestens ein Interesse'); await h.clickText('button', 'Forschen'); await h.next(); await h.at('05-swipen'); await h.expectText('Mag Forschen'); await h.noText('Jobs', 'Ehrenamt', 'Papa', 'Lena');
+    const t = await h.card(); await h.label('Ja'); await h.sleep(400); await h.at('05-swipen'); await h.expectText('Emil ist angemeldet'); await h.clickText('button', 'Doch nicht'); await h.sleep(200); if ((await h.card()) !== t) throw new Error('undo of yes failed');
+    let n = 0; for (const tab of ['Hobbys', 'Jung & Alt', 'Ausprobieren']) { await h.clickText('[role=tab]', tab); await h.sleep(150); for (let i = 0; i < 30; i++) { const c = await h.card(); if (!c) break; if (/Musikgarten|Seepferdchen/.test(c)) throw new Error('wrong age: ' + c); n++; await h.label('Nein'); await h.sleep(300); } await h.expectText('Vorschläge für Emil'); }
+    if (n < 15) throw new Error(`only ${n} offers for a child of 9`);
+    await h.label('Person hinzufügen'); await h.at('a5-wen-unterstuetzt-du'); await h.pick('Oma, Opa'); await h.next(); await h.at('a6-profil-anlegen'); await h.type('Vor- und Nachname', 'Rosa Kern'); await h.clickText('[role=radio]', 'Oma'); await h.type('Wohnort', 'Homburg'); await h.type('Handynummer', '0171 2345678'); await h.next(); await h.at('a7-einverstaendnis-einholen');
+    await h.goto('05-swipen'); await h.expectText('Emil'); await h.expectText('Oma Rosa'); await h.goto('15-deine-kontakte'); await h.clickText('button', 'Emil'); await h.sleep(100); await h.expectText('Du entscheidest'); await h.goto('a1-start'); await h.goto('02-rolle-waehlen');
+  },
+  /** Verein stellt ein Kinderangebot ein: Alter geprüft, nur passende Kinder sehen es, Zusage zählt in der Übersicht. */
+  async kinderangebot(p, h) {
+    await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Peter Schmitt'); await h.at('13-verein-uebersicht'); await h.goto('14-anbieter-aktivitaet-erstellen');
+    await h.type('Titel', 'Kinderboule'); await h.type('Beschreibung', 'Wir spielen eine Stunde Boule auf dem Platz und trinken danach Saft.'); await h.setDate('Datum', new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)); await h.setDate('Uhrzeit', '15:00');
+    await h.clickText('button,[role=radio]', 'Kinder'); await h.sleep(100); await h.expectText('Führungszeugnis'); await h.type('Alter von', '9'); await h.type('bis', '4'); await h.next(); if (!(await h.errors()).length) throw new Error('age range not checked');
+    await h.type('Alter von', '5'); await h.type('bis', '8'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('Kinderboule');
+    await h.goto('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); if ((await h.card()) !== 'Kinderboule') throw new Error('offer not first for Mia: ' + (await h.card())); await h.label('Ja'); await h.sleep(400); await h.expectText('Mia ist angemeldet');
+    await h.clickText('button', 'Oma Inge'); await h.sleep(200); if ((await h.card()) === 'Kinderboule') throw new Error('offer shown to grandma');
+    await h.goto('24-mein-konto-lena'); await h.goto('p1-personas'); await h.clickText('[data-screen] button', 'Peter Schmitt'); await h.at('13-verein-uebersicht'); await h.expectText('Mia');
+  },
+  /** Lena meldet Mia an und lädt Oma Inge zum selben Angebot ein. */
+  async familie(p, h) {
+    await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); await h.clickText('[role=tab]', 'Jung & Alt'); await h.sleep(200);
+    const t = await h.card(); await h.label('Ja'); await h.sleep(400); await h.expectText('Mia ist angemeldet'); await h.clickText('button', 'Oma Inge dazu einladen'); await h.at('07-vorschlag-senden'); await h.expectText(t); await h.expectText('Mia geht hin'); await h.noText('Rolf');
+    await h.next(); await h.at('d5-lena-ruft-oma-inge-an'); await h.expectText(t); await h.clickText('button', 'Inge sagt Ja'); await h.goto('16-deine-naechsten-aktivitaeten'); await h.clickText('button', 'Zugesagt'); await h.expectText('Mia ist angemeldet'); await h.expectText('Oma Inge ist dabei');
   },
   async senior(p, h) {
     await h.open('b2-handynummer'); await h.type('Handynummer', '0151 98'); await h.next(); await h.expectError('zu kurz');
@@ -99,7 +127,7 @@ const flows = {
     await h.open('p1-personas'); await as('Sabine Klein'); const t = await h.card(); await h.label('Ja'); await h.sleep(400); await h.expectText('Du bist dabei'); await h.clickText('button', 'Doch nicht'); await h.sleep(200);
     if ((await h.card()) !== t) throw new Error('undo of yes failed');
     await h.clickText('[role=tab]', 'Jobs'); await h.sleep(200); await h.label('Details ansehen'); await h.sleep(300); await h.expectText('Verdienst im Monat'); await h.expectText('unfallversichert'); await h.clickText('button', 'Interesse melden'); await h.sleep(300); await h.expectText('Interesse gemeldet');
-    await as('Lena Schneider'); await h.expectText('Papa Rolf'); await h.expectText('Gymnastik'); await h.label('Ja'); await h.sleep(400); await h.at('07-vorschlag-senden'); await h.next(); await h.sleep(300);
+    await as('Lena Schneider'); await h.clickText('button', 'Papa Rolf'); await h.sleep(200); await h.expectText('Gymnastik'); await h.label('Ja'); await h.sleep(400); await h.at('07-vorschlag-senden'); await h.next(); await h.sleep(300);
     await as('Rolf Becker'); await h.clickText('button', 'Gymnastik'); await h.sleep(300); await h.clickText('button', 'anderen Tag'); await h.at('10b-rolf-anderer-tag'); await h.next(); await h.at('11-rolf-du-bist-dabei'); await h.expectText('Wunschtermin ist angefragt');
     await as('Peter Schmitt'); await h.expectText('Wunschtermin: Rolf'); await h.clickText('button', 'Bestätigen'); await h.sleep(200);
     await as('Lena Schneider'); await h.goto('16-deine-naechsten-aktivitaeten'); await h.clickText('button', 'Zugesagt'); await h.expectText('Papa Rolf ist dabei');
@@ -115,7 +143,7 @@ const flows = {
     await h.setDate('Datum', '2020-01-01'); await h.setDate('Uhrzeit', '18:30'); await h.next(); await h.expectError('Vergangenheit');
     await h.setDate('Datum', new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('Testturnen');
     await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('Testturnen'); await h.clickText('button', 'Prüfung abschließen');
-    await h.goto('05-swipen'); await h.clickText('button', 'Beispielpersonen'); await h.sleep(200); if ((await h.card()) !== 'Testturnen') throw new Error('own offer not first in deck'); await h.label('Details ansehen'); await h.at('angebot-neu'); await h.expectText('TV Testheim');
+    await h.goto('05-swipen'); await h.clickText('button', 'Beispielpersonen'); await h.sleep(200); await h.clickText('button', 'Papa Rolf'); await h.sleep(200); if ((await h.card()) !== 'Testturnen') throw new Error('own offer not first in deck'); await h.label('Details ansehen'); await h.at('angebot-neu'); await h.expectText('TV Testheim');
   },
   /** „Oma Inge“ als Name eingetippt; danach neues Konto auf demselben Gerät: nichts bleibt vom alten übrig. */
   async secondAccount(p, h) {
@@ -148,7 +176,7 @@ const res = await run(Object.keys(flows).filter((f) => !want.length || want.incl
   const h = {
     async open(slug) { await page.goto(url + '#/a1-start'); await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); }); await page.goto(url + '#/' + slug); await page.reload(); await h.at(slug); },
     async goto(slug) { await page.evaluate((s) => { location.hash = '/' + s; }, slug); await h.at(slug); },
-    async at(slug) { let now; for (let i = 0; i < 25; i++) { await new Promise((r) => setTimeout(r, 60)); now = await page.evaluate(() => document.querySelector('[data-screen]')?.dataset.screen); if (now === slug) break; } if (now !== slug) throw new Error(`expected screen ${slug}, at ${now}`); },
+    async at(slug) { let now; for (let i = 0; i < 25; i++) { await new Promise((r) => setTimeout(r, 60)); now = await page.evaluate(() => document.querySelector('[data-screen]')?.dataset.screen); if (now === slug) break; } if (now !== slug) throw new Error(`expected screen ${slug}, at ${now} (${await page.evaluate(() => location.hash + ' ' + document.querySelector('[data-screen]')?.innerText.slice(0, 160).replace(/\n/g, ' | '))})`); },
     async input(label) {
       const id = await page.evaluate((l) => [...document.querySelectorAll('label')].find((x) => x.textContent.trim().startsWith(l))?.htmlFor, label);
       if (!id) throw new Error(`no field "${label}"`);

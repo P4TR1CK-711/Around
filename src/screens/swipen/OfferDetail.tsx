@@ -3,13 +3,13 @@ import { useState, type ComponentType } from 'react';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Tap } from '../../components/Tap';
-import { allOffers, contactFor, dateOf, longDate, monthlyPay, offerById, reasonFor, timeText, whenText, withKm } from '../../lib/offers';
+import { agesText, allOffers, contactFor, dateOf, longDate, monthlyPay, offerById, reasonFor, timeText, whenText, withKm } from '../../lib/offers';
 import { isPast, statusText } from '../../lib/status';
 import { activePerson, displayName, firstName, updateProposal, useStore } from '../../lib/store';
 import { minijobLimit } from '../../lib/validate';
 import { sameDayText } from '../vorschlag/parts/sameDay';
 import { useNav } from '../../nav';
-import { accept, direct, kidsNote } from './accept';
+import { accept, direct, grownUpFor, inviteAlong, kidsNote } from './accept';
 import { pillsOf } from './pills';
 import { spokenText, Vorlesen } from './Vorlesen';
 import s from './OfferDetail.module.css';
@@ -50,6 +50,8 @@ function OfferDetail({ id }: { id?: string }) {
       { icon: 'check-b35f00-20', label: 'Versicherung', value: 'Über den Betrieb unfallversichert.' },
     ] : []),
     ...(o.category === 'ehrenamt' ? [{ icon: 'check-b35f00-20', label: 'Versicherung', value: 'Frag den Verein, wie du versichert bist.' }] : []),
+    ...(o.ages ? [{ icon: 'smile-b35f00-18', label: 'Alter', value: agesText(o)! }] : []),
+    ...(o.category === 'kinder' ? [{ icon: 'shield-b35f00-20', label: 'Sicherheit', value: 'Geprüfter Anbieter mit Führungszeugnis der Betreuenden.' }] : []),
     { icon: 'info-b35f00-20', label: 'Voraussetzungen', value: o.needs },
     ...(o.ride ? [{ icon: 'car-b35f00-18', label: 'Fahrdienst', value: 'Abholen und Heimbringen ist möglich.' }] : []),
     { icon: 'users-b35f00-16', label: 'Fragen vorab', value: o.own ? `${o.org}\nNachricht über AROUND` : `${contact.name}\nTelefon ${contact.phone} (Beispielnummer)` },
@@ -60,13 +62,15 @@ function OfferDetail({ id }: { id?: string }) {
   const active = proposal?.status === 'zugesagt' && !isPast(d);
   const job = p.me && o.category === 'job';
   const overlap = p.me && !proposal ? sameDayText(state, p, d, o.id) : '';
+  const along = grownUpFor(o, state);
   const cancel = () => {
     updateProposal(proposal!.id, { status: 'abgesagt', cancelled: true });
     setFrage(false);
   };
   const yes = () => {
     accept(p, o, go);
-    if (direct(p)) go('16-deine-naechsten-aktivitaeten');
+    // Für Jung und Alt: gleich fragen, wer mitkommt
+    if (direct(p) && !(p.kids && grownUpFor(o, state))) go('16-deine-naechsten-aktivitaeten');
   };
 
   return (
@@ -103,6 +107,7 @@ function OfferDetail({ id }: { id?: string }) {
       <div className={s.spacer} />
       {overlap && <p className={s.note}>{overlap}</p>}
       {status && <p className={s.status} role="status">{status}</p>}
+      {active && p.kids && along && <Button kind="primary" onClick={() => inviteAlong(along, o, go)}>{`${displayName(along)} dazu einladen`}</Button>}
       {active && (frage ? (
         <>
           <p className={s.question}>Wirklich absagen? {p.me || p.kids ? 'Der Anbieter bekommt Bescheid.' : `${displayName(p)} und der Anbieter bekommen Bescheid.`}</p>

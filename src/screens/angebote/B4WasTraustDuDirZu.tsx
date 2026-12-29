@@ -32,7 +32,7 @@ export default function B4WasTraustDuDirZu() {
   };
   return (
     <ScreenFrame gap={12}>
-      <StepHeader back="back" label={schrittLabels[3]} progress={{ current: 4, total: REGISTRIERUNG_SCHRITTE }} />
+      <StepHeader back="back" label={schrittLabels[3]} progress={{ current: 3, total: REGISTRIERUNG_SCHRITTE }} />
       <Heading size={28}>{d.title}</Heading>
       <Lead size={16}>{d.lead}</Lead>
       {d.groups.map((g) => (

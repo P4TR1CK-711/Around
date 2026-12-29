@@ -35,7 +35,7 @@ export default function B3UeberMich() {
   });
   return (
     <ScreenFrame gap={14}>
-      <StepHeader back="back" label={schrittLabels[2]} progress={{ current: 3, total: REGISTRIERUNG_SCHRITTE }} />
+      <StepHeader back="back" label={schrittLabels[2]} progress={{ current: 2, total: REGISTRIERUNG_SCHRITTE }} />
       <Heading size={30}>{d.title}</Heading>
       <TextInput {...f.field('vorname')} label="Vorname" icon="user-6e6475-20-2" autoComplete="given-name" placeholder="z. B. Sabine" />
       <TextInput {...f.field('geburtsjahr')} label="Geburtsjahr" icon="cal-6e6475-20" inputMode="numeric" maxLength={4} autoComplete="bday-year" placeholder="z. B. 1958" />

@@ -9,7 +9,7 @@ export function PersonaBar() {
   const { persona } = useStore();
   const p = personas.find((x) => x.id === persona);
   // Nicht auf der Auswahl selbst und nicht bei Anmeldung und Einladung
-  if (!p || /^(p1|a\d)/.test(slug)) return null;
+  if (!p || /^(p1|a\d|e3)/.test(slug)) return null;
   return (
     <div className={s.bar}>
       <div className={s.pill}>

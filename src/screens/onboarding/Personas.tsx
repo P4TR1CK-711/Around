@@ -26,7 +26,7 @@ export default function Personas() {
     <Screen variant="flow" gap={12}>
       <StepHeader to="back" label="Beispielpersonen" />
       <Title>Als wen möchtest du AROUND ansehen?</Title>
-      <Lead size={16}>Fünf Beispielpersonen aus dem Projekt. Alle teilen sich dieselben Vorschläge: Was Lena vorschlägt, kann Rolf annehmen.</Lead>
+      <Lead size={16}>Fünf Menschen, fünf Blickwinkel. Alle teilen sich dieselben Vorschläge: Was Lena vorschlägt, kann Rolf annehmen.</Lead>
       <ul className={s.list}>
         {personas.map((p) => (
           <li key={p.id}>

@@ -21,7 +21,7 @@ const write = (store: Storage, key: string, value: unknown) => {
 
 // ---------- Person anlegen oder einladen (a5 bis a8) ----------
 
-export type Mode = 'profil' | 'einladen';
+export type Mode = 'kind' | 'profil' | 'einladen';
 /** `id`: die Person, die gerade angelegt oder geändert wird ('' = noch nicht gespeichert). `n` trennt die Formular-Entwürfe. */
 type Flow = { n: number; id: string; mode: Mode | 'bearbeiten'; photo: string };
 
@@ -53,6 +53,17 @@ export const setConsent = (id: string, on: boolean) => write(sessionStorage, CON
 
 /** Hinweis bei Wohnorten außerhalb des Pilotgebiets (blockiert nichts). */
 export const PILOT_HINT = 'AROUND startet im Raum Homburg und Saarbrücken. Entfernungen rechnen wir vorerst ab Homburg.';
+
+// ---------- Auswahl auf der Startseite ----------
+
+/** Für wen zuerst gesucht wird; ist nach der Anmeldung in der Rollenwahl schon angekreuzt. */
+export type Ziel = 'kind' | 'angehoerige' | 'selbst' | 'anbieter' | '';
+let ziel: Ziel = (sessionStorage.getItem('around-ziel') ?? '') as Ziel;
+export const getZiel = () => ziel;
+export const setZiel = (z: Ziel) => {
+  ziel = z;
+  sessionStorage.setItem('around-ziel', z);
+};
 
 // ---------- Verschickte Einladungen ----------
 

@@ -1,7 +1,7 @@
 // Gemeinsame Texte und Regeln für die Vorschlags-Screens
 import type { InfoRowData } from '../../../data/vorschlag/types';
 import { costText, longDate, timeText, type Offer } from '../../../lib/offers';
-import { addressOf, update, type Person } from '../../../lib/store';
+import { addressOf, firstName, getState, update, type Person } from '../../../lib/store';
 import type { Current } from './useProposal';
 
 /** Gründe für ein Nein (10c, r1 und 16) */
@@ -19,7 +19,13 @@ const greetings: Partial<Record<Offer['category'], string>> = {
   ehrenamt: 'da könnten sie dich gut gebrauchen!',
   verein: 'vielleicht ist der Verein was für dich!',
 };
+/** Geht ein Kind schon hin, wird das zum Grund der Einladung. */
+const kidGoing = (offer: Offer) => {
+  const s = getState();
+  return s.people.find((k) => k.kids && s.proposals.some((x) => x.personId === k.id && x.offerId === offer.id && x.status === 'zugesagt'));
+};
 export const defaultMessage = (person: Person, offer: Offer, companion: boolean) =>
+  kidGoing(offer) ? `${addressOf(person)}, ${firstName(kidGoing(offer)!.name)} geht hin und freut sich, wenn du mitkommst!${companion ? ' Ich bin auch dabei.' : ''}` :
   `${addressOf(person)}, ${greetings[offer.category] ?? 'das wär doch was für dich!'}${companion ? ' Beim ersten Mal komme ich mit.' : ''}`;
 
 /** Termin, Uhrzeit, Ort und Begleitung, so wie die Person sie sieht. */

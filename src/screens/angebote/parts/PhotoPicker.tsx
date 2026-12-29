@@ -2,8 +2,8 @@ import { Dashed } from '../../../components/Dashed';
 import { Icon } from '../../../components/Icon';
 import { pickPhoto } from '../../../components/form/Fields';
 import { toast } from '../../../components/Toast';
-import type { ProviderKind } from '../../../lib/store';
-import { gallery, suggestPhoto } from './gallery';
+import type { Audience, ProviderKind } from '../../../lib/store';
+import { gallery, galleryChoice } from './gallery';
 import s from './PhotoPicker.module.css';
 
 type Props = {
@@ -14,19 +14,20 @@ type Props = {
   /** Selbst gewähltes Bild; sonst gilt der Vorschlag zum Titel */
   picked?: string;
   onPick: (id: string) => void;
+  audience?: Audience;
   max?: number;
 };
 
 /** Eigene Fotos oder, solange es keines gibt, ein Bild aus der Auswahl. */
-export function PhotoPicker({ kind, title, photos, onPhotos, picked, onPick, max = 1 }: Props) {
-  const chosen = picked ?? suggestPhoto(kind, title);
+export function PhotoPicker({ kind, title, photos, onPhotos, picked, onPick, audience, max = 1 }: Props) {
+  const chosen = galleryChoice(kind, title, audience, picked);
   return (
     <div className={s.root}>
       {!photos.length && (
         <>
           <p className={s.label} id="bildwahl">Wähle ein Bild</p>
           <div className={s.grid} role="radiogroup" aria-labelledby="bildwahl">
-            {gallery(kind).map((g) => (
+            {gallery(kind, audience).map((g) => (
               <button key={g.id} type="button" role="radio" aria-checked={g.id === chosen} aria-label={`Bild: ${g.label}`} className={s.pick} style={{ backgroundImage: `url("${g.url}")` }} onClick={() => onPick(g.id)}>
                 {g.id === chosen && <span className={s.check} aria-hidden>✓</span>}
               </button>

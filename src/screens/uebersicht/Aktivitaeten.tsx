@@ -21,7 +21,7 @@ export const routes = { '16-deine-naechsten-aktivitaeten': Aktivitaeten };
 const tabs: { id: Gruppe; titel: string; leer: string }[] = [
   { id: 'offen', titel: 'Offen', leer: 'Gerade ist nichts offen.' },
   { id: 'zugesagt', titel: 'Zugesagt', leer: 'Noch nichts zugesagt.' },
-  { id: 'vorbei', titel: 'Vorbei', leer: 'Hier landet, was vorbei, abgelehnt oder abgesagt ist.' },
+  { id: 'vorbei', titel: 'Erledigt', leer: 'Hier landet, was vorbei, abgelehnt oder abgesagt ist.' },
 ];
 
 /** Stand aus lib/status, ergänzt um Gründe bzw. die Erinnerung. */

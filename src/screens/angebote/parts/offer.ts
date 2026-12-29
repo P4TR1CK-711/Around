@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { addDays, allOffers, today } from '../../../lib/offers';
 import { getState, update, userName, type Draft, type ProviderKind, type Published } from '../../../lib/store';
-import { suggestPhoto } from './gallery';
+import { galleryChoice } from './gallery';
 import { futureDate, type Rule } from '../../../lib/validate';
 
 export const requirementOptions = [
@@ -67,7 +67,7 @@ const asPublished = (d: Draft, id: string): Published => ({
   ...d,
   id,
   title: d.title.trim(),
-  gallery: d.photos.length ? undefined : d.gallery ?? suggestPhoto(d.kind, d.title),
+  gallery: d.photos.length ? undefined : galleryChoice(d.kind, d.title, d.audience, d.gallery),
   org: orgName(d.kind),
   online: getState().provider?.kind === d.kind && !!getState().provider?.verified,
 });

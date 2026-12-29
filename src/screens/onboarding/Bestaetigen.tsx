@@ -4,7 +4,7 @@ import { bestaetigen as d } from '../../data/onboarding/konto';
 import { setDemo, update, useStore } from '../../lib/store';
 import { isEmail, parsePhone } from '../../lib/validate';
 import { useNav } from '../../nav';
-import { konto } from './flow';
+import { getZiel, konto, resetFlow, setFlow, setZiel } from './flow';
 import { Screen } from './parts/Screen';
 import { StepHeader } from './parts/StepHeader';
 import { Lead, Title } from './parts/Text';
@@ -23,7 +23,14 @@ export default function Bestaetigen() {
     // Ein eigenes Konto startet ohne Beispielpersonen.
     setDemo(false);
     update({ persona: '', loggedIn: true, loggedOut: false });
-    go(d.next);
+    // Wer auf der Startseite schon gewählt hat, wird nicht noch einmal gefragt.
+    const ziel = getZiel();
+    setZiel('');
+    if (!ziel) return go(d.next);
+    update({ role: ziel === 'kind' ? 'angehoerige' : ziel });
+    resetFlow();
+    if (ziel !== 'anbieter') setFlow({ mode: ziel === 'kind' ? 'kind' : 'profil' });
+    go({ kind: 'a6-profil-anlegen', angehoerige: 'a5-wen-unterstuetzt-du', selbst: 'b1-gut-lesbar', anbieter: 'c1-wer-bietet-an' }[ziel]);
   };
   return (
     <Screen variant="flow" gap={14}>

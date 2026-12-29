@@ -47,7 +47,7 @@ export default function B6Vertrauensperson() {
   });
   return (
     <ScreenFrame gap={14}>
-      <StepHeader back="back" label={schrittLabels[5]} progress={{ current: 6, total: REGISTRIERUNG_SCHRITTE }} />
+      <StepHeader back="back" label={schrittLabels[5]} progress={{ current: 5, total: REGISTRIERUNG_SCHRITTE }} />
       <Heading size={28}>{d.title}</Heading>
       <Lead size={17}>{d.lead}</Lead>
       <div className={s.card}>

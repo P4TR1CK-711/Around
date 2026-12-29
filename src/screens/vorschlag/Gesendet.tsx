@@ -30,17 +30,19 @@ export default function Gesendet() {
   const { p, person } = c;
   const name = displayName(person);
   const call = p.channel === 'Anruf';
+  /** Einladung noch offen: Der Vorschlag wartet, bis die Person zugesagt hat. */
+  const wartet = person.status === 'eingeladen' && !call;
   const open = p.status === 'gesendet' || (p.status === 'anruf' && !p.callback);
   const done = (title: string, sub?: string): InfoRowData => ({ tone: 'done', icon: 'check-white-16', title, sub });
   const pending = (title: string, sub: string): InfoRowData => ({ tone: 'pending', icon: 'check-a69dad-16', title, sub });
-  const steps = [done(call ? 'Für dein Telefonat notiert' : `Per ${p.channel} gesendet`, sentAt(p.at))];
-  if (!call) steps.push(open ? pending(`Von ${name} geöffnet`, 'noch nicht') : done(`Von ${name} geöffnet`));
+  const steps = [wartet ? pending('Vorgemerkt', `geht raus, sobald ${name} die Einladung annimmt`) : done(call ? 'Für dein Telefonat notiert' : `Per ${p.channel} gesendet`, sentAt(p.at))];
+  if (!call && !wartet) steps.push(open ? pending(`Von ${name} geöffnet`, 'noch nicht') : done(`Von ${name} geöffnet`));
   steps.push(open ? pending(call ? `Anruf bei ${name}` : `Antwort von ${name}`, 'ausstehend') : done(statusText(p, person)));
   return (
     <ConfirmPage
       bg="var(--weiss)" gap={16} confetti={p.status === 'abgesagt' ? undefined : 0} deko="orange" icon={{ name: 'send-b35f00-44', size: 44, pad: 26 }}
-      title={!open ? `Stand bei ${name}` : call ? `Ruf ${name} an` : 'Dein Vorschlag ist unterwegs!'} titleSize={26}
-      text={!open ? undefined : call ? 'Dein Vorschlag ist notiert. Der Anruf steht noch aus.' : `${name} bekommt gleich deine Nachricht. Wir sagen dir Bescheid, sobald ${name} antwortet.`}
+      title={!open ? `Stand bei ${name}` : call ? `Ruf ${name} an` : wartet ? 'Dein Vorschlag ist vorgemerkt' : 'Dein Vorschlag ist unterwegs!'} titleSize={26}
+      text={!open ? undefined : call ? 'Dein Vorschlag ist notiert. Der Anruf steht noch aus.' : wartet ? `${name} hat deine Einladung noch nicht beantwortet. Danach geht der Vorschlag automatisch raus.` : `${name} bekommt gleich deine Nachricht. Wir sagen dir Bescheid, sobald ${name} antwortet.`}
       actions={
         <>
           <Button kind="primary" className={base.stretch} to="05-swipen" onClick={() => swipeFor(person, go)}>Weitere Vorschläge ansehen</Button>

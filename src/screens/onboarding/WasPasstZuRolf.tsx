@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Button } from '../../components/Button';
 import { ChipSelect, Segmented, Slider } from '../../components/form/Fields';
-import { INTERESTS } from '../../data/offers/types';
+import { INTERESTS, KIDS_INTERESTS } from '../../data/offers/types';
 import { categories } from '../../lib/offers';
 import { activePerson, firstName, update, updatePerson, useStore } from '../../lib/store';
 import { useNav } from '../../nav';
@@ -27,6 +27,10 @@ export default function WasPasstZuRolf() {
   const next = () => {
     setTried(true);
     if (!p.interests.length) return document.getElementById('interessen')?.focus();
+    if (p.kids) {
+      update({ category: 'kinder' });
+      return go('05-swipen');
+    }
     if (!chosenKinds.length) return document.getElementById('arten')?.focus();
     update({ category: chosenKinds[0].id });
     go('05-swipen');
@@ -35,12 +39,12 @@ export default function WasPasstZuRolf() {
     <Screen variant="card" gap={12}>
       <StepHeader to="back" label="Schritt 2 von 2" />
       <ProgressBars total={2} done={2} />
-      <Title size={26}>{p.me ? 'Was passt zu dir?' : `Was passt zu ${first}?`}</Title>
+      <Title size={26}>{p.me ? 'Was passt zu dir?' : `${p.kids ? `Was macht ${first} Spaß?` : `Was passt zu ${first}?`}`}</Title>
       <div className={s.section}>
         <p className={s.sectionTitle}>Interessen</p>
-        <ChipSelect id="interessen" multi label="Interessen" options={INTERESTS.map((label) => ({ label }))} value={p.interests} onChange={(interests) => updatePerson(p.id, { interests })} error={tried && !p.interests.length ? 'Bitte wähle mindestens ein Interesse.' : null} />
+        <ChipSelect id="interessen" multi label="Interessen" options={(p.kids ? KIDS_INTERESTS : INTERESTS).map((label) => ({ label }))} value={p.interests} onChange={(interests) => updatePerson(p.id, { interests })} error={tried && !p.interests.length ? 'Bitte wähle mindestens ein Interesse.' : null} />
       </div>
-      <div className={s.section}>
+      {!p.kids && <div className={s.section}>
         <p className={s.sectionTitle}>Was darf es sein?</p>
         <ChipSelect
           id="arten"
@@ -51,7 +55,7 @@ export default function WasPasstZuRolf() {
           onChange={(labels) => updatePerson(p.id, { kinds: kinds.filter((c) => labels.includes(c.label)).map((c) => c.id) })}
           error={tried && !chosenKinds.length ? 'Bitte wähle mindestens eine Art.' : null}
         />
-      </div>
+      </div>}
       <div className={s.section}>
         <div className={s.radiusRow}>
           <p className={s.radiusTitle}>Umkreis</p>
@@ -59,7 +63,7 @@ export default function WasPasstZuRolf() {
         </div>
         <Slider label="Umkreis in Kilometern" min={1} max={30} value={km} onChange={(v) => updatePerson(p.id, { km: v })} valueText={`bis ${km} Kilometer`} />
       </div>
-      <div className={s.section}>
+      {!p.kids && <div className={s.section}>
         <p className={s.sectionTitle}>{p.me ? 'Wie viel Überraschung magst du?' : `Wie viel Überraschung mag ${first}?`}</p>
         <p className={s.note}>{p.me ? 'Bei einer Überraschung siehst du nur Tag und Ort.' : `Bei einer Überraschung sieht ${first} nur Tag und Ort.`}</p>
         <Segmented label="Überraschung" options={surprises} value={p.surprise} onChange={(surprise) => updatePerson(p.id, { surprise })} />
@@ -70,7 +74,7 @@ export default function WasPasstZuRolf() {
               ? 'Wohin es genau geht, bleibt eine Überraschung.'
               : `${p.me ? 'Du siehst' : `${first} sieht`} Tag, Uhrzeit und Ort. Das lässt sich jederzeit ändern.`}
         </p>
-      </div>
+      </div>}
       <Spacer />
       <Button kind="primary" className={s.btn} onClick={next}>Vorschläge ansehen</Button>
     </Screen>

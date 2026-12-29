@@ -4,7 +4,7 @@ import type { PricePlanData } from './types';
 export const preise = {
   headerLabel: 'Preise für Anbieter',
   title: 'Was kostet AROUND?',
-  lead: 'Für Senioren und Familien ist AROUND immer kostenlos. Du zahlst erst, wenn wir dein Angebot geprüft haben, per Rechnung.',
+  lead: 'Für Familien und alle, die suchen, ist AROUND immer kostenlos. Du zahlst erst, wenn wir dein Angebot geprüft haben, per Rechnung.',
   plans: [
     { icon: 'user-5b3fa8-22', title: 'Privatperson', text: 'Nachbarschaftsangebote, bis 2 gleichzeitig', price: '0 €', unit: 'kostenlos' },
     { icon: 'users-6e6475-24', title: 'Verein', text: 'Unbegrenzt Angebote, Vereinsprofil, Statistik', price: '60 €', unit: 'pro Jahr', badge: 'BELIEBT', featured: true },

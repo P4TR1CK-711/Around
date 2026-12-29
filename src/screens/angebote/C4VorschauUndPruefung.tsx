@@ -6,6 +6,7 @@ import { vorschau as d } from '../../data/angebote/angebot';
 import { categories, whenText } from '../../lib/offers';
 import { useStore } from '../../lib/store';
 import { useNav } from '../../nav';
+import { audienceText } from './parts/Audience';
 import { Notice } from './parts/Notice';
 import { formRoute, LIMIT_TEXT, plaetze, previewOffer, publish } from './parts/offer';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
@@ -30,9 +31,11 @@ export default function C4VorschauUndPruefung() {
     );
   }
   const o = previewOffer(draft);
+  const audience = audienceText(draft);
   const details = [
     { icon: 'pin-6e6475-18', text: `${o.org} · ${o.place}` },
     { icon: 'clock-6e6475-18', text: draft.kind === 'firma' ? whenText(o) : `${whenText(o)} · ${plaetze(draft.seats)}` },
+    ...(audience ? [{ icon: 'smile-b35f00-18', text: audience }] : []),
     ...draft.requirements.map((r) => ({ icon: 'check-6e6475-16', text: r })),
   ];
   const submit = () => {

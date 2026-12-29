@@ -3,7 +3,7 @@
 Prototyp für das Modul Digital Entrepreneurship (React, TypeScript, Vite). Kein Backend: Es wird nichts verschickt, Eingaben bleiben im eigenen Browser. Personen und Angebote sind erfunden, die Fotos sind KI-generiert.
 
 **Ansehen:** https://around-prototyp.netlify.app
-Tipp: „Erst mal umsehen: Beispielpersonen“ wählen, als Lena etwas vorschlagen, dann zu Rolf wechseln und antworten.
+Tipp: „Erst mal umsehen: Beispielpersonen“ wählen, als Lena für Tochter Mia, Oma Inge oder Papa Rolf aussuchen, dann zu Rolf wechseln und antworten.
 
 ## Starten
 

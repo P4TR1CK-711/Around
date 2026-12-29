@@ -8,7 +8,7 @@ import { toast } from '../../components/Toast';
 import { avatar } from '../../lib/live';
 import { inPilotArea } from '../../lib/places';
 import { addPerson, firstName, newPerson, personById, update, updatePerson, useStore } from '../../lib/store';
-import { name, phone, place, type Rule } from '../../lib/validate';
+import { isEmail, name, phone, place, type Rule } from '../../lib/validate';
 import { useNav } from '../../nav';
 import { getFlow, PILOT_HINT, resetFlow, setFlow } from './flow';
 import { Photo } from './parts/Photo';
@@ -31,35 +31,37 @@ const relationRule: Rule = (v) => (v ? null : 'Bitte wähle, wer die Person für
 export default function ProfilAnlegen() {
   const { go } = useNav();
   const state = useStore();
+  const { user } = state;
   const { mode, id, n } = getFlow();
   const invite = mode === 'einladen';
+  /** Eigenes Kind: kürzeres Formular, keine Nummer, keine Einladung */
+  const kid = mode === 'kind' || !!personById(id, state)?.kids;
   const existing = personById(id, state);
   const edit = mode === 'bearbeiten' && !!existing;
   const me = !!existing?.me;
   const [draft] = useState(newPerson);
   // Neue Personen: Die Beziehung wird nicht vorausgewählt.
-  const base = existing ?? { ...draft, relation: '' };
+  const base = existing ?? { ...draft, relation: kid ? 'Kind' : '' };
   const channels = invite ? ['WhatsApp', 'SMS'] : ['WhatsApp', 'SMS', 'Anruf'];
   const [photo, setPhoto] = useState(getFlow().photo || base.photo);
   type V = { name: string; age: string; ort: string; phone: string; cc: string; relation: string; channel: string };
   const f = useForm<V>(
-    { name: base.name, age: base.age ? String(base.age) : '', ort: base.ort, phone: base.phone, cc: base.cc, relation: base.relation, channel: base.channel },
+    { name: base.name, age: base.age === undefined ? '' : String(base.age), ort: base.ort, phone: base.phone || (kid && !isEmail(user.kontakt) ? user.kontakt : ''), cc: base.cc, relation: base.relation, channel: base.channel },
     {
       name,
-      ...(me ? {} : { relation: relationRule }),
+      ...(me || kid ? {} : { relation: relationRule }),
       // Beim Ändern bleibt leer erlaubt, was schon vorher leer war.
-      ...(invite ? { ort: (x: string) => (x.trim() ? place(x) : null) } : { age: dependsOn<V>((v) => (v.relation === 'Kind' ? (v.age.trim() ? age(3, 17) : () => 'Bitte gib das Alter an (3 bis 17).') : age(18, 115))), ort: dependsOn<V>((v) => (edit && !existing.ort && !v.ort.trim() ? null : place)) }),
-      // Kinder bekommen keine Nachrichten, also auch keine Nummer
-      phone: dependsOn<V>((v) => (v.relation === 'Kind' || (edit && !existing.phone && !v.phone.trim()) ? null : phone(v.cc, v.channel !== 'Anruf' || invite))),
+      ...(invite ? { ort: (x: string) => (x.trim() ? place(x) : null) } : { age: dependsOn<V>((v) => (kid ? (/^\d+$/.test(v.age.trim()) && +v.age <= 17 ? () => null : () => 'Bitte gib das Alter an (0 bis 17).') : age(18, 115))), ort: dependsOn<V>((v) => (edit && !existing.ort && !v.ort.trim() ? null : place)) }),
+      // Beim Kind ist es die Nummer der Eltern, für Rückfragen des Anbieters
+      phone: dependsOn<V>((v) => ((edit && !existing.phone && !v.phone.trim()) ? null : phone(v.cc, !kid && (v.channel !== 'Anruf' || invite)))),
     },
     `person-${n}`,
   );
   const v = f.values;
   const channel = channels.includes(v.channel) ? v.channel : 'WhatsApp';
   const first = firstName(v.name);
-  const kid = v.relation === 'Kind';
-  // „Kind“ nur beim Neuanlegen mit Alter, ein angelegtes Kind bleibt eines
-  const options = existing?.kids ? ['Kind'] : !existing && !invite ? [...relations, 'Kind'] : existing && !me && !relations.includes(existing.relation) ? [...relations, existing.relation] : relations;
+  // Eine frei eingetragene Beziehung bleibt wählbar
+  const options = existing && !me && !relations.includes(existing.relation) ? [...relations, existing.relation] : relations;
   // Der Hinweis erscheint erst, wenn der Ort fertig getippt ist.
   const [ortDone, setOrtDone] = useState(true);
   const ort = f.field('ort');
@@ -78,11 +80,10 @@ export default function ProfilAnlegen() {
       return go('back');
     }
     if (kid) {
-      addPerson({ ...draft, ...data, phone: '', status: 'dabei', kids: true, kinds: ['kinder'], interests: ['Kinder'] });
+      addPerson({ ...draft, ...data, status: 'dabei', kids: true, kinds: ['kinder'], km: 25 });
       update({ category: 'kinder' });
       resetFlow();
-      toast(`${firstName(data.name)} ist angelegt.`);
-      return go('05-swipen');
+      return go('04-was-passt-zu-rolf');
     }
     if (existing) {
       updatePerson(existing.id, data);
@@ -96,20 +97,21 @@ export default function ProfilAnlegen() {
 
   return (
     <Screen variant="flow" gap={12}>
-      <StepHeader to="back" label={edit ? 'Daten ändern' : invite ? 'Person einladen' : 'Profil anlegen'} />
+      <StepHeader to="back" label={edit ? 'Daten ändern' : invite ? 'Person einladen' : kid ? 'Mein Kind' : 'Profil anlegen'} />
       {invite && <Lead size={16}>Für die Einladung reichen Name und Handynummer.</Lead>}
+      {kid && !edit && <Lead size={16}>Der Vorname reicht. Anbieter sehen Name und Alter erst, wenn du dein Kind anmeldest.</Lead>}
       <div className={s.profile}>
         <Photo src={photo || avatar(v.name.trim() || '+', '#fff1e0', '#a35500')} className={s.photo} />
         <div className={s.profileText}>
-          <p className={s.name}>{v.name.trim() || 'Neue Person'}</p>
+          <p className={s.name}>{v.name.trim() || (kid ? 'Dein Kind' : 'Neue Person')}</p>
           <button type="button" className={s.changePhoto} onClick={() => pickPhoto((url) => { setPhoto(url); setFlow({ photo: url }); toast('Foto übernommen.'); }, toast)}>
             <span className={s.changeIcon}><Icon name="camera-b35f00-16" /></span>
             <span className={s.changeLabel}>{photo ? 'Foto ändern' : 'Foto hinzufügen'}</span>
           </button>
         </div>
       </div>
-      <TextInput {...f.field('name')} label={invite ? 'Name' : 'Vor- und Nachname'} icon="user-6e6475-20" autoComplete="off" placeholder="z. B. Maria Becker" />
-      {!me && (
+      <TextInput {...f.field('name')} label={kid ? 'Vorname' : invite ? 'Name' : 'Vor- und Nachname'} icon="user-6e6475-20" autoComplete="off" placeholder={kid ? 'z. B. Mia' : 'z. B. Maria Becker'} />
+      {!me && !kid && (
         <>
           <Label>{`Wer ist ${first || 'die Person'} für dich?`}</Label>
           <ChipSelect id={relation.id} label="Beziehung" options={options.map((label) => ({ label }))} value={[v.relation]} onChange={(x) => f.set('relation', x[0])} error={relation.error} />
@@ -117,7 +119,7 @@ export default function ProfilAnlegen() {
       )}
       {!invite && (
         <>
-          <TextInput {...f.field('age')} label="Alter" optional={!kid} icon="cal-6e6475-20" inputMode="numeric" maxLength={3} autoComplete="off" placeholder="z. B. 72" />
+          <TextInput {...f.field('age')} label="Alter" optional={!kid} icon="cal-6e6475-20" inputMode="numeric" maxLength={3} autoComplete="off" placeholder={kid ? 'z. B. 6' : 'z. B. 72'} />
           <TextInput
             {...ort}
             label="Wohnort"
@@ -142,6 +144,9 @@ export default function ProfilAnlegen() {
           onBlur={() => { setOrtDone(true); ort.onBlur(); }}
           hint={ortDone && v.ort.trim() && !inPilotArea(v.ort) ? PILOT_HINT : 'Für die Entfernung zu Angeboten'}
         />
+      )}
+      {kid && (
+        <PhoneInput {...f.field('phone')} label="Deine Telefonnummer" cc={v.cc} onCc={(c) => f.set('cc', c)} placeholder="0171 2345678" hint="Damit dich der Anbieter erreicht, wenn etwas ist. Er sieht sie erst nach der Anmeldung." />
       )}
       {!kid && (
         <>

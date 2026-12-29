@@ -57,7 +57,7 @@ export default function Kontakte() {
               <span className={`${s.foto} ${s.rund}`} style={{ backgroundImage: `url("${photoOf(p)}")` }} />
               <span className={s.spalte}>
                 <span className={s.name}>{displayName(p)}{p.age ? `, ${p.age}` : ''}</span>
-                <span className={s.info}>{p.status === 'dabei' ? `${p.relation} · per ${p.channel}` : einladung[p.status]}</span>
+                <span className={s.info}>{p.kids ? 'Dein Kind · Du entscheidest' : p.status === 'dabei' ? `${p.relation} · per ${p.channel}` : einladung[p.status]}</span>
                 {p.demo && <span className={`${s.tag} ${s.tagLila}`}>Beispiel</span>}
               </span>
               <span className={s.pfeil}><Icon name={auf ? 'chevu-6e6475-22' : 'chevd-6e6475-22'} /></span>
@@ -67,10 +67,11 @@ export default function Kontakte() {
                 <dl className={s.fakten}>
                   <dt>Beziehung</dt><dd>{p.relation}</dd>
                   <dt>Ort</dt><dd>{p.ort || 'Nicht angegeben'}</dd>
-                  <dt>Kontaktweg</dt><dd>{p.channel}</dd>
+                  {p.kids && <><dt>Deine Nummer</dt><dd>{tel.ok ? tel.pretty : 'Nicht angegeben'}</dd></>}
+                  {!p.kids && <><dt>Kontaktweg</dt><dd>{p.channel}</dd>
                   <dt>Nummer</dt>
                   <dd>{tel.ok ? <a className={s.tel} href={`tel:${tel.e164}`}>{tel.pretty}</a> : 'Keine Nummer hinterlegt'}</dd>
-                  <dt>Status</dt><dd>{einladung[p.status]}</dd>
+                  <dt>Status</dt><dd>{einladung[p.status]}</dd></>}
                 </dl>
                 {p.status === 'eingeladen' && (
                   <div className={s.aktionen}>

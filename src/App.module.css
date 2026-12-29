@@ -1,4 +1,9 @@
 .stage { min-height: 100%; display: grid; place-items: safe center; padding: 24px; }
+.layout, .allein { display: contents; }
+@media (min-width: 1100px) {
+  .layout { display: flex; justify-content: center; align-items: center; gap: 40px; min-height: 100%; padding: 0 24px; }
+  .layout .stage { min-height: 0; padding-inline: 0; }
+}
 .frame { position: relative; }
 .screen { animation: 300ms ease-out both; }
 .smart, .dissolve { animation-name: fade; }

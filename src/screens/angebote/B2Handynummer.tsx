@@ -23,7 +23,7 @@ export default function B2Handynummer() {
   const f = useForm<V>({ phone: self.phone || (account?.ok ? account.pretty : ''), cc: self.cc }, { phone: dependsOn<V>((v) => phone(v.cc, true)) }, 'b2');
   return (
     <ScreenFrame gap={16}>
-      <StepHeader back="back" label={schrittLabels[1]} progress={{ current: 2, total: REGISTRIERUNG_SCHRITTE }} />
+      <StepHeader back="back" label={schrittLabels[1]} progress={{ current: 1, total: REGISTRIERUNG_SCHRITTE }} />
       <Heading size={30}>{d.title}</Heading>
       <Lead size={19}>{d.lead}</Lead>
       <PhoneInput {...f.field('phone')} label="Handynummer" large cc={f.values.cc} onCc={(c) => f.set('cc', c)} placeholder="0151 9876543" hint="Zum Beispiel 0151 9876543" />

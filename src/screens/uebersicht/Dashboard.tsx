@@ -4,7 +4,7 @@ import { Icon } from '../../components/Icon';
 import { Tap } from '../../components/Tap';
 import { toast } from '../../components/Toast';
 import {
-  dashboardBeispiel, dashboardDatenschutz, dashboardKennzahlen, dashboardKopf, dashboardLizenz, dashboardLogo, dashboardNavigation,
+  altersgruppen, dashboardBeispiel, dashboardDatenschutz, dashboardKennzahlen, dashboardKopf, dashboardLizenz, dashboardLogo, dashboardNavigation,
   dashboardStadt, handlungsbedarf, nutzung, stadtteile,
 } from '../../data/uebersicht/dashboard';
 import s from './Dashboard.module.css';
@@ -81,6 +81,12 @@ export default function Dashboard() {
                 <p className={s.balkenWert}>{z.value}</p>
               </div>
             ))}
+            <p className={`${s.kartenTitel} ${s.alterTitel}`}>{altersgruppen.titel}</p>
+            <div className={s.alter}>
+              {altersgruppen.zeilen.map((a) => (
+                <p key={a.label} className={s.legendeText}><strong>{`${a.prozent} %`}</strong>{` ${a.label} (${a.personen})`}</p>
+              ))}
+            </div>
           </div>
           <div className={s.rechts}>
             <div className={s.nutzung}>

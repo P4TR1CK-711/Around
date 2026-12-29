@@ -7,21 +7,29 @@ export type Role = {
 };
 
 export const rolle = {
-  title: 'Wie möchtest du AROUND nutzen?',
+  title: 'Für wen suchst du zuerst?',
+  lead: 'Du kannst später jederzeit weitere Menschen hinzufügen.',
   roles: [
+    {
+      id: 'kind',
+      icon: 'smile-b35f00-34',
+      title: 'Für mein Kind',
+      text: 'Hobbys und Erlebnisse von 0 bis 17. Du suchst aus und meldest an.',
+      to: 'a6-profil-anlegen',
+    },
+    {
+      id: 'angehoerige',
+      icon: 'users-b35f00-24',
+      title: 'Für Oma, Opa oder andere',
+      text: 'Für Eltern, Großeltern, Nachbarn oder Freunde, die selbst nicht suchen.',
+      to: 'a5-wen-unterstuetzt-du',
+    },
     {
       id: 'selbst',
       icon: 'user-b35f00-24',
       title: 'Für mich selbst',
       text: 'Aktivitäten, kleine Jobs und Ehrenamt in meiner Nähe.',
       to: 'b1-gut-lesbar',
-    },
-    {
-      id: 'angehoerige',
-      icon: 'users-b35f00-24',
-      title: 'Für Angehörige oder andere',
-      text: 'Für Eltern, Großeltern, Nachbarn oder Freunde, die selbst nicht suchen.',
-      to: 'a5-wen-unterstuetzt-du',
     },
     {
       id: 'anbieter',

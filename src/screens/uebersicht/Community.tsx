@@ -19,7 +19,7 @@ export default function Community() {
 
   const info = (p: Person) => {
     if (p.me) return 'Angebote für dich selbst';
-    if (p.kids) return 'Kinderseite – nur geprüfte Anbieter';
+    if (p.kids) return 'Du entscheidest. Nur geprüfte Anbieter';
     return [p.ort, `Vorschlag per ${p.channel}`].filter(Boolean).join(' · ');
   };
 

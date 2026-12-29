@@ -9,7 +9,7 @@ import { demoPeople, getState, initial, newPerson, update, type PersonaId, type 
 
 /** Die fünf Personas aus dem Projekt „DigEn“ (AROUND_CS2_Personas). Andere Beispielpersonen gibt es im Prototyp nicht. */
 export const personas: { id: PersonaId; name: string; age: number; photo: string; type: string; text: string; start: string }[] = [
-  { id: 'lena', name: 'Lena Schneider', age: 36, photo: lenaPhoto, type: 'Sucht für andere aus', text: 'Projektmanagerin mit wenig Zeit. Sucht Schönes für ihre Oma Inge und Papa Rolf.', start: '05-swipen' },
+  { id: 'lena', name: 'Lena Schneider', age: 36, photo: lenaPhoto, type: 'Sucht für andere aus', text: 'Projektmanagerin und Mutter mit wenig Zeit. Sucht für ihre Tochter Mia, für Oma Inge und Papa Rolf.', start: '05-swipen' },
   { id: 'rolf', name: 'Rolf Becker', age: 66, photo: rolfPhoto, type: 'Bekommt Vorschläge', text: 'Seit zwei Jahren in Rente. Kommt mit, wenn ihn jemand mitnimmt, sucht aber nicht selbst.', start: 'r1-fuer-mich' },
   { id: 'inge', name: 'Inge Müller', age: 86, photo: ingePhoto, type: 'Ohne Smartphone, per Anruf', text: 'Mag Karten, Musik und Gesellschaft. Lena ruft sie an und liest die Vorschläge vor.', start: 'd5-lena-ruft-oma-inge-an' },
   { id: 'sabine', name: 'Sabine Klein', age: 60, photo: sabinePhoto, type: 'Sucht für sich selbst', text: 'Arbeitet in der Bank, bald in Rente. Will Neues ausprobieren und ab und zu helfen.', start: '05-swipen' },
@@ -50,17 +50,17 @@ export function enterPersona(id: PersonaId) {
   const lenaPick = fresh ? undefined : s.persona === 'lena' ? s.activeId : s.lenaPick;
   const world: State = fresh ? { ...initial(), published: peterOffers() } : s;
   if (fresh) world.proposals = [...world.proposals, forSabine()];
-  const [rolf, inge] = ['rolf', 'inge'].map((x) => (fresh ? undefined : s.people.find((p) => p.id === x)) ?? demoPeople.find((p) => p.id === x)!);
+  const [mia, rolf, inge] = ['mia', 'rolf', 'inge'].map((x) => (fresh ? undefined : s.people.find((p) => p.id === x)) ?? demoPeople.find((p) => p.id === x)!);
   const p = personas.find((x) => x.id === id)!;
   const lena = { vorname: 'Lena Schneider', kontakt: 'lena.schneider@mail.de', photo: lenaPhoto };
   const me = s.people.find((x) => x.id === 'ich' && x.name === 'Sabine Klein') ?? sabine();
   const byId: Record<PersonaId, Partial<State>> = {
-    lena: { role: 'angehoerige', user: lena, people: [inge, rolf], activeId: lenaPick === 'inge' ? 'inge' : 'rolf' },
-    rolf: { role: 'empfaenger', user: lena, people: [inge, rolf], activeId: 'rolf' },
-    inge: { role: 'angehoerige', user: lena, people: [inge, rolf], activeId: 'inge', proposalId: world.proposals.find((x) => x.personId === 'inge' && x.status === 'anruf')?.id ?? world.proposals.find((x) => x.personId === 'inge')?.id ?? '' },
+    lena: { role: 'angehoerige', user: lena, people: [mia, inge, rolf], activeId: lenaPick && ['mia', 'inge', 'rolf'].includes(lenaPick) ? lenaPick : 'mia' },
+    rolf: { role: 'empfaenger', user: lena, people: [mia, inge, rolf], activeId: 'rolf' },
+    inge: { role: 'angehoerige', user: lena, people: [mia, inge, rolf], activeId: 'inge', proposalId: world.proposals.find((x) => x.personId === 'inge' && x.status === 'anruf')?.id ?? world.proposals.find((x) => x.personId === 'inge')?.id ?? '' },
     sabine: { role: 'selbst', user: { vorname: p.name, kontakt: 'sabine.klein@mail.de', photo: sabinePhoto }, people: [me], activeId: 'ich' },
     peter: {
-      role: 'anbieter', user: { vorname: p.name, kontakt: 'peter.schmitt@mail.de', photo: peterPhoto }, people: [inge, rolf, me], activeId: 'rolf',
+      role: 'anbieter', user: { vorname: p.name, kontakt: 'peter.schmitt@mail.de', photo: peterPhoto }, people: [mia, inge, rolf, me], activeId: 'rolf',
       provider: { kind: 'verein', name: club, register: 'VR 1910', contact: p.name, email: 'peter.schmitt@mail.de', phone: '06841 12345', cc: '49', ort: 'Homburg', plan: 'Verein', verified: true },
     },
   };
