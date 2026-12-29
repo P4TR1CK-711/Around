@@ -18,6 +18,7 @@ export const routes = { 'c1-wer-bietet-an': C1WerBietetAn };
 
 export default function C1WerBietetAn() {
   const { go } = useNav();
+  const { provider } = getState();
   const [picked, setPicked] = useState<ProviderKind>(() => getState().provider?.kind ?? 'privat');
   // Wer für diese Art schon angemeldet ist, landet direkt im Formular.
   const next = () => {
@@ -33,6 +34,7 @@ export default function C1WerBietetAn() {
       <div role="radiogroup" aria-label={d.title} className={s.list}>
         {d.types.map((t) => <OptionCard key={t.kind} icon={t.icon} title={t.title} text={t.text} selected={t.kind === picked} checkIcon={d.checkIcon} onSelect={() => setPicked(t.kind as ProviderKind)} />)}
       </div>
+      {provider && <p className={s.angemeldet}>{`Angemeldet als ${d.types.find((t) => t.kind === provider.kind)!.title}. Du kannst auch eine andere Art wählen.`}</p>}
       <Notice icon={d.noticeIcon} iconSize={20} tone="strong">{d.notice}</Notice>
       <Tap className={s.priceLink} to={d.priceLink.to}>
         <span className={s.icon}><Icon name={d.priceLink.icon} /></span>

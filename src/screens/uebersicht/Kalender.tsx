@@ -4,7 +4,7 @@ import { Header } from '../../components/Header';
 import { Icon } from '../../components/Icon';
 import { TabBar } from '../../components/TabBar';
 import { longDate, today, whenText } from '../../lib/offers';
-import { statusShort } from '../../lib/status';
+import { isInterest, statusShort } from '../../lib/status';
 import { useStore } from '../../lib/store';
 import { eindeutig, eintraege, farbe, label, type Eintrag } from './parts/daten';
 import { useOeffnen } from './parts/oeffnen';
@@ -56,7 +56,7 @@ export default function Kalender() {
         <span className={s.name}>{e.offer.title}</span>
         <span className={s.info}>{e.date ? (e.offer.time ? `${e.offer.time} Uhr` : 'Uhrzeit nach Absprache') : whenText(e.offer)}</span>
         <span className={s.info}>
-          {e.person.demo ? label(e.person, 'Ich') : eindeutig(state, e.person, 'Ich')} · {statusShort(e.p)}
+          {e.person.demo ? label(e.person, 'Ich') : eindeutig(state, e.person, 'Ich')} · {e.p.status === 'zugesagt' && isInterest(e.p, e.person) ? 'Interesse gemeldet' : statusShort(e.p)}
         </span>
         {e.person.demo && <span className={`${s.tag} ${s.tagLila}`}>Beispiel</span>}
       </span>

@@ -13,6 +13,8 @@ import s from './WasPasstZuRolf.module.css';
 
 export const routes = { '04-was-passt-zu-rolf': WasPasstZuRolf };
 
+/** Was schon mit 0 bis 3 Jahren Spaß macht */
+const klein: string[] = ['Schwimmen', 'Tanzen', 'Singen & Musik', 'Basteln & Malen', 'Lesen', 'Tiere', 'Natur'];
 const surprises = ['Alles zeigen', 'Ein bisschen', 'Überraschung'];
 
 export default function WasPasstZuRolf() {
@@ -24,6 +26,8 @@ export default function WasPasstZuRolf() {
   const chosenKinds = kinds.filter((c) => p.kinds.includes(c.id));
   const km = Math.min(30, p.km);
   const [tried, setTried] = useState(false);
+  // Schrittzähler nur beim ersten Ausfüllen eines Erwachsenen; Kinder haben nur diesen Schritt.
+  const [steps] = useState(() => !p.kids && !p.interests.length);
   const next = () => {
     setTried(true);
     if (!p.interests.length) return document.getElementById('interessen')?.focus();
@@ -37,12 +41,12 @@ export default function WasPasstZuRolf() {
   };
   return (
     <Screen variant="card" gap={12}>
-      <StepHeader to="back" label="Schritt 2 von 2" />
-      <ProgressBars total={2} done={2} />
+      <StepHeader to="back" label={steps ? 'Schritt 2 von 2' : 'Interessen & Umkreis'} />
+      {steps && <ProgressBars total={2} done={2} />}
       <Title size={26}>{p.me ? 'Was passt zu dir?' : `${p.kids ? `Was macht ${first} Spaß?` : `Was passt zu ${first}?`}`}</Title>
       <div className={s.section}>
         <p className={s.sectionTitle}>Interessen</p>
-        <ChipSelect id="interessen" multi label="Interessen" options={(p.kids ? KIDS_INTERESTS : INTERESTS).map((label) => ({ label }))} value={p.interests} onChange={(interests) => updatePerson(p.id, { interests })} error={tried && !p.interests.length ? 'Bitte wähle mindestens ein Interesse.' : null} />
+        <ChipSelect id="interessen" multi label="Interessen" options={(p.kids ? KIDS_INTERESTS.filter((i) => (p.age ?? 6) > 3 || klein.includes(i) || p.interests.includes(i)) : INTERESTS).map((label) => ({ label }))} value={p.interests} onChange={(interests) => updatePerson(p.id, { interests })} error={tried && !p.interests.length ? 'Bitte wähle mindestens ein Interesse.' : null} />
       </div>
       {!p.kids && <div className={s.section}>
         <p className={s.sectionTitle}>Was darf es sein?</p>

@@ -88,7 +88,7 @@ export default function C1bAnbieterProfil() {
       <Heading size={26}>{t.title}</Heading>
       <Lead size={15}>{t.lead}</Lead>
       <div className={s.fields}>
-        <TextInput {...f.field('name')} placeholder={kommune ? 'z. B. Stadt Homburg' : undefined} label={privat ? 'Vor- und Nachname' : kommune ? 'Name der Gemeinde oder Stadt' : verein ? 'Vereinsname' : 'Firmenname'} autoComplete={privat ? 'name' : 'organization'} maxLength={80} />
+        <TextInput {...f.field('name')} placeholder={kommune ? 'z. B. Stadt Homburg' : undefined} hint={privat ? 'Andere sehen nur deinen Vornamen und den ersten Buchstaben des Nachnamens.' : undefined} label={privat ? 'Vor- und Nachname' : kommune ? 'Name der Gemeinde oder Stadt' : verein ? 'Vereinsname' : 'Firmenname'} autoComplete={privat ? 'name' : 'organization'} maxLength={80} />
         {!privat && (
           <>
             {kommune ? (

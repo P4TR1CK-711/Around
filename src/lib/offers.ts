@@ -17,6 +17,7 @@ export const kidsArten: { id: KidsArt; label: string; single: string }[] = [
   { id: 'einmal', label: 'Ausprobieren', single: 'Einmal ausprobieren' },
   { id: 'hobby', label: 'Hobbys', single: 'Hobby' },
   { id: 'zusammen', label: 'Jung & Alt', single: 'Für Jung und Alt' },
+  { id: 'job', label: 'Jobs', single: 'Job für Jugendliche' },
 ];
 
 const files = import.meta.glob<string>('../assets/offers/*.{jpg,webp,png}', { eager: true, import: 'default' });
@@ -24,9 +25,25 @@ const photos = Object.fromEntries(Object.entries(files).map(([p, url]) => [p.spl
 
 export type Offer = OfferItem & { photo: string; own?: boolean; online?: boolean; seats?: number; /** Kein Wohnort bekannt: keine Entfernung zeigen */ noKm?: boolean; /** Volle Adresse, nur bei privaten Angeboten: erst nach der Zusage zeigen */ address?: string };
 
-const fromPublished = (p: Published): Offer => {
+const everyText = { woche: 'Jeden', zweiwochen: 'Alle zwei Wochen am', monat: 'Einmal im Monat, erster Termin' };
+/** „Jeden Dienstag, 18:00 bis 19:30 Uhr, ab 5. Januar“ */
+const repeatText = (p: Published) => {
+  if (!p.repeat || p.repeat === 'einmal') return undefined;
+  const day = fmt(p.date, { weekday: 'long' }), start = fmt(p.date, { day: 'numeric', month: 'long' });
+  const at = `${p.time}${p.end ? ` bis ${p.end}` : ''} Uhr`;
+  return p.repeat === 'monat' ? `${everyText.monat} ${day}, ${start}, ${at}` : `${everyText[p.repeat]} ${day}, ${at}, ab ${start}`;
+};
+
+/** Private Anbieter: „Uwe B.“ statt des vollen Namens */
+const shortName = (n: string) => n.trim().replace(/^(\S+)\s.*?(\S)\S*$/, '$1 $2.');
+
+/** `teen`: Es wird für ein Kind gesucht; Jobs unter 18 erscheinen dann im Reiter „Jobs“. */
+const fromPublished = (p: Published, teen = false): Offer => {
   const days = Math.round((new Date(p.date + 'T00:00').getTime() - new Date(new Date().toDateString()).getTime()) / 864e5);
-  const job = p.kind === 'firma';
+  const category = p.category ?? (p.kind === 'firma' ? 'job' : 'aktivitaet');
+  const job = category === 'job';
+  const teenJob = job && teen && !!p.minAge && p.minAge < 18;
+  const every = job ? undefined : repeatText(p);
   // Privat: vor der Zusage nur der Ort, ohne Straße und Hausnummer.
   const town = () => {
     const zip = /\b\d{5}\s+([^,]+)/.exec(p.place);
@@ -40,17 +57,17 @@ const fromPublished = (p: Published): Offer => {
   const kids = !job && !!p.audience && p.audience !== 'erwachsene';
   const regular = [`${p.hours.replace('.', ',')} Std. pro Woche`, p.workTime?.trim(), p.start?.trim() && `Beginn: ${p.start.trim()}`].filter(Boolean).join(' · ');
   return {
-    id: p.id, category: job ? 'job' : kids ? 'kinder' : 'aktivitaet', art: kids ? (p.audience === 'kinder' ? 'einmal' : 'zusammen') : undefined, ages: kids ? p.ages : undefined, title: p.title, org: p.org, place: privat ? town() : p.place, address: privat ? p.place : undefined, km: 1,
-    inDays: job ? undefined : days, time: job ? undefined : p.time, regular: job ? regular : undefined,
-    price: job ? `${p.wage.replace('.', ',')} € pro Stunde` : 'Kostenlos', interests: offers.find((o) => o.id === p.gallery)?.interests ?? [], about: p.description || 'Neues Angebot aus deiner Nähe.',
-    needs: p.requirements.join(', ') || 'Keine besonderen Voraussetzungen.', hint: 'Etwas Neues in der Nähe', photo: p.photos[0] || photos[p.gallery ?? (job ? 'j23' : 'a18')] || fallback, own: true, online: p.online, seats: job ? undefined : p.seats,
+    id: p.id, category: kids || teenJob ? 'kinder' : category, art: teenJob ? 'job' : kids ? (p.audience === 'gemeinsam' ? 'zusammen' : every ? 'hobby' : 'einmal') : undefined, ages: teenJob ? [p.minAge!, 17] : kids ? p.ages : undefined, title: p.title, org: privat ? shortName(p.org) : p.org, place: privat ? town() : p.place, address: privat ? p.place : undefined, km: 1,
+    inDays: job || every ? undefined : days, time: job || every ? undefined : p.time, end: job || every ? undefined : p.end || undefined, regular: job ? regular : every, ride: p.ride,
+    price: job ? `${p.wage.replace('.', ',')} € pro Stunde` : p.price ? `${p.price.replace('.', ',')} €` : 'Kostenlos', interests: p.interests?.length ? (p.interests as OfferItem['interests']) : offers.find((o) => o.id === p.gallery)?.interests ?? [], about: p.description || 'Neues Angebot aus deiner Nähe.',
+    needs: p.requirements.join(', ') || 'Keine besonderen Voraussetzungen.', hint: 'Etwas Neues in der Nähe', photo: p.photos[0] || photos[p.gallery ?? (job ? 'j23' : 'a18')] || fallback, own: true, online: p.online && !p.paused, seats: job ? undefined : p.seats,
   };
 };
 
 const all: Offer[] = offers.map((o) => ({ ...o, photo: photos[o.id] ?? fallback }));
 
 /** Alle Angebote: eigene veröffentlichte zuerst, dann die festen. Entfernung vom Wohnort von `p` aus. */
-export const allOffers = (s: State = getState(), p: Person = activePerson(s)): Offer[] => [...s.published.map(fromPublished), ...all].map((o) => ({ ...o, km: distance(p.ort, o.place, o.km), noKm: !p.ort?.trim() }));
+export const allOffers = (s: State = getState(), p: Person = activePerson(s)): Offer[] => [...s.published.map((x) => fromPublished(x, p.kids)), ...all].map((o) => ({ ...o, km: distance(p.ort, o.place, o.km), noKm: !p.ort?.trim() }));
 export const offerById = (id: string, s: State = getState(), p?: Person): Offer | undefined => allOffers(s, p).find((o) => o.id === id);
 
 const matches = (p: Person, o: Offer) => o.interests.filter((i) => p.interests.includes(i));
@@ -79,7 +96,7 @@ const and = (l: string[]) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(',
 export function reasonFor(p: Person, o: Offer): string {
   const m = matches(p, o).filter((i) => !(p.kids && i === 'Kinder'));
   const far = o.noKm ? (o.ride ? 'Mit Fahrdienst.' : '') : `${o.km <= 5 ? 'Nur ' : ''}${km(o)} entfernt${o.ride ? ', mit Fahrdienst' : ''}.`;
-  return `${m.length ? `${p.me ? 'Du magst' : 'Mag'} ${and(m)}.` : 'Mal etwas Neues.'} ${far}`.trim();
+  return `${m.length ? `${p.me ? 'Du magst' : 'Mag'} ${and(m)}.` : p.kids && o.ages ? 'Passt zum Alter und ist mal etwas Neues.' : 'Mal etwas Neues.'} ${far}`.trim();
 }
 export const km = (o: { km: number }) => `${String(o.km).replace('.', ',')} km`;
 /** „Treffpunkt · 2,4 km“, ohne Wohnort nur der Text. */
@@ -90,14 +107,14 @@ export const withKm = (text: string, o: Offer) => (o.noKm ? text : `${text} · $
 export const costText = (o: Offer) =>
   o.category === 'ehrenamt'
     ? `Ehrenamtlich, ohne Bezahlung${o.price.includes('Fahrtkosten') ? '. Fahrtkosten werden erstattet' : ''}`
-    : o.category !== 'job' && o.price.includes('€') ? `Kostet ${o.price}` : o.price;
+    : o.category !== 'job' && o.art !== 'job' && o.price.includes('€') ? `Kostet ${o.price}` : o.price;
 
 /** „etwa 253 €“ aus Stundenlohn und Stunden pro Woche; null, wenn sich die Stunden nicht lesen lassen. */
 export function monthlyPay(o: Offer): string | null {
   const num = (x: string) => Number(x.replace(',', '.'));
   const hours = /(\d+(?:,\d+)?)(?:\s*(?:-|–|bis)\s*(\d+(?:,\d+)?))?\s*(?:Std\.|Stunden) pro Woche/.exec(o.regular ?? '');
   const wage = /(\d+(?:,\d+)?)\s*€/.exec(o.price);
-  if (o.category !== 'job' || !hours || !wage) return null;
+  if ((o.category !== 'job' && o.art !== 'job') || !hours || !wage) return null;
   const [low, high] = [hours[1], hours[2]].map((h) => h && Math.round(num(wage[1]) * num(h) * 4.33));
   return `etwa ${low}${high ? ` bis ${high}` : ''} €`;
 }

@@ -166,6 +166,8 @@ export const minWage = (date = in30Days()) => (date.getFullYear() >= 2027 ? 14.6
 /** Minijob-Grenze pro Monat (gekoppelt an den Mindestlohn). */
 export const minijobLimit = (date = in30Days()) => (date.getFullYear() >= 2027 ? 633 : 603);
 
+/** Unter 18 ohne Ausbildung gilt der gesetzliche Mindestlohn nicht (§ 22 MiLoG). */
+export const teenWage: Rule = (v) => (toNumber(v) > 0 && toNumber(v) < minWage() ? null : wage(v));
 export const wage: Rule = (v) => {
   if (!v.trim()) return 'Bitte gib den Stundenlohn ein.';
   const n = toNumber(v);

@@ -1,5 +1,6 @@
 import { DesktopPanel } from './components/DesktopPanel';
 import { PersonaBar } from './components/PersonaBar';
+import { PhotoDialog } from './components/PhotoCrop';
 import { Toaster } from './components/Toast';
 import { useEffect, useState } from 'react';
 import { useStore } from './lib/store';
@@ -24,7 +25,7 @@ function Stage() {
   const { slug, transition, go } = useNav();
   const { loggedOut, persona } = useStore();
   // Nach dem Abmelden zeigt auch „Zurück“ im Browser keine persönlichen Screens mehr.
-  const locked = loggedOut && !/^(a[1-4]|01|02|b\d|p1|lesehilfe|nutzungsbedingungen|datenschutz)/.test(slug);
+  const locked = loggedOut && !/^(a[1-4]-|01|02|b\d|p1|lesehilfe|nutzungsbedingungen|datenschutz)/.test(slug);
   useEffect(() => {
     if (locked) go('a1-start', 'none');
   }, [locked, go]);
@@ -57,5 +58,6 @@ export const App = () => (
   <NavProvider>
     <Stage />
     <Toaster />
+    <PhotoDialog />
   </NavProvider>
 );

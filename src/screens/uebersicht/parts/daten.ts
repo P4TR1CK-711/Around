@@ -12,7 +12,32 @@ export function eintraege(s: State): Eintrag[] {
       const offer = offerById(p.offerId, s);
       return person && offer ? [{ p, person, offer, date: p.date ?? dateOf(offer) }] : [];
     })
-    .sort((a, b) => `${a.date ?? '9999'} ${a.offer.time ?? ''}`.localeCompare(`${b.date ?? '9999'} ${b.offer.time ?? ''}`));
+    .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+}
+const tage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+/** Nach Datum; regelmäßige danach, von Montag bis Sonntag. */
+const sortKey = ({ date, offer }: Eintrag) => {
+  if (date) return `${date} ${offer.time ?? ''}`;
+  const w = weekly(offer);
+  return w ? `9999 ${(w.tag + 6) % 7} ${w.von}` : '9999 9';
+};
+/** Wochentag und Uhrzeit aus „Jeden Mittwoch, 17:00 bis 18:30 Uhr“ */
+const weekly = (o: Offer) => {
+  const m = /^Jeden (\S+?),? (\d\d:\d\d)(?: bis (\d\d:\d\d))?/.exec(o.regular ?? '');
+  const tag = m ? tage.indexOf(m[1].replace(',', '')) : -1;
+  return m && tag >= 0 ? { tag, von: m[2], bis: m[3] } : undefined;
+};
+/** Zweite Zusage derselben Person zur selben Zeit, damit nichts doppelt belegt ist. */
+export function ueberschneidung(e: Eintrag, alle: Eintrag[]): Eintrag | undefined {
+  const slot = (x: Eintrag) => (x.date && x.offer.time ? { tag: new Date(x.date + 'T00:00').getDay(), von: x.offer.time, bis: x.offer.end } : weekly(x.offer));
+  const plus = (t: string) => `${String(Math.min(23, +t.slice(0, 2) + 1)).padStart(2, '0')}${t.slice(2)}`;
+  const a = slot(e);
+  if (!a || e.p.status !== 'zugesagt') return undefined;
+  return alle.find((x) => {
+    const b = slot(x);
+    return x.p.id !== e.p.id && x.person.id === e.person.id && x.p.status === 'zugesagt' && !!b && a.tag === b.tag
+      && (!e.date || !x.date || e.date === x.date) && a.von < (b.bis ?? plus(b.von)) && b.von < (a.bis ?? plus(a.von));
+  });
 }
 
 export type Gruppe = 'offen' | 'zugesagt' | 'vorbei';

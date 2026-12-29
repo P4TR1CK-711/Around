@@ -1,0 +1,8 @@
+.row { position: relative; flex-shrink: 0; align-self: stretch; display: flex; gap: 14px; align-items: flex-start; }
+.avatar { flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; background: var(--orange-hell) center / cover no-repeat; box-shadow: 0 0 0 2px var(--orange); margin: 2px 0 0 2px; }
+.text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.buttons { display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 4px; align-items: center; margin-top: 2px; }
+.pick, .remove { min-height: 44px; border: 0; border-radius: var(--radius-control); font: 700 15px/20px var(--font-text); }
+.pick { display: inline-flex; gap: 6px; align-items: center; padding: 0 14px; background: var(--orange-hell); color: var(--orange-dunkel); }
+.icon { flex-shrink: 0; width: 16px; height: 16px; position: relative; }
+.remove { padding: 0 4px; background: none; color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }

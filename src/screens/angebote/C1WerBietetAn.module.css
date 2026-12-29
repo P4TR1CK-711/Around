@@ -28,3 +28,4 @@
 .btn { flex-shrink: 0; align-self: stretch; }
 
 .kommune { flex-shrink: 0; align-self: center; position: relative; min-height: 44px; border: 0; background: none; font: 700 14px/19px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }
+.angemeldet { flex-shrink: 0; align-self: stretch; position: relative; font: 600 14px/19px var(--font-text); color: var(--grau); }

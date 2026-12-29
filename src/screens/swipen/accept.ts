@@ -6,7 +6,14 @@ import type { Transition } from '../../nav';
 /** Man selbst und Kinder werden direkt angemeldet, alle anderen bekommen einen Vorschlag. */
 export const direct = (p: Person) => Boolean(p.me || p.kids);
 
-export const kidsNote = 'Bitte plane ein, dass jemand Erwachsenes mitkommt.';
+/** Ab 14 kommen Jugendliche allein zurecht. */
+export const kidsNote = (p: Person) => ((p.age ?? 0) < 14 ? 'Bitte plane ein, dass jemand Erwachsenes mitkommt.' : 'Du kannst jederzeit absagen.');
+
+/** Job, auch für Jugendliche: Ein „Ja“ ist erst einmal Interesse. */
+export const isJob = (o: Offer | undefined) => o?.category === 'job' || o?.art === 'job';
+export const jobStand = (p: Person) => (p.me ? 'Interesse gemeldet' : `Interesse für ${firstName(p.name)} gemeldet`);
+/** Unter 16 Jahren braucht ein Job das Ja der Eltern. */
+export const needsParents = (p: Person) => Boolean(p.kids && (p.age ?? 16) < 16);
 
 /** Wer bei einem Angebot für Jung und Alt mitkommen könnte: zuerst Oma oder Opa, sonst jemand anderes Erwachsenes. */
 export const grownUpFor = (o: Offer | undefined, s: State) => {
@@ -28,6 +35,6 @@ export function accept(p: Person, o: Offer, go: (to: string, t?: Transition) => 
     return undefined;
   }
   const id = addProposal({ personId: p.id, offerId: o.id, channel: p.channel, message: '', companion: false, date: dateOf(o), status: 'zugesagt' });
-  if (!quiet) toast(p.me ? `${o.category === 'job' ? 'Interesse gemeldet' : 'Du bist dabei'}: ${o.title}` : `${firstName(p.name)} ist angemeldet. ${kidsNote}`);
+  if (!quiet) toast(isJob(o) ? `${jobStand(p)}: ${o.title}` : p.me ? `Du bist dabei: ${o.title}` : `${firstName(p.name)} ist angemeldet. ${kidsNote(p)}`);
   return id;
 }

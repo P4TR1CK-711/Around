@@ -37,6 +37,8 @@ export type Person = {
   km: number;
   surprise: string;
   abilities: Record<string, string[]>;
+  /** Nur Kinder, freiwillig: Allergien und Ähnliches; der Anbieter sieht es erst nach der Anmeldung */
+  note?: string;
 };
 
 /** Ein Angebot, das jemandem vorgeschlagen wurde (oder das man selbst angenommen hat). */
@@ -95,9 +97,24 @@ export type Draft = {
   /** Nur Aktivitäten: Kinder- oder Jung-&-Alt-Angebote mit Alter von bis */
   audience?: Audience;
   ages?: [number, number];
+  /** Was angeboten wird; ohne Angabe Job bei Firmen, sonst Aktivität */
+  category?: Exclude<Category, 'kinder'>;
+  /** Ende (HH:MM), freiwillig */
+  end?: string;
+  /** Wie oft es stattfindet; `date` ist dann der erste Termin */
+  repeat?: Repeat;
+  /** Kosten für Teilnehmende in Euro („4,50“); leer = kostenlos */
+  price?: string;
+  /** Selbst gewählte Themen, damit das Angebot den passenden Menschen gezeigt wird */
+  interests?: string[];
+  ride?: boolean;
+  /** Nur Jobs: Mindestalter; unter 18 erscheint der Job auch bei Jugendlichen */
+  minAge?: number;
 };
+export type Repeat = 'einmal' | 'woche' | 'zweiwochen' | 'monat';
 /** `online`: Der Anbieter ist geprüft, das Angebot erscheint beim Swipen. */
-export type Published = Draft & { id: string; org: string; online?: boolean };
+/** `paused`: vom Anbieter vorübergehend ausgeblendet */
+export type Published = Draft & { id: string; org: string; online?: boolean; paused?: boolean };
 
 export type State = {
   role: Role;
@@ -122,6 +139,8 @@ export type State = {
   offerPersonId: string;
   /** Schon gewischte Angebote je Person */
   seen: Record<string, string[]>;
+  /** Gemerkte Angebote je Person */
+  saved: Record<string, string[]>;
   category: Category;
   /** Gewählter Reiter, wenn für ein Kind gesucht wird */
   kidsArt: KidsArt;
@@ -172,6 +191,7 @@ export const initial = (): State => ({
   offerId: 'a01',
   offerPersonId: 'rolf',
   seen: {},
+  saved: {},
   category: 'aktivitaet',
   kidsArt: 'einmal',
 });
@@ -291,3 +311,10 @@ export const unmarkSeen = (personId: string, offerId: string) =>
   update((s) => ({ seen: { ...s.seen, [personId]: (s.seen[personId] ?? []).filter((x) => x !== offerId) } }));
 export const clearSeen = (personId: string, offerIds: string[]) =>
   update((s) => ({ seen: { ...s.seen, [personId]: (s.seen[personId] ?? []).filter((x) => !offerIds.includes(x)) } }));
+
+/** Angebot für diese Person merken oder wieder vergessen. */
+export const toggleSaved = (personId: string, offerId: string) =>
+  update((s) => {
+    const list = s.saved[personId] ?? [];
+    return { saved: { ...s.saved, [personId]: list.includes(offerId) ? list.filter((x) => x !== offerId) : [offerId, ...list] } };
+  });

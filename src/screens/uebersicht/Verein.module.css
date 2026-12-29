@@ -264,3 +264,8 @@
 .gast { display: flex; flex-direction: column; gap: 6px; }
 .gast .aktion { flex: none; }
 .leise { flex-shrink: 0; align-self: stretch; position: relative; min-height: 44px; border: 0; background: none; font: 700 15px/20px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }
+.raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pausiert { background: var(--linie); color: var(--dunkel); }
+.gastBlock { display: flex; flex-direction: column; gap: 8px; }
+.gastBlock .aktion { flex: none; }
+.aktion:disabled { opacity: 0.5; }

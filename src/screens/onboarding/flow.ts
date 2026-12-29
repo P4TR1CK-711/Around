@@ -41,9 +41,27 @@ export const editPerson = (id: string) => setFlow({ n: flow.n + 1, id, photo: ''
 export const flowPerson = (s: State) => personById(flow.id, s) ?? activePerson(s);
 
 // Wer den Ablauf verlässt, ist damit fertig.
-const steps = ['a5-wen-unterstuetzt-du', 'a6-profil-anlegen', 'a7-einverstaendnis-einholen', 'a7b-einladung-gesendet', 'a8-rolf-stimmt-zu'];
+// 04 gehört dazu: „Zurück“ zeigt das gerade angelegte Kind, statt ein zweites anzulegen.
+const steps = ['a5-wen-unterstuetzt-du', 'a6-profil-anlegen', 'a7-einverstaendnis-einholen', 'a7b-einladung-gesendet', 'a8-rolf-stimmt-zu', '04-was-passt-zu-rolf'];
+/** Zuletzt angelegte Person: Wer mit „Zurück“ wiederkommt, ändert sie, statt eine zweite anzulegen. */
+const LAST = 'around-zuletzt-angelegt';
+const cameBack = (slug: string) => {
+  try {
+    // Der Verlauf ist hier noch der alte: Das Ziel steht an vorletzter Stelle, wenn es zurückgeht.
+    return (JSON.parse(sessionStorage.getItem('around-verlauf') ?? '[]') as string[]).at(-2) === slug;
+  } catch {
+    return false;
+  }
+};
 addEventListener('hashchange', () => {
-  if ((flow.id || flow.photo) && !steps.includes(location.hash.replace(/^#\/?/, ''))) resetFlow();
+  const slug = location.hash.replace(/^#\/?/, '');
+  const last = read(sessionStorage, LAST, { id: '', mode: 'profil' as Mode });
+  if (!flow.id && last.id && slug !== steps[0] && steps.includes(slug) && cameBack(slug) && personById(last.id)) return setFlow(last);
+  // Nur ein gewähltes Foto allein setzt nichts zurück, sonst ginge die angefangene Eingabe verloren.
+  if (flow.id && !steps.includes(slug)) {
+    if (flow.mode !== 'bearbeiten') write(sessionStorage, LAST, { id: flow.id, mode: flow.mode });
+    resetFlow();
+  }
 });
 
 // Der Haken beim Einverständnis bleibt, auch wenn man über „Zurück“ wiederkommt.
@@ -75,13 +93,17 @@ export const markSent = (id: string, mode: Mode) =>
 
 // ---------- Konto (a2 bis a4) ----------
 
+/** Eigenes Foto setzen oder entfernen ('' = keines), auch bei der eigenen Person. */
+export const setMyPhoto = (photo: string) =>
+  update((s) => ({ user: { ...s.user, photo }, people: s.people.map((p) => (p.me && (!s.persona || s.persona === 'sabine') ? { ...p, photo } : p)) }));
+
 /** Alles vom vorigen Konto entfernen; nur ein gerade gewähltes Foto bleibt. */
 export function startFresh() {
   const { photo } = getState().user;
   reset();
   clearOwn();
   ['around-einladungen', 'around-anrufe'].forEach((k) => localStorage.removeItem(k));
-  ['around-selbst', 'around-anbieter-art'].forEach((k) => sessionStorage.removeItem(k));
+  ['around-selbst', 'around-anbieter-art', 'around-zuletzt-angelegt'].forEach((k) => sessionStorage.removeItem(k));
   clearDrafts();
   resetFlow();
   // Fotos der Beispielpersonen gehören nicht ins eigene Konto, nur selbst gewählte

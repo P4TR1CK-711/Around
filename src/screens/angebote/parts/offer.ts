@@ -50,7 +50,8 @@ export const LIMIT_TEXT = 'Als Privatperson kannst du höchstens 2 Angebote glei
 /** Entwurf für eine Anbieterart: der gespeicherte, wenn er von derselben Art ist, sonst leer. Der Ort kommt aus dem Profil. */
 export const draftFor = (kind: ProviderKind): Draft => {
   const { offer, provider } = getState();
-  const d = offer && offer.kind === kind ? offer : empty(kind);
+  // Ältere gespeicherte Entwürfe haben noch nicht alle Felder.
+  const d = offer && offer.kind === kind ? { ...empty(kind), ...offer } : empty(kind);
   return d.place ? d : { ...d, place: provider?.ort ?? '' };
 };
 
@@ -67,7 +68,7 @@ const asPublished = (d: Draft, id: string): Published => ({
   ...d,
   id,
   title: d.title.trim(),
-  gallery: d.photos.length ? undefined : galleryChoice(d.kind, d.title, d.audience, d.gallery),
+  gallery: d.photos.length ? undefined : galleryChoice(d, d.title, d.gallery),
   org: orgName(d.kind),
   online: getState().provider?.kind === d.kind && !!getState().provider?.verified,
 });
@@ -75,15 +76,18 @@ const asPublished = (d: Draft, id: string): Published => ({
 /** Der Entwurf so, wie er als Wischkarte erscheint. */
 export const previewOffer = (d: Draft) => allOffers({ ...getState(), published: [asPublished(d, 'vorschau')] })[0];
 
-/** Veröffentlichen; ein bearbeitetes Angebot behält seine Kennung und seinen Platz in der Liste. `false`: Limit erreicht. */
+/** Merkt das neue Angebot für den Erfolgs-Screen. */
+export const NEW_KEY = 'around-neues-angebot';
+
+/** Veröffentlichen; ein bearbeitetes Angebot behält Kennung, Platz in der Liste und Pause. Liefert die Kennung, `''` bei erreichtem Limit. */
 export function publish(d: Draft) {
-  if (limitReached(d.kind, d.id)) return false;
+  if (limitReached(d.kind, d.id)) return '';
   const item = asPublished(d, d.id ?? 'own' + Date.now().toString(36));
   update((s) => ({
-    published: s.published.some((p) => p.id === item.id) ? s.published.map((p) => (p.id === item.id ? item : p)) : [item, ...s.published],
+    published: s.published.some((p) => p.id === item.id) ? s.published.map((p) => (p.id === item.id ? { ...item, paused: p.paused } : p)) : [item, ...s.published],
     offer: null,
   }));
-  return true;
+  return item.id;
 }
 
 /** Morgen als yyyy-mm-dd, als frühestes Datum für den Datums-Wähler. */

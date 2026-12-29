@@ -2,7 +2,7 @@
 import { Logo } from '../../components/Logo';
 import { Button } from '../../components/Button';
 import { start } from '../../data/onboarding/konto';
-import { getState, update } from '../../lib/store';
+import { firstName, getState, update, useStore } from '../../lib/store';
 import { useNav } from '../../nav';
 import { Icon } from '../../components/Icon';
 import { setZiel, type Ziel } from './flow';
@@ -15,6 +15,7 @@ export const routes = { 'a1-start': Start };
 
 export default function Start() {
   const { go } = useNav();
+  const { loggedIn, persona, user, provider, role } = useStore();
   const create = (ziel: Ziel = '') => {
     setZiel(ziel);
     // Aus einer Beispielansicht: a2 legt ein neues, leeres Konto an
@@ -30,6 +31,9 @@ export default function Start() {
       <Photo src={start.photo} className={s.photo} />
       <Title size={30}>{start.title}</Title>
       <Lead>{start.text}</Lead>
+      {loggedIn && !persona && user.vorname && (
+        <Button kind="lila" className={s.btn} onClick={() => go(role === 'anbieter' && provider ? '13-verein-uebersicht' : '05-swipen')}>Weiter als {firstName(user.vorname)}</Button>
+      )}
       <div className={s.ziele} role="group" aria-label={start.zieleTitel}>
         {start.ziele.map((z) => (
           <button key={z.id} type="button" className={s.ziel} onClick={() => create(z.id as Ziel)}>

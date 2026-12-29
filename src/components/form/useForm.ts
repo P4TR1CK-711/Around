@@ -60,13 +60,16 @@ export function useForm<T extends Values>(initial: T, rules: { [K in keyof T]?: 
     onBlur: () => setTouched((t) => ({ ...t, [k]: true })),
   });
 
-  /** Prüft alles; bei Erfolg `onValid(values)`, sonst Fokus aufs erste fehlerhafte Feld. */
-  const submit = (onValid: (v: T) => void) => {
-    const keys = Object.keys(rules) as (keyof T)[];
-    setTouched(Object.fromEntries(keys.map((k) => [k, true])) as Record<keyof T, boolean>);
+  /**
+   * Prüft alles; bei Erfolg `onValid(values)`, sonst Fokus aufs erste fehlerhafte Feld.
+   * Mit `only` nur diese Felder (ein Schritt von mehreren); die Eingaben bleiben dann gesichert.
+   */
+  const submit = (onValid: (v: T) => void, only?: (keyof T)[]) => {
+    const keys = only ?? (Object.keys(rules) as (keyof T)[]);
+    setTouched((t) => ({ ...t, ...Object.fromEntries(keys.map((k) => [k, true])) }) as Record<keyof T, boolean>);
     const bad = keys.find((k) => check(k, latest.current));
     if (bad === undefined) {
-      if (draftKey) {
+      if (draftKey && !only) {
         drafts.delete(draftKey);
         keep();
       }

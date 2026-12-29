@@ -6,11 +6,11 @@ export const INTERESTS = ['Sport', 'Fußball', 'Wandern', 'Radfahren', 'Tanzen',
 export const KIDS_INTERESTS = ['Sport', 'Fußball', 'Schwimmen', 'Klettern', 'Tanzen', 'Singen & Musik', 'Basteln & Malen', 'Lesen', 'Theater', 'Tiere', 'Natur', 'Forschen', 'Kochen', 'Karten & Spiele'] as const;
 export type Interest = (typeof INTERESTS)[number] | (typeof KIDS_INTERESTS)[number];
 
-/** Reiter für Kinder: einmal ausprobieren, regelmäßiges Hobby, gemeinsam mit Oma und Opa */
-export type KidsArt = 'einmal' | 'hobby' | 'zusammen';
+/** Reiter für Kinder: einmal ausprobieren, regelmäßiges Hobby, gemeinsam mit Oma und Opa, Jobs für Jugendliche ab 13 */
+export type KidsArt = 'einmal' | 'hobby' | 'zusammen' | 'job';
 
 export type OfferItem = {
-  /** a01–a27, j01–j27, e01–e27, v01–v27, k01–k27. Das Foto heißt genauso. */
+  /** a.., j.., e.., v.., k.. mit laufender Nummer. Das Foto heißt genauso. */
   id: string;
   category: Category;
   /** Nur Kinderangebote: Alter von bis und Art */

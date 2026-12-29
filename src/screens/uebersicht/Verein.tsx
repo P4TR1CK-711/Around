@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { TabBar } from '../../components/TabBar';
+import { clearDrafts } from '../../components/form/useForm';
+import { TextInput } from '../../components/form/Fields';
 import { toast } from '../../components/Toast';
 import { vereinAngebote, vereinAngeboteTitel, vereinButton, vereinKennzahlen, vereinKopf, vereinNeuigkeit } from '../../data/uebersicht/verein';
 import { avatar } from '../../lib/live';
-import { offerById, shortDate, whenText } from '../../lib/offers';
+import { categories, offerById, shortDate, whenText } from '../../lib/offers';
 import { firstName, getState, personById, update, updateProposal, useStore, type Published } from '../../lib/store';
 import { useNav } from '../../nav';
 import { audienceText } from '../angebote/parts/Audience';
@@ -31,11 +33,14 @@ const remove = (id: string) =>
 function OwnOffer({ item, online }: { item: Published; online: boolean }) {
   const { go } = useNav();
   const [asking, setAsking] = useState(false);
+  /** Wem gerade geschrieben wird */
+  const [an, setAn] = useState('');
+  const [text, setText] = useState('');
   const o = offerById(item.id);
   const [open, setOpen] = useState(true);
   const mine = useStore().proposals.filter((p) => p.offerId === item.id).flatMap((p) => {
     const person = personById(p.personId);
-    return person ? [{ ...p, name: firstName(person.name) }] : [];
+    return person ? [{ ...p, name: firstName(person.name), alter: person.kids ? person.age : undefined, note: person.kids ? person.note : undefined }] : [];
   });
   const ja = mine.filter((p) => p.status === 'zugesagt');
   // Wer einen anderen Tag gewählt hat, zählt nicht für den ursprünglichen Termin.
@@ -44,10 +49,25 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
   // Eine Ablehnung bleibt privat: Nur echte Absagen nach einer Zusage werden gezeigt.
   const abgesagt = mine.filter((p) => p.status === 'abgesagt' && p.cancelled === true).map((p) => p.name);
   const edit = () => {
-    const { org: _, ...draft } = item;
+    const { org: _, online: __, paused: ___, ...draft } = item;
     update({ offer: draft });
     go(formRoute[item.kind]);
   };
+  // Als neues Angebot: ohne Kennung und ohne Termin.
+  const copy = () => {
+    if (limitReached(item.kind)) return toast(LIMIT_TEXT);
+    const { id: _, org: __, online: ___, paused: ____, ...draft } = item;
+    clearDrafts();
+    update({ offer: { ...draft, date: '' } });
+    toast('Kopie erstellt. Bitte prüfe Text und Termin.');
+    go(formRoute[item.kind]);
+  };
+  const pause = () => {
+    update((st) => ({ published: st.published.map((p) => (p.id === item.id ? { ...p, paused: !item.paused } : p)) }));
+    toast(item.paused ? 'Fortgesetzt. Dein Angebot ist wieder zu sehen.' : 'Pausiert. Dein Angebot ist vorerst nicht zu sehen.');
+  };
+  const category = item.category ?? (item.kind === 'firma' ? 'job' : 'aktivitaet');
+  const price = category === 'ehrenamt' ? 'Ohne Bezahlung' : o?.price;
   return (
     <div className={s.eigen}>
       <div className={s.eigenKopf}>
@@ -55,9 +75,10 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
         <div className={s.angebotText}>
           <p className={s.angebotName}>{item.title}</p>
           <p className={s.angebotMeta}>{o && whenText(o)}</p>
-          <p className={s.angebotMeta}>{item.kind === 'firma' ? o?.price : plaetze(item.seats)} · {item.place}</p>
+          <p className={s.angebotMeta}>{categories.find((c) => c.id === category)!.single} · {price}</p>
+          <p className={s.angebotMeta}>{category !== 'job' && `${category === 'ehrenamt' ? `${item.seats} ${item.seats === 1 ? 'Person' : 'Personen'} gesucht` : plaetze(item.seats)} · `}{item.place}</p>
           {audienceText(item) && <p className={s.angebotMeta}>{audienceText(item)}</p>}
-          <p className={`${s.status} ${online ? s.online : ''}`}>{online ? 'Online' : 'In Prüfung'}</p>
+          <p className={`${s.status} ${item.paused ? s.pausiert : online ? s.online : ''}`}>{item.paused ? 'Pausiert' : online ? 'Online' : 'In Prüfung'}</p>
         </div>
       </div>
       {kommen.length > 0 && (
@@ -69,9 +90,18 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
           {open && (
             <ul className={s.liste}>
               {kommen.map((p) => (
-                <li key={p.id} className={s.gast}>
-                  <p className={s.zusagen}>{p.name}{(p.date || item.date) && ` · ${shortDate(p.date || item.date)}`}</p>
-                  <button type="button" className={s.aktion} onClick={() => toast('Im Prototyp nur angedeutet.')} aria-label={`${p.name} über AROUND anschreiben`}>über AROUND anschreiben</button>
+                <li key={p.id} className={s.gastBlock}>
+                  <div className={s.gast}>
+                    <p className={s.zusagen}>{p.name}{p.alter !== undefined && `, ${p.alter} Jahre`}{(p.date || item.date) && ` · ${shortDate(p.date || item.date)}`}</p>
+                    <button type="button" className={s.aktion} aria-expanded={an === p.id} onClick={() => { setAn(an === p.id ? '' : p.id); setText(''); }} aria-label={`${p.name} über AROUND anschreiben`}>{p.alter !== undefined ? 'Eltern schreiben' : 'Schreiben'}</button>
+                  </div>
+                  {p.note && <p className={s.angebotMeta}>Gut zu wissen: {p.note}</p>}
+                  {an === p.id && (
+                    <>
+                      <TextInput id={`nachricht-${p.id}`} label={`Nachricht an ${p.alter !== undefined ? `die Eltern von ${p.name}` : p.name}`} value={text} onChange={setText} rows={2} maxLength={300} placeholder="z. B. Wir treffen uns am Eingang." />
+                      <button type="button" className={s.aktion} disabled={!text.trim()} onClick={() => { setAn(''); toast('Nachricht gesendet (Beispiel, es geht nichts raus).'); }}>Nachricht senden</button>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
@@ -96,8 +126,10 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
           <button type="button" className={s.aktion} onClick={() => setAsking(false)}>Abbrechen</button>
         </div>
       ) : (
-        <div className={s.aktionen}>
+        <div className={s.raster}>
           <button type="button" className={s.aktion} onClick={edit} aria-label={`${item.title} bearbeiten`}>Bearbeiten</button>
+          <button type="button" className={s.aktion} onClick={copy} aria-label={`${item.title} kopieren`}>Kopieren</button>
+          <button type="button" className={s.aktion} onClick={pause} aria-label={`${item.title} ${item.paused ? 'fortsetzen' : 'pausieren'}`}>{item.paused ? 'Fortsetzen' : 'Pausieren'}</button>
           <button type="button" className={s.aktion} onClick={() => setAsking(true)} aria-label={`${item.title} löschen`}>Löschen</button>
         </div>
       )}
@@ -167,7 +199,7 @@ export default function Verein() {
       )}
       {provider && !provider.verified && (
         <div className={s.neuigkeit} role="status">
-          <p className={s.neuigkeitText}>Prüfung läuft. Deine Angebote gehen danach online.</p>
+          <p className={s.neuigkeitText}>{provider?.kind === 'privat' ? 'Wir sehen jedes private Angebot kurz an. Danach geht es online.' : 'Prüfung läuft. Deine Angebote gehen danach online.'}</p>
           <button type="button" className={s.aktion} onClick={verify}>Prüfung abschließen (Demo)</button>
         </div>
       )}
@@ -189,6 +221,7 @@ export default function Verein() {
       <div className={s.spacer} />
       {limit && provider && limitReached(provider.kind) && <p className={s.hinweis} role="alert">{LIMIT_TEXT}</p>}
       <Button kind="lila" className={s.btn} onClick={erstellen}>{vereinButton}</Button>
+      {provider && <button type="button" className={s.leise} onClick={() => go('c1-wer-bietet-an')}>Als jemand anderes anbieten</button>}
       {provider?.kind === 'privat' && people.length > 0 && <button type="button" className={s.leise} onClick={suchen}>Zurück zu meinen Vorschlägen</button>}
       <TabBar active="aktivitaeten" provider />
     </div>

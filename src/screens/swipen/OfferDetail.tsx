@@ -5,11 +5,12 @@ import { Icon } from '../../components/Icon';
 import { Tap } from '../../components/Tap';
 import { agesText, allOffers, contactFor, dateOf, longDate, monthlyPay, offerById, reasonFor, timeText, whenText, withKm } from '../../lib/offers';
 import { isPast, statusText } from '../../lib/status';
-import { activePerson, displayName, firstName, updateProposal, useStore } from '../../lib/store';
+import { activePerson, displayName, firstName, toggleSaved, updateProposal, useStore } from '../../lib/store';
+import { toast } from '../../components/Toast';
 import { minijobLimit } from '../../lib/validate';
 import { sameDayText } from '../vorschlag/parts/sameDay';
 import { useNav } from '../../nav';
-import { accept, direct, grownUpFor, inviteAlong, kidsNote } from './accept';
+import { accept, direct, grownUpFor, inviteAlong, isJob, jobStand, kidsNote, needsParents } from './accept';
 import { pillsOf } from './pills';
 import { spokenText, Vorlesen } from './Vorlesen';
 import s from './OfferDetail.module.css';
@@ -19,6 +20,7 @@ function OfferDetail({ id }: { id?: string }) {
   const state = useStore();
   const { go } = useNav();
   const [frage, setFrage] = useState(false);
+  const [melden, setMelden] = useState(false);
   const o = offerById(id ?? state.offerId, state);
   const p = activePerson(state);
   const back = <Tap className={s.back} to="back" label="Zurück"><Icon name="chevl-33213f-22" /></Tap>;
@@ -38,29 +40,32 @@ function OfferDetail({ id }: { id?: string }) {
   const d = proposal?.date ?? dateOf(o);
   const month = monthlyPay(o);
   const contact = contactFor(o);
+  const work = isJob(o);
+  const saved = (state.saved[p.id] ?? []).includes(o.id);
   const facts = [
     { icon: 'cal-b35f00-20', label: 'Wann', value: d ? `${longDate(d)}${o.time ? ` · ${timeText(o)}` : ''}` : whenText(o, proposal?.date) },
     { icon: 'pin-b35f00-20', label: 'Wo', value: withKm(proposal?.status === 'zugesagt' && o.address ? o.address : o.place, o) },
     o.category === 'ehrenamt'
       ? { icon: 'euro-b35f00-20', label: 'Vergütung', value: `Ehrenamtlich, ohne Bezahlung${o.price.includes('Fahrtkosten') ? '. Fahrtkosten werden erstattet' : ''}` }
-      : { icon: 'euro-b35f00-20', label: o.category === 'job' ? 'Lohn' : 'Kosten', value: o.price },
+      : { icon: 'euro-b35f00-20', label: work ? 'Lohn' : 'Kosten', value: o.price },
     ...(month ? [{ icon: 'euro-b35f00-20', label: 'Verdienst im Monat', value: month }] : []),
-    ...(o.category === 'job' ? [
+    ...(work ? [
       { icon: 'info-b35f00-20', label: 'Minijob', value: `Bis ${minijobLimit()} € im Monat bleibt es ein Minijob.` },
       { icon: 'check-b35f00-20', label: 'Versicherung', value: 'Über den Betrieb unfallversichert.' },
     ] : []),
     ...(o.category === 'ehrenamt' ? [{ icon: 'check-b35f00-20', label: 'Versicherung', value: 'Frag den Verein, wie du versichert bist.' }] : []),
     ...(o.ages ? [{ icon: 'smile-b35f00-18', label: 'Alter', value: agesText(o)! }] : []),
-    ...(o.category === 'kinder' ? [{ icon: 'shield-b35f00-20', label: 'Sicherheit', value: 'Geprüfter Anbieter mit Führungszeugnis der Betreuenden.' }] : []),
+    ...(work && needsParents(p) && !o.needs.includes('Einverständnis') ? [{ icon: 'users-b35f00-16', label: 'Eltern', value: 'Mit Einverständnis der Eltern' }] : []),
+    ...(o.category === 'kinder' && !work ? [{ icon: 'shield-b35f00-20', label: 'Sicherheit', value: 'Geprüfter Anbieter mit Führungszeugnis der Betreuenden.' }] : []),
     { icon: 'info-b35f00-20', label: 'Voraussetzungen', value: o.needs },
     ...(o.ride ? [{ icon: 'car-b35f00-18', label: 'Fahrdienst', value: 'Abholen und Heimbringen ist möglich.' }] : []),
     { icon: 'users-b35f00-16', label: 'Fragen vorab', value: o.own ? `${o.org}\nNachricht über AROUND` : `${contact.name}\nTelefon ${contact.phone} (Beispielnummer)` },
   ];
-  const status = proposal && `${statusText(proposal, p)}${p.kids && proposal.status === 'zugesagt' ? `. ${kidsNote}` : ''}`;
+  const status = proposal && (work && p.kids && proposal.status === 'zugesagt' ? jobStand(p) : `${statusText(proposal, p)}${p.kids && proposal.status === 'zugesagt' ? `. ${kidsNote(p)}` : ''}`);
   // Nach einem Nein darf man das Angebot erneut vorschlagen
   const again = !proposal || proposal.status === 'abgesagt';
   const active = proposal?.status === 'zugesagt' && !isPast(d);
-  const job = p.me && o.category === 'job';
+  const job = direct(p) && work;
   const overlap = p.me && !proposal ? sameDayText(state, p, d, o.id) : '';
   const along = grownUpFor(o, state);
   const cancel = () => {
@@ -84,7 +89,13 @@ function OfferDetail({ id }: { id?: string }) {
         <h1 className={s.title}>{o.title}</h1>
         <p className={s.org}>{o.org}</p>
       </div>
-      <Vorlesen text={spokenText(o, { when: whenText(o, proposal?.date) })} />
+      <div className={s.tools}>
+        <Vorlesen text={spokenText(o, { when: whenText(o, proposal?.date) })} />
+        <button type="button" className={s.merken} aria-pressed={saved} onClick={() => { toggleSaved(p.id, o.id); toast(saved ? 'Nicht mehr gemerkt.' : 'Gemerkt. Du findest es unter „Termine“.'); }}>
+          <svg aria-hidden viewBox="0 0 24 24" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z" /></svg>
+          {saved ? 'Gemerkt' : 'Merken'}
+        </button>
+      </div>
       <dl className={s.facts}>
         {facts.map((f) => (
           <div key={f.label} className={s.fact}>
@@ -107,6 +118,7 @@ function OfferDetail({ id }: { id?: string }) {
       <div className={s.spacer} />
       {overlap && <p className={s.note}>{overlap}</p>}
       {status && <p className={s.status} role="status">{status}</p>}
+      {proposal?.status === 'zugesagt' && p.kids && p.note?.trim() && <p className={s.note}>Das erfährt der Anbieter: „{p.note.trim()}“</p>}
       {active && p.kids && along && <Button kind="primary" onClick={() => inviteAlong(along, o, go)}>{`${displayName(along)} dazu einladen`}</Button>}
       {active && (frage ? (
         <>
@@ -122,6 +134,17 @@ function OfferDetail({ id }: { id?: string }) {
           <Button kind="primary" onClick={yes}>{job ? 'Interesse melden' : p.me ? 'Ich bin dabei' : p.kids ? `${firstName(p.name)} anmelden` : `Für ${firstName(p.name)} vorschlagen`}</Button>
           {job && <p className={s.small}>Unverbindlich. Vor dem ersten Einsatz sprecht ihr miteinander.</p>}
         </>
+      )}
+      {melden ? (
+        <div className={s.melden} role="group" aria-label="Warum meldest du das Angebot?">
+          <p className={s.question}>Was ist das Problem?</p>
+          {['Die Angaben stimmen nicht', 'Wirkt nicht seriös', 'Unpassender Inhalt'].map((r) => (
+            <Button key={r} kind="secondary" onClick={() => { setMelden(false); toast('Danke. Wir sehen uns das Angebot an.'); }}>{r}</Button>
+          ))}
+          <button type="button" className={s.quiet} onClick={() => setMelden(false)}>Abbrechen</button>
+        </div>
+      ) : (
+        <button type="button" className={s.quiet} onClick={() => setMelden(true)}>Angebot melden</button>
       )}
     </div>
   );

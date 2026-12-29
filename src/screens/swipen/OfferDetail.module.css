@@ -19,4 +19,10 @@
 .question { font: 600 16px/22px var(--font-text); color: var(--dunkel); text-align: center; }
 .small { font: 400 14px/19px var(--font-text); color: var(--grau); text-align: center; }
 .status { padding: 0; font: 700 17px/24px var(--font-text); color: var(--lila-dunkel); text-align: center; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.merken { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; padding: 0 16px; border: 0; border-radius: 999px; background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark); font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.merken[aria-pressed='true'] { background: var(--orange-hell); box-shadow: inset 0 0 0 1.5px var(--orange-dunkel); color: var(--orange-dunkel); }
+.merken svg { width: 20px; height: 20px; }
+.melden { display: flex; flex-direction: column; gap: 8px; }
+.quiet { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; font: 600 14px/19px var(--font-text); color: var(--grau); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .root { border-radius: 0; } }

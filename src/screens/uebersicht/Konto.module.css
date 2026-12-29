@@ -5,7 +5,10 @@
 .back { flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #33214026; }
 .title { font: 600 16px/22px var(--font-text); color: var(--weiss); }
 .profile { display: flex; gap: 14px; align-items: center; }
-.avatar { flex-shrink: 0; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: var(--orange-hell) center / cover no-repeat; box-shadow: 0 0 0 3px #ffffff59; }
+.avatar { position: relative; flex-shrink: 0; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: var(--orange-hell) center / cover no-repeat; box-shadow: 0 0 0 3px #ffffff59; }
+.kamera { position: absolute; right: -6px; bottom: -4px; width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: var(--weiss); box-shadow: 0 2px 6px #33214040; }
+.fotoKnoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; }
+.fotoKnoepfe button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-control); background: #ffffff2b; box-shadow: inset 0 0 0 1.5px #ffffff80; font: 700 15px/20px var(--font-text); color: var(--weiss); }
 .name { font: 700 26px/32px var(--font-display); letter-spacing: -0.015em; color: var(--weiss); overflow-wrap: anywhere; }
 .role { font: 500 15px/20px var(--font-text); color: var(--weiss); }
 .body { display: flex; flex-direction: column; gap: 22px; padding: 24px 24px 34px; }
@@ -17,7 +20,7 @@
 .iconBox { flex-shrink: 0; display: block; width: 38px; height: 38px; padding: 9px; border-radius: 12px; background: var(--orange-hell); }
 .rowText { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
 .rowTitle { font: 700 16px/21px var(--font-text); color: var(--dunkel); }
-.rowSub { font: 400 14px/19px var(--font-text); color: var(--grau); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowSub { font: 400 14px/19px var(--font-text); color: var(--grau); }
 .chevron { flex-shrink: 0; width: 20px; height: 20px; }
 .inhalt { display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px; font: 400 14px/20px var(--font-text); color: var(--grau); }
 .anruf { display: grid; place-items: center; min-height: 54px; padding: 8px 12px; margin: 6px 0 2px; border-radius: var(--radius-control); background: var(--orange); font: 700 16px/21px var(--font-display); color: var(--dunkel); text-align: center; text-decoration: none; }

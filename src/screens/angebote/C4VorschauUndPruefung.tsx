@@ -3,12 +3,14 @@ import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { toast } from '../../components/Toast';
 import { vorschau as d } from '../../data/angebote/angebot';
-import { categories, whenText } from '../../lib/offers';
+import { whenText } from '../../lib/offers';
+import { pillsOf } from '../swipen/pills';
 import { useStore } from '../../lib/store';
 import { useNav } from '../../nav';
 import { audienceText } from './parts/Audience';
 import { Notice } from './parts/Notice';
-import { formRoute, LIMIT_TEXT, plaetze, previewOffer, publish } from './parts/offer';
+import { formRoute, LIMIT_TEXT, NEW_KEY, previewOffer, publish } from './parts/offer';
+import { startFormFresh } from './parts/OfferForm';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { StepHeader } from './parts/StepHeader';
 import { Heading, Lead } from './parts/Text';
@@ -32,16 +34,29 @@ export default function C4VorschauUndPruefung() {
   }
   const o = previewOffer(draft);
   const audience = audienceText(draft);
+  const job = o.category === 'job';
   const details = [
     { icon: 'pin-6e6475-18', text: `${o.org} · ${o.place}` },
-    { icon: 'clock-6e6475-18', text: draft.kind === 'firma' ? whenText(o) : `${whenText(o)} · ${plaetze(draft.seats)}` },
+    { icon: 'clock-6e6475-18', text: o.time && o.end ? `${whenText(o).replace(/ Uhr$/, '')} bis ${o.end} Uhr` : whenText(o) },
     ...(audience ? [{ icon: 'smile-b35f00-18', text: audience }] : []),
+    ...(job ? [{ icon: 'smile-b35f00-18', text: `Ab ${draft.minAge ?? 18} Jahren` }] : []),
+    ...(o.ride ? [{ icon: 'car-b35f00-18', text: 'Fahrdienst möglich' }] : []),
+    ...(o.interests.length ? [{ icon: 'sparkles-b35f00-18', text: `Themen: ${o.interests.join(', ')}` }] : []),
     ...draft.requirements.map((r) => ({ icon: 'check-6e6475-16', text: r })),
   ];
   const submit = () => {
-    if (!publish(draft)) toast(LIMIT_TEXT);
-    else toast(provider?.verified ? 'Veröffentlicht. Dein Angebot ist online.' : 'Eingereicht. Wir prüfen dein Angebot, meist in unter 24 Stunden.');
-    go('13-verein-uebersicht');
+    startFormFresh();
+    const id = publish(draft);
+    if (!id) {
+      toast(LIMIT_TEXT);
+      return go('13-verein-uebersicht');
+    }
+    if (draft.id) {
+      toast('Gespeichert.');
+      return go('13-verein-uebersicht');
+    }
+    sessionStorage.setItem(NEW_KEY, id);
+    go('c5-geschafft');
   };
   return (
     <ScreenFrame gap={12}>
@@ -50,7 +65,7 @@ export default function C4VorschauUndPruefung() {
       <div className={s.card}>
         <div className={s.photo} style={{ backgroundImage: `url("${o.photo}")` }} />
         <div className={s.row}>
-          {[categories.find((c) => c.id === o.category)!.single, o.price].map((t) => <div key={t} className={s.tag}><p className={s.tagText}>{t.toUpperCase()}</p></div>)}
+          {pillsOf(o).map((t) => <div key={t} className={s.tag}><p className={s.tagText}>{t.toUpperCase()}</p></div>)}
         </div>
         <p className={s.title}>{o.title}</p>
         {details.map((row) => (

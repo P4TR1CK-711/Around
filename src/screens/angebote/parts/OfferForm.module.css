@@ -1,0 +1,19 @@
+.section { flex-shrink: 0; align-self: stretch; position: relative; display: flex; flex-direction: column; gap: 10px; }
+.heading { margin: 0; font: 700 18px/24px var(--font-display); color: var(--dunkel); }
+.question { font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.note { font: 400 13px/18px var(--font-text); color: var(--grau); }
+.kinds { display: flex; flex-direction: column; gap: 8px; }
+.kind { display: flex; flex-direction: column; gap: 2px; min-height: 52px; padding: 10px 14px; text-align: left; border: 0; border-radius: var(--radius-control); background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark); cursor: pointer; }
+.kind[aria-checked='true'] { background: var(--orange-hell); box-shadow: inset 0 0 0 2px var(--orange); }
+.kindName { font: 700 16px/21px var(--font-text); color: var(--dunkel); }
+.seats, .ride { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.seats { flex-wrap: wrap; }
+.ride { min-height: 52px; }
+.seatsLabel { font: 700 16px/22px var(--font-text); color: var(--dunkel); }
+.twoCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.twoCols > * { min-width: 0; }
+.warn { padding: 10px 12px; border-radius: 12px; background: var(--fehler-hell); font: 600 14px/19px var(--font-text); color: var(--fehler); }
+.foot { flex-shrink: 0; align-self: stretch; position: relative; text-align: center; font: 600 13px/18px var(--font-text); color: var(--grau); }
+.btn { flex-shrink: 0; align-self: stretch; position: relative; }
+.title { flex-shrink: 0; align-self: stretch; position: relative; margin: 0; font: 700 26px/32px var(--font-display); color: var(--dunkel); }
+.discard { position: relative; align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; font: 600 15px/20px var(--font-text); color: var(--grau); text-decoration: underline; cursor: pointer; }

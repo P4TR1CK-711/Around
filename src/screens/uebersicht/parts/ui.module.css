@@ -53,3 +53,5 @@
 .link { align-self: center; min-height: 44px; border: 0; background: none; font: 700 16px/21px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }
 .karte.person { flex-direction: row; gap: 12px; padding: 14px; border: 0; border-radius: 18px; background: var(--weiss); }
 .leise { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; font: 600 13px/18px var(--font-text); color: var(--grau); text-decoration: underline; text-underline-offset: 3px; }
+.tag { white-space: nowrap; flex-shrink: 0; }
+.fuer { flex-wrap: wrap; }

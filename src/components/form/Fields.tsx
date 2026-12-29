@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../Icon';
+import { openCrop, type Shape } from '../PhotoCrop';
 import { countries } from '../../lib/validate';
 import s from './Fields.module.css';
 
@@ -246,28 +247,28 @@ export function Segmented({ options, value, onChange, label }: { options: string
   );
 }
 
-/** Foto wählen (Datei); liefert eine Daten-URL, verkleinert auf höchstens 800 px. */
-export function pickPhoto(onPick: (dataUrl: string) => void, onError: (msg: string) => void) {
+/** Foto wählen und zuschneiden; liefert eine JPEG-Daten-URL. `shape`: rund für Profilfotos, quer (3:2) für Angebote. */
+export function pickPhoto(onPick: (dataUrl: string) => void, onError: (msg: string) => void, { shape = 'quer' }: { shape?: Shape } = {}) {
   const input = document.createElement('input');
   input.type = 'file';
   input.accept = 'image/*';
   input.onchange = () => {
     const file = input.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) return onError('Bitte wähle ein Bild (JPG, PNG oder HEIC).');
+    // HEIC hat unter Windows oft keinen Typ; ob der Browser es kann, zeigt erst das Laden.
+    if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) return onError('Das ist kein Bild. Bitte wähle ein Foto (JPG oder PNG).');
     if (file.size > 15 * 1024 * 1024) return onError('Das Bild ist zu groß: höchstens 15 MB.');
     const img = new Image();
+    const url = URL.createObjectURL(file);
     img.onload = () => {
-      const scale = Math.min(1, 800 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * scale);
-      c.height = Math.round(img.height * scale);
-      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
-      onPick(c.toDataURL('image/jpeg', 0.85));
-      URL.revokeObjectURL(img.src);
+      openCrop({ img, shape, done: onPick });
+      URL.revokeObjectURL(url);
     };
-    img.onerror = () => onError('Das Bild ließ sich nicht öffnen.');
-    img.src = URL.createObjectURL(file);
+    img.onerror = () => {
+      onError('Das Bild ließ sich nicht öffnen. Bitte als JPG oder PNG speichern.');
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
   };
   input.click();
 }

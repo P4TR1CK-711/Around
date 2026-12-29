@@ -6,17 +6,19 @@ type Props = {
   label: string;
   /** Ziel des Zurück-Knopfs; ohne `back` ist er in Figma nicht verlinkt. */
   back?: string;
+  /** Statt des Ziels: einen Schritt innerhalb des Screens zurück */
+  onBack?: () => void;
   /** Fortschrittsbalken: aktueller Schritt und Anzahl aller Schritte. */
   progress?: { current: number; total: number };
 };
 
 /** Kopf der Anbieter-Screens: Zurück-Knopf, Schrittbeschriftung und optional Fortschrittsbalken. */
-export function StepHeader({ label, back, progress }: Props) {
+export function StepHeader({ label, back, onBack, progress }: Props) {
   const icon = <span className={s.icon}><Icon name="chevl-33213f-22" /></span>;
   return (
     <>
       <div className={s.header}>
-        {back ? <Tap className={s.back} label="Zurück" to={back}>{icon}</Tap> : <div className={s.back}>{icon}</div>}
+        {onBack ? <button type="button" className={s.back} aria-label="Zurück" onClick={onBack}>{icon}</button> : back ? <Tap className={s.back} label="Zurück" to={back}>{icon}</Tap> : <div className={s.back}>{icon}</div>}
         <p className={s.label}>{label}</p>
       </div>
       {progress && (

@@ -12,6 +12,7 @@ import { activePerson, displayName, firstName, reset, update, userName, useStore
 import { useNav } from '../../nav';
 import { datenschutz } from '../../data/onboarding/rechtliches';
 import { Lesbarkeit } from '../onboarding/parts/Lesbarkeit';
+import { setMyPhoto } from '../onboarding/flow';
 import { waehle } from './parts/daten';
 import s from './Konto.module.css';
 
@@ -50,7 +51,8 @@ export default function Konto() {
     setNotify(next);
     localStorage.setItem(NOTIFY_KEY, JSON.stringify(next));
   };
-  const foto = () => pickPhoto((photo) => update((st) => ({ user: { ...st.user, photo } })), toast);
+  const foto = () => pickPhoto((photo) => { setMyPhoto(photo); toast('Foto übernommen.'); }, toast, { shape: 'rund' });
+  const fotoText = user.photo ? 'Foto ändern' : 'Foto hinzufügen';
   const abmelden = () => {
     update({ loggedIn: false, loggedOut: true });
     go('a1-start', 'dissolve');
@@ -66,7 +68,7 @@ export default function Konto() {
     go('a1-start', 'dissolve');
   };
 
-  const rolle: Row = { icon: 'user-b35f00-20', title: 'Rolle wechseln', sub: 'Für dich, für andere oder als Anbieter', to: '02-rolle-waehlen' };
+  const rolle: Row = { icon: 'user-b35f00-20', title: 'Rolle wechseln', sub: 'Für dich, andere oder als Anbieter', to: '02-rolle-waehlen' };
   const beispiele: Row = { icon: 'users-b35f00-20', title: persona ? 'Beispielperson wechseln' : 'Beispielpersonen ansehen', sub: 'AROUND aus fünf Blickwinkeln', to: 'p1-personas' };
   const empfaenger = role === 'empfaenger';
   const rollenZeilen: Record<typeof role, Row[]> = {
@@ -106,7 +108,7 @@ export default function Konto() {
       rows: empfaenger
         ? [...rollenZeilen[role], beispiele]
         : [
-            { icon: 'user-b35f00-20', title: 'Persönliche Daten', sub: user.kontakt || 'Name und Kontaktdaten', to: 'a2-konto-erstellen' },
+            { icon: 'user-b35f00-20', title: 'Persönliche Daten', sub: user.kontakt || 'Name und Kontaktdaten', to: 'a2b-deine-daten' },
             ...rollenZeilen[role],
             rolle,
             beispiele,
@@ -153,13 +155,21 @@ export default function Konto() {
           {empfaenger ? (
             <div className={s.avatar} style={{ backgroundImage: `url("${photoOf(person)}")` }} />
           ) : (
-            <button type="button" className={s.avatar} style={{ backgroundImage: `url("${userPhoto()}")` }} onClick={foto} aria-label="Profilfoto ändern" />
+            <button type="button" className={s.avatar} style={{ backgroundImage: `url("${userPhoto()}")` }} onClick={foto} aria-label={`Profilbild: ${fotoText}`}>
+              <span className={s.kamera}><Icon name="camera-b35f00-16" /></span>
+            </button>
           )}
           <div>
             <p className={s.name}>{empfaenger ? firstName(person.name) : user.vorname || userName(state)}</p>
             <p className={s.role}>{untertitel}</p>
           </div>
         </div>
+        {!empfaenger && (
+          <div className={s.fotoKnoepfe}>
+            <button type="button" onClick={foto}>{fotoText}</button>
+            {user.photo && <button type="button" onClick={() => { setMyPhoto(''); toast('Foto entfernt.'); }}>Foto entfernen</button>}
+          </div>
+        )}
       </div>
       <div className={s.body}>
         {sections.map((sec) => (

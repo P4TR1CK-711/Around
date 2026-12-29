@@ -4,14 +4,15 @@ import { Button } from '../../components/Button';
 import { Header } from '../../components/Header';
 import { TabBar } from '../../components/TabBar';
 import { toast } from '../../components/Toast';
-import { whenText } from '../../lib/offers';
+import { offerById, whenText } from '../../lib/offers';
 import { photoOf, userPhoto } from '../../lib/live';
 import { enterPersona } from '../../lib/personas';
 import { isPast, statusText } from '../../lib/status';
-import { currentProposal, firstName, update, updateProposal, userName, useStore } from '../../lib/store';
+import { currentProposal, firstName, toggleSaved, update, updateProposal, userName, useStore, type Person } from '../../lib/store';
+import { isJob, jobStand } from '../swipen/accept';
 import { useNav } from '../../nav';
 import { Antworten, type Vorher } from '../vorschlag/parts/Antworten';
-import { eindeutig, eintraege, gruppe, label, type Eintrag, type Gruppe } from './parts/daten';
+import { eindeutig, eintraege, gruppe, label, ueberschneidung, waehle, type Eintrag, type Gruppe } from './parts/daten';
 import { useOeffnen } from './parts/oeffnen';
 import { ViewSwitch } from './parts/ViewSwitch';
 import s from './parts/ui.module.css';
@@ -25,7 +26,9 @@ const tabs: { id: Gruppe; titel: string; leer: string }[] = [
 ];
 
 /** Stand aus lib/status, ergänzt um Gründe bzw. die Erinnerung. */
-function stand({ p, person, date }: Eintrag) {
+function stand({ p, person, date, offer }: Eintrag) {
+  // Jugendliche und ihr Job: Interesse, noch keine Anmeldung
+  if (p.status === 'zugesagt' && person.kids && isJob(offer)) return jobStand(person);
   const text = statusText(p, person);
   if (p.status === 'abgesagt' && p.reasons?.length) return `${text} · ${p.reasons.join(', ')}`;
   if (p.status === 'zugesagt' && date && !isPast(date)) return `${text} · Erinnerung kommt am Vortag`;
@@ -55,6 +58,15 @@ export default function Aktivitaeten() {
   const gewaehlt = personen.length > 1 && personen.some((p) => p.id === filter) ? filter : '';
   const gefiltert = alle.filter((e) => !gewaehlt || e.person.id === gewaehlt);
   const list = gefiltert.filter((e) => gruppe(e.p) === tab);
+  const gemerkt = state.people.filter((p) => !gewaehlt || p.id === gewaehlt)
+    .flatMap((person) => (state.saved[person.id] ?? []).flatMap((id) => {
+      const offer = offerById(id, state, person);
+      return offer ? [{ person, offer }] : [];
+    }));
+  const ansehen = (person: Person, offerId: string, own?: boolean) => {
+    update((st) => ({ ...waehle(st, person), offerId }));
+    go(own ? 'angebot-neu' : `angebot-${offerId}`);
+  };
 
   const absagen = (e: Eintrag) => {
     setUndo({ id: e.p.id, before: { status: e.p.status, cancelled: e.p.cancelled }, text: `Abgesagt: ${e.offer.title}` });
@@ -123,6 +135,7 @@ export default function Aktivitaeten() {
             </span>
           </button>
           <p className={`${s.status} ${tab === 'vorbei' ? s.statusAus : ''}`}>{stand(e)}</p>
+          {ueberschneidung(e, alle) && <p className={s.text}>Achtung: zur gleichen Zeit wie „{ueberschneidung(e, alle)!.offer.title}“.</p>}
           {anMich(e) && (
             <>
               <p className={s.fuer}>
@@ -142,7 +155,7 @@ export default function Aktivitaeten() {
                 <button type="button" className={s.haupt} onClick={() => zu(e, '08-vorschlag-gesendet')}>Ansehen</button>
               </div>
               {state.role === 'angehoerige' && !e.person.me && (
-                <button type="button" className={s.leise} onClick={() => antworten(e)}>Als {firstName(e.person.name)} antworten</button>
+                <button type="button" className={s.leise} onClick={() => antworten(e)}>Demo: als {firstName(e.person.name)} antworten</button>
               )}
             </>
           )}
@@ -175,6 +188,25 @@ export default function Aktivitaeten() {
                 <button type="button" className={s.leise} onClick={() => zu(e, '17-rolf-wie-war-s')}>Demo: Termin ist vorbei</button>
               </>
             ))}
+        </article>
+      ))}
+      {gemerkt.length > 0 && <h2 className={s.abschnitt}>Gemerkt</h2>}
+      {gemerkt.map(({ person, offer }) => (
+        <article key={`${person.id}/${offer.id}`} className={s.karte}>
+          <button type="button" className={s.kopf} onClick={() => ansehen(person, offer.id, offer.own)}>
+            <span className={s.foto} style={{ backgroundImage: `url("${offer.photo}")` }} />
+            <span className={s.spalte}>
+              <span className={s.name}>{offer.title}</span>
+              <span className={s.info}>{whenText(offer)}</span>
+              <span className={s.fuer}>
+                <span className={s.mini} style={{ backgroundImage: `url("${photoOf(person)}")` }} />
+                Für {person.demo ? label(person, 'dich') : eindeutig(state, person, 'dich')}
+              </span>
+            </span>
+          </button>
+          <div className={s.aktionen}>
+            <button type="button" className={s.aktion} aria-label={`${offer.title} nicht mehr merken`} onClick={() => toggleSaved(person.id, offer.id)}>Entfernen</button>
+          </div>
         </article>
       ))}
       <TabBar active="aktivitaeten" />

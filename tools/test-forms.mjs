@@ -1,4 +1,8 @@
 // End-to-end checks of the forms: invalid input shows the right message, valid input goes on: node tools/test-forms.mjs
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { PNG } from 'pngjs';
 import { run } from './browser.mjs';
 
 /** Creates an account as Mia and leaves the browser on the role screen. */
@@ -8,6 +12,9 @@ const account = async (p, h, start = true, to = '02-rolle-waehlen') => {
   await p.click('label[for="consent"]'); await h.next(); await h.at('a4-bestaetigen');
   await p.type('#code', '1234'); await h.next(); await h.at(to);
 };
+
+/** Angebot einstellen: von Schritt 1 über Bild und Themen zu Schritt 3. */
+const toStep3 = async (h) => { await h.next(); await h.expectText('Schritt 2 von 3'); await h.next(); await h.expectText('Schritt 3 von 3'); };
 
 const flows = {
   async accountErrors(p, h) {
@@ -101,12 +108,15 @@ const flows = {
   /** Verein stellt ein Kinderangebot ein: Alter geprüft, nur passende Kinder sehen es, Zusage zählt in der Übersicht. */
   async kinderangebot(p, h) {
     await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Peter Schmitt'); await h.at('13-verein-uebersicht'); await h.goto('14-anbieter-aktivitaet-erstellen');
-    await h.type('Titel', 'Kinderboule'); await h.type('Beschreibung', 'Wir spielen eine Stunde Boule auf dem Platz und trinken danach Saft.'); await h.setDate('Datum', new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)); await h.setDate('Uhrzeit', '15:00');
+    await h.type('Titel', 'Kinderboule'); await h.type('Beschreibung', 'Wir spielen eine Stunde Boule auf dem Platz und trinken danach Saft.');
     await h.clickText('button,[role=radio]', 'Kinder'); await h.sleep(100); await h.expectText('Führungszeugnis'); await h.type('Alter von', '9'); await h.type('bis', '4'); await h.next(); if (!(await h.errors()).length) throw new Error('age range not checked');
-    await h.type('Alter von', '5'); await h.type('bis', '8'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('Kinderboule');
+    await h.type('Alter von', '5'); await h.type('bis', '8'); await toStep3(h); await h.setDate('Datum', new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)); await h.setDate('Uhrzeit', '15:00'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('c5-geschafft'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht'); await h.expectText('Kinderboule');
     await h.goto('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); if ((await h.card()) !== 'Kinderboule') throw new Error('offer not first for Mia: ' + (await h.card())); await h.label('Ja'); await h.sleep(400); await h.expectText('Mia ist angemeldet');
     await h.clickText('button', 'Oma Inge'); await h.sleep(200); if ((await h.card()) === 'Kinderboule') throw new Error('offer shown to grandma');
     await h.goto('24-mein-konto-lena'); await h.goto('p1-personas'); await h.clickText('[data-screen] button', 'Peter Schmitt'); await h.at('13-verein-uebersicht'); await h.expectText('Mia');
+    // Der Verein schreibt den Eltern
+    if (!(await p.$('[aria-label="Mia über AROUND anschreiben"]'))) await h.clickText('button', 'Zusage');
+    await h.label('Mia über AROUND anschreiben'); await h.type('Nachricht an die Eltern von Mia', 'Wir treffen uns am Eingang.'); await h.clickText('button', 'Nachricht senden'); if (!(await p.evaluate(() => document.body.innerText.includes('Nachricht gesendet')))) throw new Error('no confirmation after message');
   },
   /** Lena meldet Mia an und lädt Oma Inge zum selben Angebot ein. */
   async familie(p, h) {
@@ -140,9 +150,9 @@ const flows = {
     await h.type('Vereinsregister-Nr.', 'VR 4711'); await h.type('Ansprechperson', 'Jo Kern'); await h.type('E-Mail', 'jo@tv.de'); await h.type('Telefon', '06841 12345'); await h.type('Ort', 'Homburg'); await h.next();
     await h.at('e1-preise-fuer-anbieter'); await h.next(); await h.at('e2-anbieter-verifizieren'); await h.expectText('4711'); await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('TV Testheim'); await h.noText('Peter', 'SV Homburg');
     await h.next(); await h.at('14-anbieter-aktivitaet-erstellen'); await h.type('Titel', 'Testturnen'); await h.type('Beschreibung', 'Gemeinsam turnen wir eine Stunde und trinken Tee.');
-    await h.setDate('Datum', '2020-01-01'); await h.setDate('Uhrzeit', '18:30'); await h.next(); await h.expectError('Vergangenheit');
+    await toStep3(h); await h.setDate('Datum', '2020-01-01'); await h.setDate('Uhrzeit', '18:30'); await h.next(); await h.expectError('Vergangenheit');
     await h.setDate('Datum', new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('Testturnen');
-    await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('Testturnen'); await h.clickText('button', 'Prüfung abschließen');
+    await h.next(); await h.at('c5-geschafft'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht'); await h.expectText('Testturnen'); await h.clickText('button', 'Prüfung abschließen');
     await h.goto('05-swipen'); await h.clickText('button', 'Beispielpersonen'); await h.sleep(200); await h.clickText('button', 'Papa Rolf'); await h.sleep(200); if ((await h.card()) !== 'Testturnen') throw new Error('own offer not first in deck'); await h.label('Details ansehen'); await h.at('angebot-neu'); await h.expectText('TV Testheim');
   },
   /** „Oma Inge“ als Name eingetippt; danach neues Konto auf demselben Gerät: nichts bleibt vom alten übrig. */
@@ -158,16 +168,125 @@ const flows = {
   async providerKinds(p, h) {
     const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
     await account(p, h); await h.goto('c1-wer-bietet-an'); await h.pick('Privatperson'); await h.next(); await h.type('Vor- und Nachname', 'Jo Kern'); await h.type('Telefon', '0171 2345678'); await h.type('Ort', 'Homburg'); await h.next(); await h.at('13-verein-uebersicht');
-    for (const t of ['Spieleabend', 'Gartenhilfe']) { await h.goto('c2-privatperson-bingo-abend'); await h.type('Titel', t); await h.type('Worum geht es', 'Wir treffen uns und machen etwas Schönes.'); await h.setDate('Datum', day(9)); await h.setDate('Uhrzeit', '10:00'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('13-verein-uebersicht'); await h.expectText(t); }
+    for (const t of ['Spieleabend', 'Gartenhilfe']) { await h.goto('c2-privatperson-bingo-abend'); await h.type('Titel', t); await h.type('Worum geht es', 'Wir treffen uns und machen etwas Schönes.'); await toStep3(h); await h.setDate('Datum', day(9)); await h.setDate('Uhrzeit', '10:00'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('c5-geschafft'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht'); await h.expectText(t); }
     await h.clickText('button', 'Angebot erstellen'); await h.at('13-verein-uebersicht'); await h.expectText('höchstens 2 Angebote');
-    await h.label('Gartenhilfe bearbeiten'); await h.at('c2-privatperson-bingo-abend'); await h.setDate('Uhrzeit', '11:00'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('11:00'); await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('11:00');
+    await h.label('Gartenhilfe bearbeiten'); await h.at('c2-privatperson-bingo-abend'); await toStep3(h); await h.setDate('Uhrzeit', '11:00'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('11:00'); await h.next(); await h.at('13-verein-uebersicht'); await h.expectText('11:00');
     await h.label('Spieleabend löschen'); await h.clickText('button', 'Ja, löschen'); await h.sleep(100); await h.noText('Spieleabend', 'Wirklich');
     await h.goto('c1-wer-bietet-an'); await h.pick('Unternehmen'); await h.next(); await h.at('c1b-anbieter-profil'); await h.type('Firmenname', 'Blumen Schmitt'); await h.type('Ansprechperson', 'Jo Kern'); await h.type('Telefon', '06841 12345'); await h.type('Ort', 'Homburg'); await h.next(); await h.at('e1-preise-fuer-anbieter');
     await h.goto('13-verein-uebersicht'); await h.expectText('Blumen Schmitt'); await h.noText('Gartenhilfe');
   },
+  /** Privatperson sucht Hilfe im Garten: Formular prüft, Vorschau, Erfolg, erscheint bei Rolf unter Jobs. */
+  async angebotJob(p, h) {
+    await account(p, h); await h.goto('c1-wer-bietet-an'); await h.pick('Privatperson'); await h.next(); await h.type('Vor- und Nachname', 'Jo Kern'); await h.type('Telefon', '0171 2345678'); await h.type('Ort', 'Homburg'); await h.next(); await h.at('13-verein-uebersicht');
+    await h.clickText('button', 'Angebot erstellen'); await h.at('c2-privatperson-bingo-abend'); await h.clickText('[role=radio]', 'Kleiner Job');
+    await h.next(); await h.expectErrors(['die Stelle']); await h.type('Titel', 'Etwas Neues'); await h.type('Worum geht es', 'Das erzähle ich dir gern am Telefon.'); await h.next(); await h.next(); await h.expectErrors(['Thema']); await h.label('Zurück'); await h.expectText('Schritt 1 von 3');
+    await h.type('Titel', 'Gartenhilfe gesucht'); await h.type('Worum geht es', 'Rasen mähen und Hecke schneiden, ungefähr einmal die Woche.'); await h.clickText('[role=radio]', '16 Jahre'); await h.expectText('Jugendliche'); await h.clickText('[role=radio]', '18 Jahre');
+    await toStep3(h); await h.next(); await h.expectErrors(['Stunden pro Woche', 'Stundenlohn']); await h.type('Umfang', '3'); await h.type('Lohn', '10'); await h.next(); await h.expectError('Mindestlohn'); await h.type('Lohn', '15');
+    await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('15 € pro Stunde'); await h.expectText('Themen: Garten'); await h.expectText('Ab 18 Jahren');
+    await h.next(); await h.at('c5-geschafft'); await h.expectText('wird geprüft'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht'); await h.clickText('button', 'Prüfung abschließen');
+    await h.goto('05-swipen'); await h.clickText('button', 'Beispielpersonen'); await h.sleep(200); await h.clickText('button', 'Papa Rolf'); await h.sleep(200); await h.clickText('[role=tab]', 'Jobs'); await h.sleep(200);
+    if ((await h.card()) !== 'Gartenhilfe gesucht') throw new Error('job not first for Rolf: ' + (await h.card()));
+  },
+  /** Verein: wöchentlicher, bezahlter Kurs mit eigenen Themen; Karte, Kopieren und Pausieren. */
+  async angebotRegelmaessig(p, h) {
+    const day = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+    await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Peter Schmitt'); await h.at('13-verein-uebersicht'); await h.goto('14-anbieter-aktivitaet-erstellen');
+    await h.type('Titel', 'Testkurs Aquarell'); await h.type('Beschreibung', 'Wir malen zusammen mit Wasserfarben, alles Material ist da.');
+    await h.next();
+    // Eigene Themen statt des Vorschlags
+    for (const t of ['Lesen', 'Kultur', 'Basteln', 'Werkeln']) await p.evaluate((t) => [...document.querySelectorAll('#themen button')].find((b) => b.textContent === t && b.getAttribute('aria-checked') !== 'true')?.click(), t);
+    await h.sleep(100); if ((await p.$$('#themen [aria-checked="true"]')).length > 3) throw new Error('more than 3 topics');
+    await h.next(); await h.clickText('[role=radio]', 'Jede Woche'); await h.expectText('Erster Termin'); await h.setDate('Erster Termin', day); await h.setDate('Uhrzeit', '18:00'); await h.setDate('Bis', '17:00'); await h.next(); await h.expectError('nach dem Beginn'); await h.setDate('Bis', '19:30');
+    await h.clickText('[role=radio]', 'Kostet etwas'); await h.expectText('Provision'); await h.type('Preis pro Person', '0'); await h.next(); await h.expectError('über 0'); await h.type('Preis pro Person', '900'); await h.expectError('500'); await h.type('Preis pro Person', '4,50');
+    await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('Jeden '); await h.expectText('18:00 bis 19:30'); await h.expectText('4,50 €'); await h.expectText('Kultur');
+    await h.next(); await h.at('c5-geschafft'); await h.expectText('ist online'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht'); await h.expectText('Jeden '); await h.expectText('4,50 €');
+    await h.label('Testkurs Aquarell pausieren'); await h.expectText('Pausiert');
+    await h.goto('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); await h.clickText('button', 'Papa Rolf'); await h.sleep(200); if ((await h.card()) === 'Testkurs Aquarell') throw new Error('paused offer shown');
+    await h.goto('p1-personas'); await h.clickText('[data-screen] button', 'Peter Schmitt'); await h.sleep(700); await h.goto('13-verein-uebersicht'); await h.label('Testkurs Aquarell fortsetzen'); await h.noText('Pausiert');
+    await h.label('Testkurs Aquarell kopieren'); await h.at('14-anbieter-aktivitaet-erstellen'); await h.expectText('Testkurs Aquarell'); await toStep3(h);
+    if ((await (await h.input('Erster Termin')).evaluate((e) => e.value)) !== '') throw new Error('copy kept the date');
+    await h.setDate('Erster Termin', day); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('c5-geschafft'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht');
+    if ((await p.$$('[aria-label="Testkurs Aquarell kopieren"]')).length !== 2) throw new Error('copy not published as second offer');
+  },
   async firma(p, h) {
-    await h.open('c3-unternehmen-minijob'); await h.type('Stelle', 'Aushilfe Kasse'); await h.type('Worum geht es', 'Du sitzt an der Kasse und hilfst beim Einpacken.'); await h.type('Arbeitsort', 'Homburg'); await h.type('Umfang', '20'); await h.type('Lohn', '10'); await h.next(); await h.expectError('Mindestlohn');
+    await h.open('c3-unternehmen-minijob'); await h.type('Stelle', 'Aushilfe Kasse'); await h.type('Worum geht es', 'Du sitzt an der Kasse und hilfst beim Einpacken.'); await toStep3(h); await h.type('Arbeitsort', 'Homburg'); await h.type('Umfang', '20'); await h.type('Lohn', '10'); await h.next(); await h.expectError('Mindestlohn');
     await h.type('Lohn', '15,50'); await h.expectText('über der Minijob-Grenze'); await h.type('Umfang', '6'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('Aushilfe Kasse');
+  },
+  /** Rückmeldungen aus den Rollentests: kein doppeltes Kind, Hinweis bei gleicher Uhrzeit, Babys, „Weiter als“, Nummer bei Oma leer. */
+  async rollentests(p, h) {
+    const value = async (label) => (await h.input(label)).evaluate((e) => e.value);
+    await h.open('a1-start'); await h.clickText('button', 'Mein Kind'); await h.at('a2-konto-erstellen'); await account(p, h, false, 'a6-profil-anlegen');
+    await h.type('Vorname', 'Ben'); await h.type('Alter', '15'); await h.type('Wohnort', 'Homburg'); await h.type('Deine Telefonnummer', '0171 2345678'); await h.next(); await h.at('04-was-passt-zu-rolf');
+    await h.clickText('button', 'Sport'); await h.next(); await h.at('05-swipen'); await p.reload(); await h.at('05-swipen');
+    await p.evaluate(() => history.back()); await h.at('04-was-passt-zu-rolf'); await h.back(); await h.at('a6-profil-anlegen');
+    if ((await value('Vorname')) !== 'Ben') throw new Error('form empty after going back');
+    await h.next(); await h.at('04-was-passt-zu-rolf'); await h.next(); await h.at('05-swipen');
+    const kids = await p.evaluate(() => JSON.parse(localStorage.getItem('around-prototyp-v8')).people.filter((x) => x.name === 'Ben').length); if (kids !== 1) throw new Error(`Ben exists ${kids} times`);
+    // Parkour und Videos: beide mittwochs 17 Uhr
+    for (const id of ['k28', 'k49']) { await h.goto('angebot-' + id); await h.clickText('button', 'anmelden'); await h.sleep(300); }
+    await h.goto('16-deine-naechsten-aktivitaeten'); await h.clickText('[role=tab]', 'Zugesagt'); await h.expectText('zur gleichen Zeit wie');
+    await h.goto('15-deine-kontakte'); await h.expectText('Nächste Aktivität: Jeden Mittwoch');
+    await h.goto('a1-start'); await h.clickText('button', 'Weiter als Mia'); await h.at('05-swipen');
+    await h.goto('a5-wen-unterstuetzt-du'); await h.clickText('[role=radio]', 'Kind'); await h.next(); await h.at('a6-profil-anlegen');
+    await h.type('Vorname', 'Lea'); await h.type('Alter', '1'); await h.type('Wohnort', 'Homburg'); await h.next(); await h.at('04-was-passt-zu-rolf'); await h.expectText('Lea'); await h.expectText('Singen & Musik'); await h.noText('Fußball', 'Kochen', 'Ben');
+    await h.goto('a5-wen-unterstuetzt-du'); await h.clickText('[role=radio]', 'Oma'); await h.next(); await h.at('a6-profil-anlegen');
+    if ((await value('Handynummer')) !== '') throw new Error('phone of parent used for grandma');
+  },
+  /** Suchen, filtern, öffnen, zurück: alles bleibt. Merken steht danach unter Termine. */
+  async suchen(p, h) {
+    await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); await h.clickText('button', 'Suchen'); await h.at('05s-suchen');
+    await h.type('Wonach suchst du?', 'fussball'); await h.sleep(100); await h.clickText('button', 'Kostenlos'); await h.sleep(100); await h.expectText('Angebot');
+    const title = await p.evaluate(() => document.querySelector('[data-screen] button[class*=treffer] [class*=name]')?.textContent ?? ''); if (!title) throw new Error('no search result');
+    await h.clickText('[data-screen] button[class*=treffer]', title); await h.sleep(200); await h.clickText('button', 'Merken'); await h.expectText('Gemerkt'); await h.back(); await h.at('05s-suchen');
+    if ((await p.$eval('#suche', (e) => e.value)) !== 'fussball') throw new Error('search text lost'); if (!(await p.$('[data-screen] button[aria-pressed="true"][class*=chip]'))) throw new Error('filter lost'); await h.expectText(title);
+    await h.type('Wonach suchst du?', 'xyzxyz'); await h.sleep(100); await h.expectText('0 Angebote'); await h.clickText('button', 'Filter zurücksetzen'); await h.sleep(100); await h.noText('0 Angebote');
+    await h.goto('16-deine-naechsten-aktivitaeten'); await h.expectText('Gemerkt'); await h.expectText(title); await h.label(`${title} nicht mehr merken`); await h.noText('Gemerkt');
+  },
+  /** Kind mit 15 findet einen Job und meldet Interesse; mit 6 gibt es den Reiter nicht. */
+  async teenJob(p, h) {
+    const child = async (age) => {
+      await h.open('a1-start'); await h.clickText('button', 'Mein Kind'); await h.at('a2-konto-erstellen'); await account(p, h, false, 'a6-profil-anlegen');
+      await h.type('Vorname', 'Ben'); await h.type('Alter', age); await h.type('Wohnort', '66424 Homburg'); await h.type('Deine Telefonnummer', '0171 2345678'); await h.next(); await h.at('04-was-passt-zu-rolf'); await h.clickText('button', 'Tiere'); await h.next(); await h.at('05-swipen');
+    };
+    await child('6'); await h.noText('Jobs');
+    await child('15'); await h.clickText('[role=tab]', 'Jobs'); await h.sleep(200); const title = await h.card(); await h.label('Details ansehen'); await h.sleep(200);
+    await h.expectText('Mit Einverständnis der Eltern'); await h.expectText('pro Stunde'); await h.noText('anmelden', 'Oma dazu'); await h.clickText('button', 'Interesse melden'); await h.at('16-deine-naechsten-aktivitaeten');
+    await h.expectText(title); await h.expectText('Interesse für Ben gemeldet');
+  },
+  /** Foto über die Dateiauswahl: zuschneiden (ziehen, Tasten, vergrößern, drehen), übernehmen, in Konto sehen, entfernen. */
+  async profilfoto(p, h) {
+    const file = path.join(os.tmpdir(), 'around-testfoto.png'), png = new PNG({ width: 900, height: 600 });
+    for (let i = 0; i < png.data.length; i += 4) { const x = (i / 4) % 900; png.data.set([x % 256, x > 450 ? 200 : 40, 120, 255], i); }
+    fs.writeFileSync(file, PNG.sync.write(png));
+    const choose = async (name, button) => { const [fc] = await Promise.all([p.waitForFileChooser(), h.clickText('[data-screen] button', button)]); await fc.accept([name]); };
+    const shot = () => p.$eval('dialog canvas', (c) => c.toDataURL());
+    const photo = () => p.evaluate(() => JSON.parse(localStorage.getItem('around-prototyp-v8')).user.photo);
+    await account(p, h); await h.goto('24-mein-konto-lena');
+    const bad = path.join(os.tmpdir(), 'around-testfoto.heic'); fs.writeFileSync(bad, 'kein Bild');
+    await choose(bad, 'Foto hinzufügen'); await h.sleep(300); if (!(await p.evaluate(() => document.body.innerText.includes('JPG oder PNG speichern')))) throw new Error('no message for broken image');
+    await choose(file, 'Foto hinzufügen'); await p.waitForSelector('dialog[open] canvas'); await p.keyboard.press('Escape'); await h.sleep(100); if (await p.$('dialog')) throw new Error('Escape does not close'); if (await photo()) throw new Error('photo saved despite cancel');
+    await choose(file, 'Foto hinzufügen'); await p.waitForSelector('dialog[open] canvas');
+    let last = await shot(); const changed = async (what) => { await h.sleep(60); const now = await shot(); if (now === last) throw new Error(what + ' changes nothing'); last = now; };
+    await h.clickText('dialog button', 'Größer'); await changed('zoom');
+    const b = await (await p.$('dialog canvas')).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await p.mouse.move(b.x + b.width / 2 - 40, b.y + b.height / 2, { steps: 4 }); await p.mouse.up(); await changed('drag');
+    await p.focus('dialog canvas'); await p.keyboard.press('ArrowLeft'); await changed('arrow key');
+    await h.clickText('dialog button', 'drehen'); await changed('rotate');
+    await h.clickText('dialog button', 'Übernehmen'); await h.sleep(150);
+    const url = await photo(); if (!url.startsWith('data:image/jpeg')) throw new Error('no jpeg saved');
+    const size = await p.evaluate(async (u) => { const i = new Image(); i.src = u; await i.decode(); return [i.width, i.height]; }, url); if (size[0] !== size[1] || size[0] > 600) throw new Error('wrong size ' + size);
+    if (!(await p.$eval('[data-screen] button[aria-label^="Profilbild"]', (e) => e.style.backgroundImage.includes('data:image/jpeg')))) throw new Error('photo not shown in Konto');
+    await h.clickText('[data-screen] button', 'Foto entfernen'); await h.sleep(100); if (await photo()) throw new Error('photo not removed'); await h.expectText('Foto hinzufügen'); await h.noText('Foto entfernen');
+  },
+  /** Persönliche Daten: Beispielperson und eigenes Konto ändern ohne Passwort, gespeichert wird zurück ins Konto. */
+  async datenAendern(p, h) {
+    const open = async () => { await h.clickText('button', 'Persönliche Daten'); await h.at('a2b-deine-daten'); await h.noText('Passwort', 'Konto erstellen'); };
+    await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); await h.goto('24-mein-konto-lena'); await open();
+    await h.expectText('Lena Schneider'); await h.expectText('lena.schneider@mail.de');
+    await h.type('Dein Name', 'Lena Meier'); await h.type('Handynummer', '0171 2345678'); await h.type('Wohnort', 'Homburg'); await h.next(); await h.at('24-mein-konto-lena'); await h.expectText('Lena Meier');
+    await open(); await h.expectText('0171 2345678'); await h.expectText('Homburg'); await h.back();
+    await h.open('a1-start'); await account(p, h); await h.goto('24-mein-konto-lena'); await open(); await h.expectText('mia@web.de');
+    await h.type('E-Mail oder Handynummer', 'mia@'); await h.next(); await h.at('a2b-deine-daten'); await h.expectError('Nach dem @');
+    await h.type('E-Mail oder Handynummer', 'neu@web.de'); await h.type('Wohnort', 'Saarbrücken'); await h.next(); await h.at('24-mein-konto-lena'); await h.expectText('neu@web.de');
   },
 };
 

@@ -76,6 +76,21 @@
 .textButton { min-height: 44px; border: 0; background: none; color: var(--grau); font: 700 16px/22px var(--font-text); text-decoration: underline; text-underline-offset: 3px; }
 .emptyText { font: 400 15px/21px var(--font-text); color: var(--grau); }
 
+/* „Suchen“ sitzt in der Kopfzeile neben dem Konto, ohne eigene Zeile */
+.kopfzeile { position: relative; flex-shrink: 0; }
+.suchen { position: absolute; right: 54px; top: 50%; transform: translateY(-50%); min-height: 44px; display: flex; gap: 6px; align-items: center; padding: 0 14px; border: 0; border-radius: 999px; background: var(--weiss); box-shadow: 0 4px 16px #292e3d14; font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.suchen svg { flex-shrink: 0; width: 18px; height: 18px; }
+/* Große Schrift: Platz für das Logo, die Lupe genügt */
+:global(html[data-schrift='sehrgross']) .suchen span { display: none; }
+/* Kleine Handys: Ja und Nein ohne Scrollen erreichbar */
+@media (max-width: 480px) and (max-height: 780px) {
+  .root { gap: 10px; overflow: clip; }
+  .actions { position: sticky; z-index: 3; bottom: 0; margin: 0 -24px; padding: 6px 24px 8px; background: var(--hintergrund); }
+  .photo { flex-basis: 110px; }
+  :global(html[data-schrift='sehrgross']) .photo { flex-basis: 64px; }
+  :global(html[data-schrift='sehrgross']) .cardBody { gap: 5px; }
+}
+.gutZuWissen { font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .root { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .snap { transition: none; } .round:active { transform: none; } }
 .suggestion { position: relative; display: flex; gap: 10px; justify-content: space-between; align-items: center; min-height: 44px; margin: 0; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--dunkel); color: var(--weiss); font: 700 15px/20px var(--font-text); text-align: left; }

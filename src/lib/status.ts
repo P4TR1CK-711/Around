@@ -1,8 +1,12 @@
 import { offerById } from './offers';
 import { displayName, firstName, type Person, type Proposal } from './store';
 
-/** Job für mich selbst: Das Ja ist nur ein Interesse, kein fester Einsatz. */
-export const isInterest = (p: Proposal, person: Person) => !!person.me && !p.from && offerById(p.offerId)?.category === 'job';
+/** Job für mich selbst oder mein Kind: Das Ja ist nur ein Interesse, kein fester Einsatz. */
+export const isInterest = (p: Proposal, person: Person) => {
+  if (p.from || !(person.me || person.kids)) return false;
+  const o = offerById(p.offerId, undefined, person);
+  return o?.category === 'job' || o?.art === 'job';
+};
 /** Wunschtermin, den der Anbieter noch nicht bestätigt hat */
 export const isWish = (p: Proposal) => p.status === 'zugesagt' && !!p.moved;
 

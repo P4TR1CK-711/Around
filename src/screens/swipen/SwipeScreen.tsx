@@ -11,7 +11,7 @@ import type { Category, KidsArt } from '../../data/offers/types';
 import { useNav } from '../../nav';
 import { editPerson } from '../onboarding/flow';
 import { waehle } from '../uebersicht/parts/daten';
-import { accept, direct, grownUpFor, inviteAlong, kidsNote } from './accept';
+import { accept, direct, grownUpFor, inviteAlong, isJob, jobStand, kidsNote, needsParents } from './accept';
 import { spokenText, Vorlesen } from './Vorlesen';
 import { pillsOf } from './pills';
 import s from './SwipeScreen.module.css';
@@ -124,7 +124,9 @@ function Deck({ person: p, category, art, state }: { person: Person; category: C
   const along = p.kids ? grownUpFor(doneOffer, state) : undefined;
   const confirmation = done && (
     <div className={s.done} role="status">
-      <p>{p.kids ? `${firstName(p.name)} ist angemeldet: ${done.title}. ${along ? 'Wer kommt mit?' : kidsNote}` : `${doneOffer?.category === 'job' ? 'Interesse gemeldet' : 'Du bist dabei'}: ${done.title}. Du kannst jederzeit absagen.`}</p>
+      <p>{isJob(doneOffer) ? `${jobStand(p)}: ${done.title}. ${needsParents(p) ? 'Mit Einverständnis der Eltern geht es los.' : 'Vor dem ersten Einsatz sprecht ihr miteinander.'}`
+        : p.kids ? `${firstName(p.name)} ist angemeldet: ${done.title}. ${along ? 'Wer kommt mit?' : kidsNote(p)}` : `Du bist dabei: ${done.title}. Du kannst jederzeit absagen.`}</p>
+      {p.kids && p.note?.trim() && <p className={s.gutZuWissen}>Das erfährt der Anbieter: „{p.note.trim()}“</p>}
       <div>
         {along && <button type="button" className={s.along} onClick={() => inviteAlong(along, doneOffer!, go)}>{displayName(along)} dazu einladen</button>}
         <button type="button" onClick={takeBack}>Doch nicht</button>
@@ -258,6 +260,8 @@ function Deck({ person: p, category, art, state }: { person: Person; category: C
   );
 }
 
+const SearchIcon = () => <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>;
+
 export function SwipeScreen() {
   const state = useStore();
   const { go } = useNav();
@@ -301,7 +305,13 @@ export function SwipeScreen() {
   return (
     <div className={`${s.root} ${s[category]}`}>
       <div className={s.headerBg} />
-      <Header tone={category === 'job' ? 'dunkel' : 'hell'} />
+      <div className={s.kopfzeile}>
+        <Header tone={category === 'job' ? 'dunkel' : 'hell'} />
+        <button type="button" className={s.suchen} aria-label="Suchen" onClick={() => go('05s-suchen')}>
+          <SearchIcon />
+          <span>Suchen</span>
+        </button>
+      </div>
       <div className={s.forWhom}>
         {p.me ? (
           <div className={s.who}>{who}</div>

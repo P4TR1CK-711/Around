@@ -76,3 +76,5 @@
 .btn { flex-shrink: 0; align-self: stretch; }
 .about { align-self: stretch; font: 400 15px/21px var(--font-text); color: var(--dunkel); }
 .note { flex-shrink: 0; align-self: stretch; position: relative; text-align: center; font: 600 14px/19px var(--font-text); color: var(--grau); }
+.row { flex-wrap: wrap; }
+.tagText { white-space: normal; }

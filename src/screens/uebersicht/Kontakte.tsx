@@ -12,6 +12,7 @@ import { demoVisible, displayName, removePerson, setDemo, update, useStore, type
 import { parsePhone } from '../../lib/validate';
 import { useNav } from '../../nav';
 import { editPerson } from '../onboarding/flow';
+import { isJob } from '../swipen/accept';
 import { eintraege, waehle } from './parts/daten';
 import { useOeffnen } from './parts/oeffnen';
 import s from './parts/ui.module.css';
@@ -48,7 +49,7 @@ export default function Kontakte() {
       {personen.map((p) => {
         const auf = p.id === offen;
         const eigene = alle.filter((e) => e.person.id === p.id);
-        const naechste = eigene.find((e) => e.date && !isPast(e.date) && e.p.status === 'zugesagt');
+        const naechste = eigene.find((e) => e.date && !isPast(e.date) && e.p.status === 'zugesagt') ?? eigene.find((e) => !e.date && e.p.status === 'zugesagt' && !(p.kids && isJob(e.offer)));
         const letzte = [...eigene].sort((a, b) => b.p.at.localeCompare(a.p.at)).slice(0, 3);
         const tel = parsePhone(p.phone, p.cc);
         return (
@@ -78,14 +79,14 @@ export default function Kontakte() {
                     <button type="button" className={s.aktion} onClick={() => mit(p, 'a7b-einladung-gesendet')}>Einladung ansehen</button>
                   </div>
                 )}
-                <p className={s.status}>{naechste ? `Nächste Aktivität: ${whenText(naechste.offer, naechste.p.date)}` : 'Noch keine Aktivität geplant'}</p>
-                {letzte.length > 0 && <h2 className={s.abschnitt}>Letzte Vorschläge</h2>}
+                <p className={s.status}>{naechste ? `Nächste Aktivität: ${whenText(naechste.offer, naechste.p.date)}` : 'Noch nichts fest zugesagt'}</p>
+                {letzte.length > 0 && <h2 className={s.abschnitt}>{p.kids ? 'Letzte Anmeldungen' : 'Letzte Vorschläge'}</h2>}
                 {letzte.map((e) => (
                   <button key={e.p.id} type="button" className={s.kopf} onClick={() => detail(e)}>
                     <span className={`${s.foto} ${s.rund}`} style={{ backgroundImage: `url("${e.offer.photo}")` }} />
                     <span className={s.spalte}>
                       <span className={s.name}>{e.offer.title}</span>
-                      <span className={s.info}>{statusShort(e.p)} · {whenText(e.offer, e.p.date)}</span>
+                      <span className={s.info}>{p.kids && e.p.status === 'zugesagt' && isJob(e.offer) ? 'Interesse gemeldet' : statusShort(e.p)} · {whenText(e.offer, e.p.date)}</span>
                     </span>
                   </button>
                 ))}

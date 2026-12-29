@@ -43,7 +43,7 @@ export default function HatZugesagt() {
   const text =
     no ? `Das ist völlig in Ordnung. ${p.cancelled ? `Die Zusage für ${offer.title} ist zurückgenommen.` : `${offer.title} passt gerade nicht.`}`
     : call ? `Es geht um ${offer.title}.`
-    : `${offer.title}: ${when}.${yes && p.companion ? ' Du hast angeboten, mitzukommen.' : ''}${p.status === 'zugesagt' && person.kids ? ` ${kidsNote}` : ''}`;
+    : `${offer.title}: ${when}.${yes && p.companion ? ' Du hast angeboten, mitzukommen.' : ''}${p.status === 'zugesagt' && person.kids ? ` ${kidsNote(person)}` : ''}`;
 
   const row = (icon: string, t: string, sub?: string): InfoRowData => ({ tone: 'soft', icon, title: t, sub });
   const rows: InfoRowData[] = [];

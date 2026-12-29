@@ -10,6 +10,8 @@
   flex-shrink: 0;
   display: flex;
   padding: 10px;
+  border: 0;
+  cursor: pointer;
   align-items: flex-start;
   position: relative;
   background: var(--weiss);

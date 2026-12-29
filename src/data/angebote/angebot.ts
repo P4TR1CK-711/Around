@@ -5,10 +5,10 @@ export const werBietetAn = {
   headerLabel: 'Angebot erstellen',
   title: 'Wer bietet etwas an?',
   types: [
-    { kind: 'privat', icon: 'home-b35f00-24', title: 'Privatperson', text: 'Spieleabend, Gartenhilfe, Fahrgemeinschaft. Kostenlos.' },
-    { kind: 'verein', icon: 'users-6e6475-24', title: 'Verein', text: 'Schnuppertraining, Chor, Treff. 60 € im Jahr.' },
-    { kind: 'firma', icon: 'store-6e6475-24', title: 'Unternehmen', text: 'Minijobs und Aushilfen. 25 € pro Anzeige.' },
-    { kind: 'kommune', icon: 'building-b35f00-20', title: 'Gemeinde oder Stadt', text: 'Infoabende, Treffs, Beratung. 1.200 € im Jahr.' },
+    { kind: 'privat', icon: 'home-b35f00-24', title: 'Privatperson', text: 'Spieleabend, Spaziergang oder kleiner Job wie Gartenhilfe. Kostenlos.' },
+    { kind: 'verein', icon: 'users-6e6475-24', title: 'Verein', text: 'Aktivitäten, Mitmachen im Verein und Ehrenamt. 60 € im Jahr.' },
+    { kind: 'firma', icon: 'store-6e6475-24', title: 'Unternehmen', text: 'Jobs, Minijobs und Aushilfen. 25 € pro Anzeige.' },
+    { kind: 'kommune', icon: 'building-b35f00-20', title: 'Gemeinde oder Stadt', text: 'Infoabende, Treffs und Ehrenamt. 1.200 € im Jahr.' },
   ] satisfies (OfferTypeData & { kind: string })[],
   checkIcon: 'check-b35f00-22-2',
   noticeIcon: 'shield-b35f00-20-3',
@@ -21,18 +21,13 @@ export const werBietetAn = {
 // C2 Privatperson: eigenes Angebot
 export const privatAngebot = {
   headerLabel: 'Als Privatperson',
-  requirementsLabel: 'Voraussetzungen',
-  action: 'Weiter zur Vorschau',
 };
 
 // C3 Unternehmen: Minijob
 export const unternehmenAngebot = {
   headerLabel: 'Als Unternehmen',
   company: { icon: 'store-b35f00-22', badgeIcon: 'shield-b35f00-14' },
-  requirementsLabel: 'Voraussetzungen',
-  priceIcon: 'euro-b35f00-16',
   price: '25 € pro Anzeige · 30 Tage sichtbar',
-  action: 'Weiter zur Vorschau',
 };
 
 // C4 Vorschau & Prüfung
