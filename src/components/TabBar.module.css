@@ -1,0 +1,7 @@
+.bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 84px; display: flex; justify-content: space-between; align-items: flex-start; padding: 11px 18px 22px; background: var(--weiss); box-shadow: inset 0 1px 0 var(--linie); }
+.badge { position: absolute; top: -4px; left: calc(50% + 10px); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--fehler); color: var(--weiss); font: 700 13px/20px var(--font-text); text-align: center; }
+.tab { position: relative; display: flex; flex-direction: column; gap: 4px; align-items: center; font: 600 13px/18px var(--font-text); color: var(--grau); }
+.active { font-weight: 700; color: var(--orange-dunkel); }
+.icon { width: 58px; height: 34px; border-radius: 999px; }
+.active .icon { padding: 4px 16px; background: var(--orange-hell); }
+.small { padding: 4px 16px; }

@@ -1,0 +1,30 @@
+.priceLink {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  align-items: center;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.priceText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 14px/19px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 14px; }
+.btn { flex-shrink: 0; align-self: stretch; }
+
+.kommune { flex-shrink: 0; align-self: center; position: relative; min-height: 44px; border: 0; background: none; font: 700 14px/19px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,37 @@
+.card {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.head {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.title {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 700 16px/22px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}

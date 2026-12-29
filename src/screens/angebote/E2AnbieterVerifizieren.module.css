@@ -1,0 +1,55 @@
+.seal {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sealIcon {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.sealTexts {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.sealTitle {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 15px/23px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.sealText {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.btn { flex-shrink: 0; align-self: stretch; }

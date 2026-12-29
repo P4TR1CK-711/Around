@@ -1,0 +1,266 @@
+.root {
+  position: relative;
+  width: min(390px, 100vw);
+  min-height: 844px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 60px 24px 100px 24px;
+  align-items: flex-start;
+  background: var(--hintergrund);
+  border-radius: 36px;
+  box-shadow: 0 12px 40px 0 #292e3d1f;
+  overflow: hidden;
+}
+.kopfFlaeche {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 190px;
+  background: var(--lila);
+  border-radius: 0 0 36px 36px;
+}
+.kopf {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.foto {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  padding: 2px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--weiss);
+  overflow: hidden;
+}
+.kopfText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.begruessung {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 700 20px/25px var(--font-display);
+  color: var(--weiss);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.verein {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 14px/19px var(--font-text);
+  color: var(--linie);
+  white-space: pre-wrap;
+}
+.pill {
+  flex-shrink: 0;
+  display: flex;
+  padding: 4px 12px;
+  align-items: flex-start;
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pillOrange {
+  background: var(--orange);
+}
+.pillLila {
+  background: var(--lila);
+}
+.pillText {
+  flex-shrink: 0;
+  position: relative;
+  font: 600 12px/18px var(--font-display);
+  color: var(--dunkel);
+  letter-spacing: 0.08em;
+  white-space: pre;
+}
+.pillTextWeiss {
+  color: var(--weiss);
+}
+.kennzahlen {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.kennzahl {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.zahl {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 700 30px/38px var(--font-display); letter-spacing: -0.015em;
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.zahlLabel {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 600 14px/18px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.neuigkeit {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 2px var(--orange), 0 4px 16px 0 #292e3d14;
+  overflow: hidden;
+}
+.neuigkeitText {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 16px/22px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.angeboteTitel {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 17px/26px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.angebot {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #292e3d14;
+  overflow: hidden;
+}
+.angebotIcon {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lila {
+  background: var(--lila);
+}
+.orange {
+  background: var(--orange);
+}
+.verlauf {
+  background: linear-gradient(90deg, var(--lila) 0%, var(--orange) 100%);
+}
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.angebotText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.angebotName {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 700 16px/21px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.angebotMeta {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 14px/19px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.spacer {
+  flex: 1 0 0;
+  min-height: 0;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+}
+.btn {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}
+.eigen { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 12px; position: relative; background: var(--weiss); border-radius: 18px; box-shadow: 0 4px 16px 0 #292e3d14; }
+.eigenKopf { display: flex; gap: 12px; align-items: center; }
+.eigenFoto { flex-shrink: 0; width: 72px; height: 72px; border-radius: 12px; background: center / cover no-repeat; }
+.status { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--lila-hell); font: 700 13px/18px var(--font-text); color: var(--lila-dunkel); }
+.online { background: var(--orange); color: var(--dunkel); }
+.aktionen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.aktion { flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-control); background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark); font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.neuigkeit .aktion { flex: none; align-self: stretch; }
+.loeschen { background: var(--fehler-hell); box-shadow: inset 0 0 0 1.5px var(--fehler); color: var(--fehler); }
+.frage { flex-basis: 100%; font: 600 15px/20px var(--font-text); color: var(--dunkel); }
+.leer { align-self: stretch; font: 400 15px/21px var(--font-text); color: var(--grau); }
+
+.zusagen { font: 600 14px/19px var(--font-text); color: var(--orange-dunkel); }
+.hinweis { flex-shrink: 0; align-self: stretch; position: relative; padding: 10px 12px; border-radius: 12px; background: var(--orange-hell); font: 600 14px/19px var(--font-text); color: var(--orange-dunkel); }
+.absagen { font: 600 14px/19px var(--font-text); color: var(--grau); }
+.werKommt { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-control); background: var(--orange-hell); font: 700 15px/20px var(--font-text); color: var(--orange-dunkel); }
+.liste { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gast { display: flex; flex-direction: column; gap: 6px; }
+.gast .aktion { flex: none; }
+.leise { flex-shrink: 0; align-self: stretch; position: relative; min-height: 44px; border: 0; background: none; font: 700 15px/20px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }

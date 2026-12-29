@@ -1,0 +1,39 @@
+.title {
+  font: 700 24px/30px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+}
+.label {
+  font: 700 15px/20px var(--font-text);
+  color: var(--grau);
+}
+.toggleRow {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.toggleText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.toggleTitle {
+  font: 700 16px/21px var(--font-text);
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.toggleSub {
+  font: 400 14px/19px var(--font-text);
+  color: var(--grau);
+}
+.summary { align-self: stretch; display: flex; gap: 12px; align-items: center; }
+.thumb { flex-shrink: 0; width: 56px; height: 56px; border-radius: 12px; }

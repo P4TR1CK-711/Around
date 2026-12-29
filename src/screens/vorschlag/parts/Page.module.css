@@ -1,0 +1,14 @@
+.root {
+  position: relative;
+  width: min(390px, 100vw);
+  min-height: 844px;
+  display: flex;
+  flex-direction: column;
+  padding: 60px 24px 34px 24px;
+  overflow: hidden;
+}
+.framed {
+  border-radius: 36px;
+  box-shadow: 0 12px 40px 0 #292e3d1f;
+}
+.spacer { flex: 1 0 0; min-height: auto; align-self: stretch; position: relative; display: flex; flex-direction: column; justify-content: center; }

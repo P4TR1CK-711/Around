@@ -1,0 +1,48 @@
+.notification {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #292e3d14;
+  overflow: hidden;
+}
+.bell {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--lila-dunkel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bellIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.notificationText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.source {
+  font: 600 13px/18px var(--font-text);
+  color: var(--grau);
+}
+.notificationTitle {
+  font: 700 16px/21px var(--font-text);
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}

@@ -1,0 +1,41 @@
+.activityPhoto { height: 104px; border-radius: 16px; }
+.from {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  padding: 2px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--weiss);
+  overflow: hidden;
+}
+.fromText {
+  font: 600 17px/23px var(--font-text);
+  color: var(--grau);
+}
+.title {
+  font: 700 26px/33px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.noteTitle {
+  font: 700 17px/23px var(--font-text);
+  color: var(--dunkel);
+}
+.noteText {
+  font: 400 16px/22px var(--font-text);
+  color: var(--dunkel);
+}

@@ -1,0 +1,120 @@
+.title {
+  font: 700 26px/33px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.activity {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.activityPhoto {
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.activityText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.activityName {
+  font: 700 16px/24px var(--font-display);
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.verdict {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.avatar {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+  border-radius: 50%;
+}
+.verdictText {
+  font: 600 14px/19px var(--font-text);
+  color: var(--orange-dunkel);
+}
+.monthLabel {
+  font: 700 15px/20px var(--font-text);
+  color: var(--grau);
+}
+.stats {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+  align-items: center;
+  position: relative;
+  background: var(--hintergrund);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.statValue {
+  font: 700 24px/36px var(--font-display); letter-spacing: -0.015em;
+  color: var(--orange-dunkel);
+}
+.statLabel {
+  font: 600 13px/18px var(--font-text);
+  color: var(--grau);
+  text-align: center;
+}
+.next {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.nextTitle {
+  font: 700 14px/19px var(--font-text);
+  color: var(--orange-dunkel);
+}
+.nextText {
+  font: 400 15px/20px var(--font-text);
+  color: var(--dunkel);
+}
+.fit { font: 700 18px/24px var(--font-display); color: var(--lila-dunkel); }
+.fitText { margin-top: 4px; font: 400 15px/21px var(--font-text); color: var(--dunkel); white-space: pre-line; }

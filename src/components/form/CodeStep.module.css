@@ -1,0 +1,6 @@
+.row { flex-shrink: 0; align-self: stretch; display: flex; justify-content: center; }
+.wait { font: 600 15px/20px var(--font-text); color: var(--grau); }
+.resend { padding: 4px 8px; border: 0; background: none; font: 700 15px/20px var(--font-text); color: var(--orange-dunkel); text-decoration: underline; text-underline-offset: 3px; }
+.demo { flex-shrink: 0; align-self: stretch; padding: 10px 14px; border-radius: 12px; background: var(--lila-hell); font: 400 14px/19px var(--font-text); color: var(--dunkel); text-align: center; }
+.spacer { flex: 1 0 0; min-height: 0; align-self: stretch; }
+.btn { align-self: stretch; }

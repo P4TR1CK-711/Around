@@ -1,0 +1,50 @@
+.row {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.iconBox {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.texts {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.label {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.text {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 16px/22px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}

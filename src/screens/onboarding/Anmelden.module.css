@@ -1,0 +1,51 @@
+.forgot {
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  position: relative;
+  font: 600 15px/20px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.tip {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.tipTitle {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 14px/19px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.tipText {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 15px/20px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.btn {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}
+.forgot { min-height: 44px; }
+.demo { align-self: center; }
+.unknown { position: relative; flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--fehler-hell); border-radius: 18px; }
+.unknownText { font: 600 15px/20px var(--font-text); color: var(--fehler); }

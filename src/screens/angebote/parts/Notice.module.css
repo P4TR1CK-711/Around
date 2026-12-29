@@ -1,0 +1,39 @@
+.box {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.row {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  position: relative;
+}
+.text {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+}
+.strong {
+  font: 600 15px/20px var(--font-text);
+  color: var(--orange-dunkel);
+}
+.plain {
+  font: 400 17px/23px var(--font-text);
+  color: var(--dunkel);
+}

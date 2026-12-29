@@ -1,0 +1,23 @@
+/* Gemeinsame Grundregeln für Texte im Auto-Layout. */
+.line {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  white-space: pre-wrap;
+}
+.fill {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  white-space: pre-wrap;
+}
+.nowrap {
+  flex-shrink: 0;
+  position: relative;
+  white-space: pre;
+}
+.stretch {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}

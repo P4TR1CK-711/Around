@@ -1,0 +1,41 @@
+.group {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--hintergrund);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.option {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  padding: 10px 6px;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+.on {
+  background: var(--weiss);
+  box-shadow: 0 4px 16px 0 #33214014;
+}
+.text {
+  flex-shrink: 0;
+  position: relative;
+  font: 600 14px/19px var(--font-text);
+  color: var(--grau);
+  text-align: center;
+  white-space: pre;
+  transition: color 0.15s;
+}
+.on .text {
+  color: var(--orange-dunkel);
+}

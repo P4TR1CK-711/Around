@@ -1,0 +1,81 @@
+.card {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 var(--schatten);
+  overflow: hidden;
+}
+.card.selected {
+  padding: 18px;
+  box-shadow: inset 0 0 0 2px var(--orange), 0 4px 16px 0 var(--schatten);
+}
+.tile {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 14px;
+  background: var(--orange-hell);
+}
+.tile.tileOn {
+  background: var(--orange);
+}
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  position: relative;
+}
+.body {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.title {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 18px/24px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.text {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 15px/20px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.check {
+  flex-shrink: 0;
+  display: flex;
+  padding: 4px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--lila);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.checkIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.check { background: var(--lila-dunkel); }
+.check.checkOff { background: var(--weiss); box-shadow: inset 0 0 0 2px var(--linie-stark); }

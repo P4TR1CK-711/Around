@@ -1,0 +1,28 @@
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: 54px 24px 110px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
+.head { display: flex; gap: 12px; align-items: center; }
+.back { flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #33214014; }
+.headLabel { font: 600 15px/20px var(--font-text); color: var(--grau); }
+.title { margin: 6px 0 0; font: 700 28px/35px var(--font-display); letter-spacing: -0.015em; color: var(--dunkel); }
+.sub { font: 400 17px/24px var(--font-text); color: var(--grau); }
+.card { display: flex; gap: 14px; padding: 16px; background: var(--weiss); border-radius: 18px; box-shadow: 0 4px 16px #33214014; }
+.iconBox { flex-shrink: 0; width: 44px; height: 44px; padding: 10px; border-radius: 14px; background: var(--orange-hell); position: relative; }
+.cardText { display: flex; flex-direction: column; gap: 2px; }
+.cardTitle { font: 700 17px/23px var(--font-display); color: var(--dunkel); }
+.cardMeta { font: 400 15px/20px var(--font-text); color: var(--grau); }
+.cardHint { margin-top: 4px; font: 600 13px/18px var(--font-text); color: var(--lila-dunkel); }
+.license { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--lila-dunkel); }
+.licenseLogo { width: 40px; height: 40px; padding: 6px; border-radius: 50%; background: var(--weiss); object-fit: contain; }
+.licenseTitle { font: 700 17px/22px var(--font-display); color: var(--weiss); }
+.licenseStatus { font: 500 14px/19px var(--font-text); color: var(--lila-hell); }
+.licenseText { font: 400 14px/19px var(--font-text); color: var(--grau); }
+.ad { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding: 16px 18px; border-radius: 18px; background: var(--orange-hell); box-shadow: inset 4px 0 0 var(--orange); }
+.adHead { display: flex; gap: 10px; align-items: center; }
+.adBadge { padding: 3px 10px; border-radius: 999px; background: var(--weiss); font: 700 12px/18px var(--font-text); letter-spacing: 0.06em; color: var(--orange-dunkel); }
+.adFrom { font: 600 14px/19px var(--font-text); color: var(--orange-dunkel); }
+.adTitle { font: 700 20px/26px var(--font-display); color: var(--dunkel); }
+.adText { font: 400 15px/21px var(--font-text); color: var(--grau); }
+.adHint { font: 600 13px/18px var(--font-text); color: var(--orange-dunkel); }
+/* Im runden Siegel steht nur das Zeichen, ohne Schriftzug. */
+.nurZeichen { height: 100%; }
+.nurZeichen svg:first-child { height: 28px; }
+.nurZeichen svg:last-child { display: none; }

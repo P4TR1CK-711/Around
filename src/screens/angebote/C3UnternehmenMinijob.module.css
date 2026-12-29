@@ -1,0 +1,119 @@
+.company {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  padding: 10px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.logoIcon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+.companyTexts {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.strong {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 16px/22px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.badge {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.badgeIcon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+.badgeText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 13px/18px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.facts {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.fact {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.priceNote {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.priceIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.priceText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 14px/19px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.facts { gap: 12px; }
+.calc { align-self: stretch; font: 600 14px/19px var(--font-text); color: var(--grau); }
+.warn { align-self: stretch; padding: 10px 12px; border-radius: 12px; background: var(--fehler-hell); font: 600 14px/19px var(--font-text); color: var(--fehler); }
+.btn { flex-shrink: 0; align-self: stretch; }
+.facts > * { flex: 1 1 0; min-width: 0; }
+.facts { flex-wrap: wrap; }
+.facts > * { flex-basis: 146px; }

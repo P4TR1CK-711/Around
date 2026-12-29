@@ -1,0 +1,12 @@
+.root { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.label { font: 700 15px/20px var(--font-text); color: var(--grau); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pick { position: relative; min-width: 0; height: 56px; border: 0; padding: 0; border-radius: 12px; background: center / cover no-repeat; cursor: pointer; }
+.pick[aria-checked='true'] { outline: 3px solid var(--orange); outline-offset: 1px; }
+.check { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); font: 700 14px/1 var(--font-text); color: var(--dunkel); }
+.photos { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo { flex-shrink: 0; width: 96px; height: 76px; position: relative; border: 0; padding: 0; border-radius: 12px; background: center / cover no-repeat; cursor: pointer; }
+.remove { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #33213fcc; color: var(--weiss); font: 700 16px/1 var(--font-text); }
+.add { flex: 1 1 110px; min-height: 52px; display: flex; gap: 8px; padding: 8px 12px; justify-content: center; align-items: center; position: relative; border: 0; border-radius: 12px; background: var(--weiss); cursor: pointer; }
+.addIcon { flex-shrink: 0; width: 20px; height: 20px; position: relative; }
+.addLabel { position: relative; font: 700 14px/19px var(--font-text); color: var(--orange-dunkel); }

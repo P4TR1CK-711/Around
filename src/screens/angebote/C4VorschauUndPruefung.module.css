@@ -1,0 +1,78 @@
+.card {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 22px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.photo {
+  flex-shrink: 0;
+  align-self: stretch;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  background: center / cover no-repeat;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.row {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.tag {
+  flex-shrink: 0;
+  display: flex;
+  padding: 4px 12px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.tagText {
+  flex-shrink: 0;
+  position: relative;
+  font: 600 12px/18px var(--font-display);
+  color: var(--orange-dunkel);
+  letter-spacing: 0.08em;
+  white-space: pre;
+}
+.title {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 20px/30px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.detail {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 400 15px/20px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.btn { flex-shrink: 0; align-self: stretch; }
+.about { align-self: stretch; font: 400 15px/21px var(--font-text); color: var(--dunkel); }
+.note { flex-shrink: 0; align-self: stretch; position: relative; text-align: center; font: 600 14px/19px var(--font-text); color: var(--grau); }

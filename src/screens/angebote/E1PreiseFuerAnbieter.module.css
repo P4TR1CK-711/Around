@@ -1,0 +1,29 @@
+.provision {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items: center;
+  position: relative;
+  background: #e6ddf8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.text {
+  flex: 1 0 0;
+  min-width: 0;
+  font: 400 13px/17px var(--font-text);
+  color: #4b3590;
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 10px; }
+.btn { flex-shrink: 0; align-self: stretch; }

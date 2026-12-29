@@ -1,0 +1,7 @@
+.pill { flex-shrink: 0; align-self: center; position: relative; padding: 5px 12px; background: var(--dunkel); color: var(--weiss); border-radius: 999px; font: 600 13px/18px var(--font-display); letter-spacing: 0.06em; text-align: center; }
+.photo { flex-shrink: 0; align-self: stretch; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.image { position: absolute; inset: 0; background: center / cover no-repeat; }
+.blur { inset: -16px; filter: blur(9px); }
+.hint { position: relative; margin: 0 12px; padding: 6px 12px; background: var(--weiss); border-radius: 999px; font: 700 13px/18px var(--font-text); color: var(--orange-dunkel); text-align: center; }
+.link { flex-shrink: 0; align-self: center; position: relative; min-height: 44px; padding: 0 12px; border: 0; background: none; font: 700 16px/22px var(--font-text); color: var(--grau); text-decoration: underline; text-underline-offset: 3px; }
+.call { flex-shrink: 0; align-self: stretch; position: relative; min-height: 56px; display: flex; justify-content: center; align-items: center; border-radius: var(--radius-control); background: var(--orange); color: var(--dunkel); font: 700 17px/22px var(--font-display); text-decoration: none; }

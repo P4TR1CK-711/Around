@@ -1,0 +1,66 @@
+.screen {
+  position: relative;
+  width: min(390px, 100vw);
+  min-height: 844px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--pad-top) 24px 34px 24px;
+  align-items: flex-start;
+  background: var(--bg);
+  overflow: hidden;
+}
+.card {
+  --schatten: #292e3d14;
+  border-radius: 36px;
+  box-shadow: 0 12px 40px 0 #292e3d1f;
+}
+.flow {
+  --schatten: #33214014;
+}
+.dekoOben,
+.dekoUnten {
+  position: absolute;
+  border-radius: 50%;
+}
+.card .dekoOben {
+  left: 220px;
+  top: -120px;
+  width: 280px;
+  height: 280px;
+}
+.card .dekoUnten {
+  left: -90px;
+  top: 690px;
+  width: 200px;
+  height: 200px;
+}
+.flow .dekoOben {
+  left: 230px;
+  top: -110px;
+  width: 260px;
+  height: 260px;
+}
+.flow .dekoUnten {
+  left: -90px;
+  top: 700px;
+  width: 200px;
+  height: 200px;
+}
+.bunt .dekoOben {
+  background: #e6ddf8;
+}
+.bunt .dekoUnten {
+  background: #ffe6c7;
+}
+.warm .dekoOben,
+.warm .dekoUnten {
+  background: var(--orange-hell);
+}
+.spacer {
+  flex: 1 0 0;
+  min-height: 0;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+}

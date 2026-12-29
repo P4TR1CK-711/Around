@@ -1,0 +1,47 @@
+.chips {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px 8px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.chip {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.on {
+  background: var(--orange-hell);
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+.off {
+  background: var(--weiss);
+  box-shadow: inset 0 0 0 1px var(--linie);
+}
+.md.on { padding: 10px 16px; }
+.md.off { padding: 9px 15px; }
+.sm.on { padding: 7px 11px; }
+.sm.off { padding: 6px 10px; }
+.icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.text {
+  flex-shrink: 0;
+  position: relative;
+  font: 600 15px/20px var(--font-text);
+  white-space: pre;
+}
+.sm .text { font-size: 13px; line-height: 18px; }
+.on .text { color: var(--orange-dunkel); }
+.off .text { color: var(--dunkel); }

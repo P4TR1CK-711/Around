@@ -1,0 +1,8 @@
+.photo { position: relative; flex-shrink: 0; align-self: center; width: 96px; height: 96px; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 3px var(--weiss), 0 0 0 5px var(--orange); }
+.list { position: relative; flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 16px; list-style: none; background: var(--weiss); border-radius: 18px; box-shadow: 0 4px 16px 0 var(--schatten); }
+.done, .open { display: flex; gap: 10px; align-items: center; font: 600 16px/22px var(--font-text); color: var(--dunkel); }
+.open { color: var(--grau); }
+.dot { flex-shrink: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--lila-hell); color: var(--lila-dunkel); font-weight: 800; }
+.done .dot { background: var(--orange); color: var(--dunkel); }
+.demo { position: relative; flex-shrink: 0; align-self: stretch; min-height: 48px; display: flex; gap: 8px; justify-content: center; align-items: center; border: 1.5px dashed var(--linie-stark); border-radius: var(--radius-control); background: none; font: 600 15px/20px var(--font-text); color: var(--lila-dunkel); }
+.tag { padding: 2px 8px; border-radius: 999px; background: var(--lila-hell); font-size: 13px; }

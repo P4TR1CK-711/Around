@@ -1,0 +1,137 @@
+// Detailseite für jedes Angebot (angebot-<id>)
+import { useState, type ComponentType } from 'react';
+import { Button } from '../../components/Button';
+import { Icon } from '../../components/Icon';
+import { Tap } from '../../components/Tap';
+import { allOffers, contactFor, dateOf, longDate, monthlyPay, offerById, reasonFor, timeText, whenText, withKm } from '../../lib/offers';
+import { isPast, statusText } from '../../lib/status';
+import { activePerson, displayName, firstName, updateProposal, useStore } from '../../lib/store';
+import { minijobLimit } from '../../lib/validate';
+import { sameDayText } from '../vorschlag/parts/sameDay';
+import { useNav } from '../../nav';
+import { accept, direct, kidsNote } from './accept';
+import { pillsOf } from './pills';
+import { spokenText, Vorlesen } from './Vorlesen';
+import s from './OfferDetail.module.css';
+
+/** Ohne `id` wird das gerade gewählte Angebot gezeigt (selbst veröffentlichte Angebote). */
+function OfferDetail({ id }: { id?: string }) {
+  const state = useStore();
+  const { go } = useNav();
+  const [frage, setFrage] = useState(false);
+  const o = offerById(id ?? state.offerId, state);
+  const p = activePerson(state);
+  const back = <Tap className={s.back} to="back" label="Zurück"><Icon name="chevl-33213f-22" /></Tap>;
+
+  if (!o || !p.id) {
+    return (
+      <div className={s.root}>
+        {back}
+        <p className={s.text}>{o ? 'Wähle zuerst aus, für wen du suchst.' : 'Dieses Angebot gibt es gerade nicht.'}</p>
+        <Button kind="primary" to="05-swipen">Zu den Vorschlägen</Button>
+      </div>
+    );
+  }
+
+  const proposal = state.proposals.find((x) => x.personId === p.id && x.offerId === o.id);
+  // Gibt es schon einen Vorschlag, gilt sein Termin
+  const d = proposal?.date ?? dateOf(o);
+  const month = monthlyPay(o);
+  const contact = contactFor(o);
+  const facts = [
+    { icon: 'cal-b35f00-20', label: 'Wann', value: d ? `${longDate(d)}${o.time ? ` · ${timeText(o)}` : ''}` : whenText(o, proposal?.date) },
+    { icon: 'pin-b35f00-20', label: 'Wo', value: withKm(proposal?.status === 'zugesagt' && o.address ? o.address : o.place, o) },
+    o.category === 'ehrenamt'
+      ? { icon: 'euro-b35f00-20', label: 'Vergütung', value: `Ehrenamtlich, ohne Bezahlung${o.price.includes('Fahrtkosten') ? '. Fahrtkosten werden erstattet' : ''}` }
+      : { icon: 'euro-b35f00-20', label: o.category === 'job' ? 'Lohn' : 'Kosten', value: o.price },
+    ...(month ? [{ icon: 'euro-b35f00-20', label: 'Verdienst im Monat', value: month }] : []),
+    ...(o.category === 'job' ? [
+      { icon: 'info-b35f00-20', label: 'Minijob', value: `Bis ${minijobLimit()} € im Monat bleibt es ein Minijob.` },
+      { icon: 'check-b35f00-20', label: 'Versicherung', value: 'Über den Betrieb unfallversichert.' },
+    ] : []),
+    ...(o.category === 'ehrenamt' ? [{ icon: 'check-b35f00-20', label: 'Versicherung', value: 'Frag den Verein, wie du versichert bist.' }] : []),
+    { icon: 'info-b35f00-20', label: 'Voraussetzungen', value: o.needs },
+    ...(o.ride ? [{ icon: 'car-b35f00-18', label: 'Fahrdienst', value: 'Abholen und Heimbringen ist möglich.' }] : []),
+    { icon: 'users-b35f00-16', label: 'Fragen vorab', value: o.own ? `${o.org}\nNachricht über AROUND` : `${contact.name}\nTelefon ${contact.phone} (Beispielnummer)` },
+  ];
+  const status = proposal && `${statusText(proposal, p)}${p.kids && proposal.status === 'zugesagt' ? `. ${kidsNote}` : ''}`;
+  // Nach einem Nein darf man das Angebot erneut vorschlagen
+  const again = !proposal || proposal.status === 'abgesagt';
+  const active = proposal?.status === 'zugesagt' && !isPast(d);
+  const job = p.me && o.category === 'job';
+  const overlap = p.me && !proposal ? sameDayText(state, p, d, o.id) : '';
+  const cancel = () => {
+    updateProposal(proposal!.id, { status: 'abgesagt', cancelled: true });
+    setFrage(false);
+  };
+  const yes = () => {
+    accept(p, o, go);
+    if (direct(p)) go('16-deine-naechsten-aktivitaeten');
+  };
+
+  return (
+    <div className={s.root}>
+      {back}
+      <div className={s.photo} style={{ background: `url("${o.photo}") center / cover no-repeat` }} />
+      <div className={s.pills}>
+        {pillsOf(o).map((t) => <span key={t} className={s.pill}>{t}</span>)}
+      </div>
+      <div>
+        <h1 className={s.title}>{o.title}</h1>
+        <p className={s.org}>{o.org}</p>
+      </div>
+      <Vorlesen text={spokenText(o, { when: whenText(o, proposal?.date) })} />
+      <dl className={s.facts}>
+        {facts.map((f) => (
+          <div key={f.label} className={s.fact}>
+            <span className={s.factIcon}><Icon name={f.icon} /></span>
+            <div>
+              <dt className={s.label}>{f.label}</dt>
+              <dd className={s.value}>{f.value}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+      <div>
+        <h2 className={s.heading}>Worum geht’s</h2>
+        <p className={s.text}>{o.about}</p>
+      </div>
+      <div className={s.match}>
+        <p className={s.matchLabel}>{p.me ? 'Passt zu dir' : `Passt zu ${firstName(p.name)}`}</p>
+        <p className={s.text}>{reasonFor(p, o)}</p>
+      </div>
+      <div className={s.spacer} />
+      {overlap && <p className={s.note}>{overlap}</p>}
+      {status && <p className={s.status} role="status">{status}</p>}
+      {active && (frage ? (
+        <>
+          <p className={s.question}>Wirklich absagen? {p.me || p.kids ? 'Der Anbieter bekommt Bescheid.' : `${displayName(p)} und der Anbieter bekommen Bescheid.`}</p>
+          <Button kind="secondary" onClick={() => setFrage(false)}>Nein, behalten</Button>
+          <Button kind="secondary" onClick={cancel}>Ja, absagen</Button>
+        </>
+      ) : (
+        <Button kind="secondary" onClick={() => setFrage(true)}>Absagen</Button>
+      ))}
+      {again && (
+        <>
+          <Button kind="primary" onClick={yes}>{job ? 'Interesse melden' : p.me ? 'Ich bin dabei' : p.kids ? `${firstName(p.name)} anmelden` : `Für ${firstName(p.name)} vorschlagen`}</Button>
+          {job && <p className={s.small}>Unverbindlich. Vor dem ersten Einsatz sprecht ihr miteinander.</p>}
+        </>
+      )}
+    </div>
+  );
+}
+
+const page = (id?: string): ComponentType => () => <OfferDetail id={id} />;
+
+export const routes: Record<string, ComponentType> = {
+  ...Object.fromEntries(allOffers().map((o) => [`angebot-${o.id}`, page(o.id)])),
+  'angebot-neu': page(),
+  // alte Links
+  '06-aktivitaet-im-detail': page('a01'),
+  'b8-wanderung-im-detail': page('a04'),
+  '20-details-repair-cafe': page('a02'),
+  '21-details-platzwart-hilfe': page('j01'),
+  '22-details-wanderpate': page('e01'),
+  '23-details-bingo-abend': page('a03'),
+};

@@ -1,0 +1,73 @@
+.chatHead {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.logo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 43.02px;
+  position: relative;
+}
+.chatHeadText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.sender {
+  font: 700 16px/24px var(--font-display);
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.senderSub {
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+}
+.time {
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  text-align: center;
+}
+.photo { height: 150px; border-radius: 12px; }
+.title {
+  font: 700 18px/23px var(--font-display);
+  color: var(--dunkel);
+}
+.details {
+  font: 400 16px/23px var(--font-text);
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.hint {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hintIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.hintText {
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+}

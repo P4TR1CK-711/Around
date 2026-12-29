@@ -1,0 +1,42 @@
+.note {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.noteRow {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.noteIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.noteText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 15px/20px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.btn {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}
+.list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 14px; }

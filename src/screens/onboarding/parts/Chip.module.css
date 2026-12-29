@@ -1,0 +1,54 @@
+.group {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px 8px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.chip {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.selected {
+  padding: 10px 16px;
+  background: var(--orange-hell);
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+.plain {
+  padding: 9px 15px;
+  background: var(--weiss);
+  box-shadow: inset 0 0 0 1px var(--linie);
+}
+.dense.selected {
+  padding: 8px 16px;
+}
+.dense.plain {
+  padding: 7px 15px;
+}
+.check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.label {
+  flex-shrink: 0;
+  position: relative;
+  font: 600 15px/20px var(--font-text);
+  white-space: pre;
+}
+.selected .label {
+  color: var(--orange-dunkel);
+}
+.plain .label {
+  color: var(--dunkel);
+}

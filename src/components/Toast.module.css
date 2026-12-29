@@ -1,0 +1,4 @@
+.region { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); z-index: 50; width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.toast { padding: 14px 18px; border-radius: 14px; background: var(--dunkel); color: var(--weiss); font: 600 15px/21px var(--font-text); box-shadow: 0 12px 32px #33213f40; animation: in 200ms ease-out both; }
+@keyframes in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

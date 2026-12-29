@@ -1,0 +1,60 @@
+.card {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.row {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.photo {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  position: relative;
+  background: center / cover no-repeat;
+  border-radius: 50%;
+}
+.texts {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.title {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 16px/22px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.text {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 14px/19px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.btn { flex-shrink: 0; align-self: stretch; }
+.photo { display: grid; place-items: center; background: var(--orange-hell); }
+.icon { width: 24px; height: 24px; }

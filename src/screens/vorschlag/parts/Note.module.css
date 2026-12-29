@@ -1,0 +1,33 @@
+.note {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  padding: 12px 14px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.row {
+  gap: 10px;
+}
+.column {
+  flex-direction: column;
+  gap: 2px;
+}
+.icon {
+  flex-shrink: 0;
+  position: relative;
+}
+.text {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 400 15px/20px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.large {
+  font: 400 18px/24px var(--font-text);
+}

@@ -1,0 +1,35 @@
+export type Category = 'aktivitaet' | 'job' | 'ehrenamt' | 'verein' | 'kinder';
+
+/** Fester Wortschatz für Interessen; Personen und Angebote benutzen dieselben Wörter. */
+export const INTERESTS = ['Sport', 'Fußball', 'Wandern', 'Radfahren', 'Tanzen', 'Werkeln', 'Garten', 'Tiere', 'Kochen', 'Kaffee & Kuchen', 'Karten & Spiele', 'Singen & Musik', 'Lesen', 'Kultur', 'Computer & Handy', 'Kinder', 'Helfen'] as const;
+export type Interest = (typeof INTERESTS)[number];
+
+export type OfferItem = {
+  /** a01–a27, j01–j27, e01–e27, v01–v27, k01–k09. Das Foto heißt genauso. */
+  id: string;
+  category: Category;
+  title: string;
+  /** Anbieter, z. B. „SV Homburg 1910 e.V.“ */
+  org: string;
+  /** Treffpunkt mit Ort */
+  place: string;
+  km: number;
+  /** Fester Termin: in so vielen Tagen ab heute … */
+  inDays?: number;
+  /** … um diese Uhrzeit (HH:MM) bis `end` */
+  time?: string;
+  end?: string;
+  /** Regelmäßig oder flexibel statt fester Termin, z. B. „2–4 Std. pro Woche, Zeit frei wählbar“ */
+  regular?: string;
+  /** „Kostenlos“, „5 €“, „14,60 € pro Stunde“ */
+  price: string;
+  interests: Interest[];
+  /** Zwei Sätze Beschreibung */
+  about: string;
+  /** Voraussetzung / gut zu wissen, ein Satz */
+  needs: string;
+  /** Fahrdienst möglich */
+  ride?: boolean;
+  /** Hinweis für die Überraschung, ohne den Titel zu verraten, z. B. „Bewegung draußen“ */
+  hint: string;
+};

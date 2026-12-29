@@ -1,0 +1,563 @@
+.root {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  display: flex;
+  align-items: flex-start;
+  background: var(--hintergrund);
+  overflow: hidden;
+}
+.seitenleiste {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 22px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--lila);
+  overflow: hidden;
+}
+.logo { flex-shrink: 0; display: flex; padding: 4px 0; position: relative; }
+.stadt {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 700 16px/24px var(--font-display);
+  color: var(--weiss);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.lizenzName {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--weiss);
+  white-space: pre-wrap;
+}
+.navEintrag {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items: center;
+  position: relative;
+  background: transparent;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.navAktiv {
+  background: var(--weiss);
+}
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.navText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 14px/19px var(--font-text);
+  color: var(--weiss);
+  white-space: pre-wrap;
+}
+.navTextAktiv {
+  color: var(--orange-dunkel);
+}
+.spacer {
+  flex: 1 0 0;
+  min-height: 0;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+}
+.datenschutz {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--weiss);
+  white-space: pre-wrap;
+}
+.stadtBlock {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.nav {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  position: relative;
+}
+.reset {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.zurueck {
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px 12px 6px 6px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  cursor: pointer;
+}
+.zurueckIcon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+.zurueckText {
+  font: 600 14px/19px var(--font-text);
+  color: var(--dunkel);
+  white-space: nowrap;
+}
+.inhalt {
+  flex: 1 0 0;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 32px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.kopf {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.kopfText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.titel {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 700 26px/39px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.untertitel {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 15px/20px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.berichtButton {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  align-items: center;
+  position: relative;
+  background: var(--orange);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.iconSend {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.berichtText {
+  flex-shrink: 0;
+  position: relative;
+  font: 700 14px/19px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre;
+}
+.reihe {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.kachel {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.kachelHervorgehoben {
+  background: var(--orange);
+}
+.kachelIcon {
+  flex-shrink: 0;
+  display: flex;
+  padding: 7px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.kachelHervorgehoben .kachelIcon {
+  background: #ffb666;
+}
+.kachelWert {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 30px/45px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.kachelLabel {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 14px/19px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.kachelNotiz {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.kachelHervorgehoben .kachelWert,
+.kachelHervorgehoben .kachelLabel {
+  color: var(--dunkel);
+}
+.kachelHervorgehoben .kachelNotiz {
+  color: var(--dunkel);
+}
+.stadtteile {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.kartenTitel {
+  flex-shrink: 0;
+  align-self: stretch;
+  font: 700 16px/24px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.balkenZeile {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.balkenLabel {
+  flex-shrink: 0;
+  width: 130px;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.balkenSpur {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  background: var(--hintergrund);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.balken {
+  flex-shrink: 0;
+  height: 18px;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.balkenWert {
+  flex-shrink: 0;
+  position: relative;
+  font: 700 13px/18px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre;
+}
+.orange {
+  background: var(--orange);
+}
+.lila {
+  background: var(--lila);
+}
+.hellOrange {
+  background: #ffb666;
+}
+.rechts {
+  flex-shrink: 0;
+  width: 330px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.nutzung {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.segmente {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.segment {
+  flex-shrink: 0;
+  height: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.legende {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.legendePunkt {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  position: relative;
+  border-radius: 50%;
+}
+.legendeText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.handlungsbedarf {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  align-items: flex-start;
+  position: relative;
+  background: #e6ddf8;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.handlungsbedarfTitel {
+  flex: 1 0 0;
+  min-width: 0;
+  font: 700 16px/24px var(--font-display);
+  color: #4b3590;
+  white-space: pre-wrap;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.handlungsbedarfText {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: #4b3590;
+  white-space: pre-wrap;
+}
+.lizenz {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  align-items: center;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lizenzText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 13px/18px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+
+.beispiel { flex-shrink: 0; align-self: stretch; position: relative; padding: 8px 14px; border-radius: 12px; background: var(--orange-hell); box-shadow: inset 0 0 0 1.5px var(--orange); font: 700 14px/19px var(--font-text); color: var(--dunkel); }
+
+/* Phones: ab 360px, keine horizontale Seitenscrollung */
+@media (max-width: 900px) {
+  .root {
+    width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .seitenleiste {
+    width: 100%;
+    align-self: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 60px 16px 12px;
+  }
+  .stadtBlock {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 2px;
+  }
+  .stadt {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .navEintrag {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+  .navText {
+    flex: none;
+    white-space: nowrap;
+  }
+  .spacer,
+  .datenschutz {
+    display: none;
+  }
+  .inhalt {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+    gap: 14px;
+    padding: 16px;
+    align-items: stretch;
+  }
+  .kopf {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .titel {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .berichtButton {
+    align-self: stretch;
+    justify-content: center;
+  }
+  .kennzahlen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kachelWert {
+    font-size: 26px;
+    line-height: 36px;
+  }
+  .reihe {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stadtteile,
+  .rechts {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .balkenLabel {
+    width: 96px;
+  }
+  .lizenz {
+    align-self: stretch;
+  }
+}

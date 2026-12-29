@@ -1,0 +1,3 @@
+.btn { flex-shrink: 0; align-self: stretch; position: relative; }
+.list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+.error { align-self: stretch; font: 600 14px/19px var(--font-text); color: var(--fehler); }

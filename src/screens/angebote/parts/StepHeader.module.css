@@ -1,0 +1,55 @@
+.header {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+}
+.back {
+  flex-shrink: 0;
+  display: flex;
+  padding: 10px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px 0 #33214014;
+}
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+.label {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 15px/20px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.progress {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.bar {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 6px;
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.done {
+  background: var(--orange);
+}
+.open {
+  background: var(--linie);
+}

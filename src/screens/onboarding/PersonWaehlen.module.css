@@ -1,0 +1,5 @@
+.btn { flex-shrink: 0; align-self: stretch; position: relative; }
+.list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+.list:empty { display: none; }
+.empty { flex-shrink: 0; align-self: stretch; position: relative; padding: 28px 16px; border-radius: 18px; background: var(--weiss); text-align: center; font: 700 17px/24px var(--font-text); color: var(--dunkel); }
+.demo { flex-shrink: 0; align-self: center; position: relative; min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer; font: 600 14px/19px var(--font-text); color: var(--grau); text-decoration: underline; }

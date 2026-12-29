@@ -1,0 +1,43 @@
+.badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.icon {
+  flex-shrink: 0;
+  position: relative;
+}
+.title {
+  color: var(--dunkel);
+  text-align: center;
+}
+.t26 {
+  font: 700 26px/33px var(--font-display); letter-spacing: -0.015em;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.t28 {
+  font: 700 28px/35px var(--font-display); letter-spacing: -0.015em;
+}
+.t30 {
+  font: 700 30px/38px var(--font-display); letter-spacing: -0.015em;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.text {
+  font: 400 17px/24px var(--font-text);
+  color: var(--grau);
+  text-align: center;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.strong {
+  font: 400 19px/27px var(--font-text);
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}

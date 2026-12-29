@@ -1,0 +1,33 @@
+/* AROUND design tokens.
+   One type family (Figtree) for headings and text; colours checked for WCAG AA contrast. */
+:root {
+  --lila: #7a5ec2; /* white text on it: 5.0:1 */
+  --lila-dunkel: #6a4fb3; /* buttons and links on white: 5.6:1 */
+  --lila-hell: #efeaf9;
+  --orange: #f98e19; /* brand orange, always with dark text (6.5:1) */
+  --orange-hover: #ee8008;
+  --orange-hell: #fff1e0;
+  --orange-dunkel: #a35500; /* orange text on white and light orange: 5.0:1 */
+  --dunkel: #33213f;
+  --grau: #665c6e; /* secondary text on light backgrounds: 6.0:1 */
+  --grau-hell: #8c8293; /* placeholder only */
+  --linie: #e9e3ec;
+  --linie-stark: #d5cbdb; /* input borders: visible on white */
+  --hintergrund: #f8f5f9;
+  --weiss: #ffffff;
+  --fehler: #b3261e;
+  --fehler-hell: #fdeceb;
+  --fokus: #6a4fb3;
+  --font-display: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-text: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --radius-control: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: #ece8ee; color: var(--dunkel); font-family: var(--font-text); -webkit-font-smoothing: antialiased; font-feature-settings: 'ss01'; }
+p { margin: 0; }
+img { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

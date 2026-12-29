@@ -1,0 +1,29 @@
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: 54px 24px 40px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+.profil { width: 48px; height: 48px; border: 0; border-radius: 50%; background: center / cover no-repeat; }
+.titel { margin: 0; font: 700 30px/38px var(--font-display); letter-spacing: -0.015em; color: var(--dunkel); }
+.lead { font: 400 17px/24px var(--font-text); color: var(--grau); }
+.abschnitt { margin: 8px 0 0; font: 700 19px/25px var(--font-display); color: var(--dunkel); }
+.leer { padding: 20px 16px; border-radius: 18px; background: var(--weiss); font: 400 16px/22px var(--font-text); color: var(--grau); text-align: center; }
+.karte { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--weiss); border-radius: 18px; box-shadow: 0 4px 16px 0 #33214014; }
+.neu { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0; border: 0; border-radius: 14px; background: none; text-align: left; }
+.bild { height: 160px; margin-bottom: 6px; border-radius: 14px; }
+.kopf { display: flex; gap: 12px; align-items: center; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; text-align: left; }
+.foto { flex-shrink: 0; position: relative; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; }
+.foto span { position: absolute; inset: 0; background: center / cover no-repeat; }
+.foto .blur { inset: -8px; filter: blur(5px); }
+.spalte { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+.name { font: 700 18px/23px var(--font-display); color: var(--dunkel); }
+.info { font: 400 15px/20px var(--font-text); color: var(--grau); }
+.mehr { font: 700 14px/19px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }
+.von { display: flex; gap: 8px; align-items: center; font: 700 14px/19px var(--font-text); color: var(--orange-dunkel); }
+.mini { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: center / cover no-repeat; }
+.nachricht { padding: 10px 14px; border-radius: 14px; background: var(--hintergrund); font: 400 16px/22px var(--font-text); color: var(--dunkel); overflow-wrap: anywhere; }
+.status { padding: 8px 12px; border-radius: 12px; background: var(--orange-hell); font: 600 14px/19px var(--font-text); color: var(--orange-dunkel); }
+.aus { background: var(--hintergrund); color: var(--grau); }
+.frage { font: 600 15px/21px var(--font-text); color: var(--dunkel); }
+.zeile { display: flex; flex-wrap: wrap; gap: 8px; }
+.knopf, .gefahr { flex: 1 1 0; min-width: 120px; min-height: 44px; padding: 10px 12px; border: 0; border-radius: var(--radius-control); font: 700 15px/20px var(--font-text); }
+.knopf { background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark); color: var(--orange-dunkel); }
+.gefahr { background: var(--fehler); color: var(--weiss); }
+.quiet { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; font: 700 15px/20px var(--font-text); color: var(--grau); text-decoration: underline; text-underline-offset: 3px; }

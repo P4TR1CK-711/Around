@@ -1,0 +1,38 @@
+.top,
+.bottom {
+  position: absolute;
+  border-radius: 50%;
+}
+.top.a {
+  left: 220px;
+  top: -120px;
+  width: 280px;
+  height: 280px;
+}
+.bottom.a {
+  left: -90px;
+  top: 690px;
+  width: 200px;
+  height: 200px;
+}
+.top.b {
+  left: 230px;
+  top: -110px;
+  width: 260px;
+  height: 260px;
+}
+.bottom.b {
+  left: -90px;
+  top: 700px;
+  width: 200px;
+  height: 200px;
+}
+.top.bunt {
+  background: #e6ddf8;
+}
+.bottom.bunt {
+  background: #ffe6c7;
+}
+.orange {
+  background: var(--orange-hell);
+}

@@ -1,0 +1,61 @@
+.card {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.toggles {
+  gap: 16px;
+}
+.flach { align-self: stretch; display: flex; flex-direction: column; gap: 14px; padding: 6px 0; color: var(--dunkel); }
+.sizeRow {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.smallA {
+  flex-shrink: 0;
+  font: 700 16px/24px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.largeA {
+  flex-shrink: 0;
+  position: relative;
+  font: 700 30px/45px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  white-space: pre;
+}
+.sizeLabel {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 19px/26px var(--font-text);
+  color: var(--orange-dunkel);
+  white-space: pre-wrap;
+}
+.hint {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 18px/25px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.preview { align-self: stretch; padding-top: 4px; border-top: 1px solid var(--linie); font: 400 17px/1.4 var(--font-text); color: var(--dunkel); }
+.toggleRow { align-self: stretch; display: flex; gap: 12px; align-items: center; }
+.toggleLabel { flex: 1 1 0; font: 600 19px/26px var(--font-text); color: var(--dunkel); }

@@ -1,0 +1,41 @@
+.title26,
+.title28,
+.title30,
+.lead16,
+.lead17,
+.label {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  white-space: pre-wrap;
+}
+.title26 {
+  font: 700 26px/33px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.title28 {
+  font: 700 28px/35px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+}
+.title30 {
+  font: 700 30px/38px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.lead16 {
+  font: 400 16px/22px var(--font-text);
+  color: var(--grau);
+}
+.lead17 {
+  font: 400 17px/24px var(--font-text);
+  color: var(--grau);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.label {
+  font: 600 15px/20px var(--font-text);
+  color: var(--grau);
+}

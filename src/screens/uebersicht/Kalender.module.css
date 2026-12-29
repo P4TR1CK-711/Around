@@ -1,0 +1,14 @@
+div.monat { padding: 12px; gap: 6px; }
+.kopf { display: flex; gap: 8px; align-items: center; }
+.blaettern { flex-shrink: 0; width: 44px; height: 44px; padding: 12px; border: 0; border-radius: 50%; background: var(--hintergrund); }
+.monatName { flex: 1 1 0; text-align: center; font: 700 17px/26px var(--font-display); color: var(--dunkel); }
+.raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.wochentag { text-align: center; font: 600 13px/22px var(--font-text); color: var(--grau); }
+.tag { height: 44px; display: flex; flex-direction: column; gap: 3px; justify-content: center; align-items: center; padding: 0; border: 0; border-radius: 10px; background: none; font: 600 14px/19px var(--font-text); color: var(--dunkel); }
+.heute { box-shadow: inset 0 0 0 2px var(--orange-dunkel); font-weight: 800; }
+.tag[aria-pressed='true'] { background: var(--orange); }
+.punkte { display: flex; gap: 2px; height: 7px; }
+/* weißer Ring: Punkte bleiben auch auf dem gewählten Tag sichtbar */
+.punkt { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px var(--weiss); }
+button.termin { flex-direction: row; gap: 12px; border: 0; text-align: left; }
+.balken { flex-shrink: 0; width: 5px; align-self: stretch; border-radius: 3px; }

@@ -1,0 +1,14 @@
+.stage { min-height: 100%; display: grid; place-items: safe center; padding: 24px; }
+.frame { position: relative; }
+.screen { animation: 300ms ease-out both; }
+.smart, .dissolve { animation-name: fade; }
+.dissolve { animation-duration: 200ms; }
+.push { animation-name: push; animation-duration: 350ms; }
+.none { animation: none; }
+.missing { font: 600 15px/1.4 var(--font-text); color: var(--dunkel); }
+@keyframes fade { from { opacity: 0.4; } }
+@keyframes push { from { opacity: 0.4; transform: translateX(60px); } }
+@media (max-width: 480px) { .stage { padding: 0; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+/* Netlify blendet unten rechts ein Logo ein (64 px hoch). Platz lassen, damit es nach dem Scrollen keine Knöpfe verdeckt. */
+@media (max-width: 700px) { :global(body:has(#nl-badge-frame)) .stage { padding-bottom: 64px; } }

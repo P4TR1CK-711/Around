@@ -1,0 +1,123 @@
+.row {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  padding: 13px 15px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--linie), 0 4px 16px 0 #33214014;
+  overflow: hidden;
+}
+.featured {
+  padding: 14px 16px;
+  background: var(--orange-hell);
+  box-shadow: inset 0 0 0 2px var(--orange), 0 4px 16px 0 #33214014;
+}
+.iconBox {
+  flex-shrink: 0;
+  display: flex;
+  padding: 9px;
+  align-items: flex-start;
+  position: relative;
+  background: #e6ddf8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.featured .iconBox {
+  background: var(--orange);
+}
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+.texts {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.titleRow {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.title {
+  flex-shrink: 0;
+  font: 700 16px/24px var(--font-display);
+  color: var(--dunkel);
+  white-space: pre;
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.badge {
+  flex-shrink: 0;
+  display: flex;
+  padding: 4px 12px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.badgeText {
+  flex-shrink: 0;
+  position: relative;
+  font: 600 12px/18px var(--font-display);
+  color: var(--dunkel);
+  letter-spacing: 0.08em;
+  white-space: pre;
+}
+.text {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.priceBox {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+.price {
+  flex-shrink: 0;
+  position: relative;
+  font: 700 18px/27px var(--font-display);
+  color: var(--dunkel);
+  text-align: right;
+  white-space: pre;
+}
+.featured .price {
+  color: var(--orange-dunkel);
+}
+.unit {
+  flex-shrink: 0;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  text-align: right;
+  white-space: pre;
+}
+/* Große Schrift auf schmalen Handys: umbrechen statt abschneiden. */
+.titleRow { flex-wrap: wrap; }
+.title, .text { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 380px) {
+  :global(html[data-schrift='sehrgross']) .iconBox { display: none; }
+}

@@ -1,0 +1,100 @@
+.person {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.photo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  position: relative;
+  border-radius: 50%;
+}
+.personText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.title {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 700 22px/33px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.subtitle {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 400 14px/19px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.group {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 14px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 var(--schatten);
+  overflow: hidden;
+}
+.groupHead {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.groupIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.groupTitle {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 700 15px/20px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.privacyIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.hint { font-weight: 400; color: var(--grau); }
+.privacy {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 400 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.btn {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}
+
+.skip { position: relative; flex-shrink: 0; align-self: center; min-height: 44px; padding: 0 16px; border: 0; background: none; font: 700 15px/20px var(--font-text); color: var(--grau); text-decoration: underline; text-underline-offset: 3px; }

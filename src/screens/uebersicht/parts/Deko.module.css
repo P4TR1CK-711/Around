@@ -1,0 +1,18 @@
+.oben {
+  position: absolute;
+  left: 230px;
+  top: -110px;
+  width: 260px;
+  height: 260px;
+  background: #e6ddf8;
+  border-radius: 50%;
+}
+.unten {
+  position: absolute;
+  left: -90px;
+  top: 700px;
+  width: 200px;
+  height: 200px;
+  background: #ffe6c7;
+  border-radius: 50%;
+}

@@ -1,0 +1,22 @@
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 16px; padding: 56px 24px 34px; background: var(--weiss); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
+.back { align-self: flex-start; flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #33214024; }
+.photo { flex-shrink: 0; height: 200px; border-radius: 18px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { padding: 3px 10px; border-radius: 999px; background: var(--orange-hell); color: var(--orange-dunkel); font: 700 13px/18px var(--font-display); }
+.title { margin: 0; font: 700 24px/30px var(--font-display); letter-spacing: -0.015em; color: var(--dunkel); }
+.org { font: 600 16px/22px var(--font-text); color: var(--grau); }
+.facts { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.fact { display: flex; gap: 12px; align-items: flex-start; }
+.factIcon { flex-shrink: 0; width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: var(--orange-hell); }
+.label { font: 600 13px/17px var(--font-text); color: var(--grau); }
+.value { margin: 0; font: 600 16px/21px var(--font-text); color: var(--dunkel); white-space: pre-line; overflow-wrap: anywhere; }
+.heading { margin: 0 0 4px; font: 700 17px/23px var(--font-display); }
+.text { font: 400 16px/22px var(--font-text); color: var(--dunkel); }
+.match { padding: 14px 16px; border-radius: 18px; background: var(--orange-hell); }
+.matchLabel { font: 700 14px/19px var(--font-text); color: var(--orange-dunkel); }
+.spacer { flex: 1 0 0; }
+.note { padding: 10px 14px; border-radius: 14px; background: var(--orange-hell); font: 600 15px/21px var(--font-text); color: var(--dunkel); }
+.question { font: 600 16px/22px var(--font-text); color: var(--dunkel); text-align: center; }
+.small { font: 400 14px/19px var(--font-text); color: var(--grau); text-align: center; }
+.status { padding: 0; font: 700 17px/24px var(--font-text); color: var(--lila-dunkel); text-align: center; }
+@media (max-width: 480px) { .root { border-radius: 0; } }

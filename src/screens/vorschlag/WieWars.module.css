@@ -1,0 +1,72 @@
+.logo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 62px;
+  position: relative;
+}
+.photo { height: 150px; border-radius: 18px; }
+.title {
+  font: 700 26px/33px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.text {
+  font: 400 17px/24px var(--font-text);
+  color: var(--grau);
+  position: relative;
+  top: 1px; /* Grundlinie wie in Figma */
+}
+.ratings {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.rating { border: 0; cursor: pointer; font: inherit;
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.ratingOn {
+  padding: 16px 8px;
+  background: var(--orange-hell);
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+.ratingOff {
+  padding: 15px 7px;
+  background: var(--hintergrund);
+  box-shadow: inset 0 0 0 1px var(--linie);
+}
+.smile {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  position: relative;
+}
+.ratingLabel {
+  font: 700 14px/19px var(--font-text);
+  color: var(--grau);
+  text-align: center;
+}
+.ratingOn .ratingLabel {
+  color: var(--orange-dunkel);
+}
+.privacy { font: 400 13px/18px var(--font-text); color: var(--grau); }
+.stars { position: relative; flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 6px; }
+.starsLabel { font: 600 15px/20px var(--font-text); color: var(--dunkel); }
+.starRow { display: flex; gap: 4px; }
+.star { width: 44px; height: 44px; padding: 7px; border: 0; border-radius: 10px; background: none; }
+.star:hover { background: var(--hintergrund); }
+.star svg { width: 100%; height: 100%; fill: none; stroke: var(--grau); stroke-width: 1.6; stroke-linejoin: round; }
+.starOn svg { fill: var(--orange); stroke: var(--orange-dunkel); }
+.error { font: 600 14px/19px var(--font-text); color: var(--fehler); }

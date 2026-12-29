@@ -1,0 +1,101 @@
+.logo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 62px;
+  position: relative;
+}
+.inviter {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.photo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  position: relative;
+  border-radius: 50%;
+}
+.inviterText {
+  flex: 1 0 0;
+  min-width: 0;
+  position: relative;
+  font: 600 16px/22px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.points {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 var(--schatten);
+  overflow: hidden;
+}
+.point {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.pointIconBox {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--orange-hell);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pointIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.pointText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.pointTitle {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 13px/18px var(--font-text);
+  color: var(--grau);
+  white-space: pre-wrap;
+}
+.pointBody {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+  font: 600 16px/22px var(--font-text);
+  color: var(--dunkel);
+  white-space: pre-wrap;
+}
+.btn {
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}
+.pill { position: relative; flex-shrink: 0; align-self: center; padding: 4px 14px; border-radius: 999px; background: var(--dunkel); color: var(--weiss); font: 600 13px/20px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.back { position: relative; flex-shrink: 0; align-self: center; min-height: 44px; padding: 0 8px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; font: 600 15px/20px var(--font-text); color: var(--lila-dunkel); }

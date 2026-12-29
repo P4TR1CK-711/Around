@@ -1,0 +1,17 @@
+/* Textgröße: der ganze Screen wird skaliert. */
+html[data-schrift='klein'] [data-screen] { --zoom: 0.94; zoom: 0.94; }
+html[data-schrift='gross'] [data-screen] { --zoom: 1.08; zoom: 1.08; }
+html[data-schrift='sehrgross'] [data-screen] { --zoom: 1.16; zoom: 1.16; }
+/* Auf dem Handy nicht breiter als der Bildschirm werden. */
+@media (max-width: 480px) {
+  html[data-schrift] [data-screen]:not([data-screen^='e3']) > * { max-width: calc(100vw / var(--zoom, 1)); }
+}
+
+html[data-kontrast='an'] {
+  --grau: #3d3345;
+  --grau-hell: #665c6e;
+  --linie: #b9adc0;
+  --linie-stark: #7d7286;
+  --orange-dunkel: #7a3f00;
+  --lila-dunkel: #4b3590;
+}

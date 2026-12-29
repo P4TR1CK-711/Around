@@ -1,0 +1,12 @@
+.logo { display: inline-flex; flex-shrink: 0; align-items: center; }
+.quer { gap: 10px; }
+.quer .zeichen { height: 38px; }
+.quer .schrift { height: 15px; }
+.logo.hoch { width: auto; flex-direction: column; align-items: center; gap: 8px; }
+.hoch .zeichen { height: 62%; min-height: 0; }
+.hoch .schrift { height: 18%; min-height: 0; }
+.zeichen, .schrift { display: block; width: auto; }
+.schrift { stroke: var(--wort); }
+.farbig { --ring-1: #f07f08; --ring-2: #f98e19; --ring-vorn: #fbab58; --punkt: #7a5ec2; --wort: var(--dunkel); }
+.hell { --ring-1: #f98e19; --ring-2: #ffa23f; --ring-vorn: #ffc98f; --punkt: #ffffff; --wort: #ffffff; }
+.dunkel { --ring-1: #ffffff; --ring-2: #ffe9d1; --ring-vorn: #fff6ec; --punkt: var(--dunkel); --wort: var(--dunkel); }

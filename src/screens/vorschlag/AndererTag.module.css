@@ -1,0 +1,69 @@
+.title {
+  font: 700 28px/35px var(--font-display); letter-spacing: -0.015em;
+  color: var(--dunkel);
+}
+.text {
+  font: 400 18px/25px var(--font-text);
+  color: var(--grau);
+}
+.option {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.selected {
+  padding: 21px;
+  box-shadow: inset 0 0 0 3px var(--orange), 0 4px 16px 0 #292e3d14;
+}
+.other {
+  padding: 19px;
+  box-shadow: inset 0 0 0 1px var(--linie), 0 4px 16px 0 #292e3d14;
+}
+.iconBox {
+  flex-shrink: 0;
+  display: flex;
+  padding: 10px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.iconBoxOn {
+  background: var(--lila-dunkel);
+  border-radius: 14px;
+}
+.iconBoxOff {
+  background: var(--orange-hell);
+  border-radius: 14px;
+}
+.icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  position: relative;
+}
+.optionText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.optionTitle {
+  font: 700 20px/27px var(--font-text);
+  color: var(--dunkel);
+}
+.optionSub {
+  font: 600 17px/23px var(--font-text);
+  color: var(--grau);
+}
+.list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+button.option { border: 0; text-align: left; font: inherit; }

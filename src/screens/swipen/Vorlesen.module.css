@@ -1,0 +1,2 @@
+.button { flex-shrink: 0; align-self: flex-start; min-height: 44px; display: inline-flex; gap: 8px; align-items: center; padding: 0 16px; border: 0; border-radius: 999px; background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark), 0 4px 16px #292e3d1f; font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.button svg { width: 20px; height: 20px; }

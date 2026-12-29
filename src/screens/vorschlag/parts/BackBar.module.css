@@ -1,0 +1,33 @@
+.bar {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.back {
+  flex-shrink: 0;
+  display: flex;
+  padding: 11px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--weiss);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px 0 #292e3d14;
+  overflow: hidden;
+}
+.warm {
+  box-shadow: 0 4px 16px 0 #33214014;
+}
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+.label {
+  font: 600 15px/20px var(--font-text);
+  color: var(--grau);
+}
