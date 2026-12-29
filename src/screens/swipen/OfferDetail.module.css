@@ -5,6 +5,8 @@
 .pill { padding: 3px 10px; border-radius: 999px; background: var(--orange-hell); color: var(--orange-dunkel); font: 700 13px/18px var(--font-display); }
 .title { margin: 0; font: 700 24px/30px var(--font-display); letter-spacing: -0.015em; color: var(--dunkel); }
 .org { font: 600 16px/22px var(--font-text); color: var(--grau); }
+.sterne { margin-top: 6px; }
+.hinweis { margin-top: 2px; font: 400 14px/19px var(--font-text); color: var(--grau); }
 .facts { display: flex; flex-direction: column; gap: 12px; margin: 0; }
 .fact { display: flex; gap: 12px; align-items: flex-start; }
 .factIcon { flex-shrink: 0; width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: var(--orange-hell); }

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ComponentType, type CSSProperties, ty
 import { Button } from '../../components/Button';
 import { Header } from '../../components/Header';
 import { Icon } from '../../components/Icon';
+import { Sterne } from '../../components/Sterne';
 import { TabBar } from '../../components/TabBar';
 import { categories, deckFor, kidsArten, offerById, poolFor, reasonFor, whenText, withKm, type Offer } from '../../lib/offers';
 import { photoOf } from '../../lib/live';
@@ -37,6 +38,7 @@ function CardFace({ offer: o, person: p, progress }: { offer: Offer; person: Per
     <>
       <div className={s.photo} style={cover(o.photo)}>
         <p className={s.counter}>{progress}</p>
+        <Sterne offer={o} className={s.sterne} />
       </div>
       <div className={s.cardBody}>
         <div className={s.pills}>

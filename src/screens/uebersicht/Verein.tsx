@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
+import { Sterne } from '../../components/Sterne';
 import { TabBar } from '../../components/TabBar';
 import { clearDrafts } from '../../components/form/useForm';
 import { TextInput } from '../../components/form/Fields';
@@ -78,6 +79,7 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
           <p className={s.angebotMeta}>{categories.find((c) => c.id === category)!.single} · {price}</p>
           <p className={s.angebotMeta}>{category !== 'job' && `${category === 'ehrenamt' ? `${item.seats} ${item.seats === 1 ? 'Person' : 'Personen'} gesucht` : plaetze(item.seats)} · `}{item.place}</p>
           {audienceText(item) && <p className={s.angebotMeta}>{audienceText(item)}</p>}
+          {o && <p className={s.angebotMeta}><Sterne offer={o} lang /></p>}
           <p className={`${s.status} ${item.paused ? s.pausiert : online ? s.online : ''}`}>{item.paused ? 'Pausiert' : online ? 'Online' : 'In Prüfung'}</p>
         </div>
       </div>

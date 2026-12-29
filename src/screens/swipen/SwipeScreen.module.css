@@ -37,6 +37,7 @@
 /* In Ruhe schaut nur der Kartenrand hervor, kein angeschnittener Text */
 .ruht > * { visibility: hidden; }
 .photo { position: relative; flex: 1 0 150px; border-radius: 18px; }
+.sterne { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--weiss); box-shadow: 0 2px 8px #3321402e; }
 .counter { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: #33213fd9; color: var(--weiss); font: 700 13px/18px var(--font-text); }
 .cardBody { display: flex; flex-direction: column; gap: 8px; padding: 0 4px; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }

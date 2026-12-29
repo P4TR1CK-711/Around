@@ -277,6 +277,16 @@ const flows = {
     if (!(await p.$eval('[data-screen] button[aria-label^="Profilbild"]', (e) => e.style.backgroundImage.includes('data:image/jpeg')))) throw new Error('photo not shown in Konto');
     await h.clickText('[data-screen] button', 'Foto entfernen'); await h.sleep(100); if (await photo()) throw new Error('photo not removed'); await h.expectText('Foto hinzufügen'); await h.noText('Foto entfernen');
   },
+  /** Sterne: Rolfs Bewertung zählt beim Angebot mit; der Filter „Gut bewertet“ greift. */
+  async bewertung(p, h) {
+    await h.open('16-deine-naechsten-aktivitaeten');
+    const zahl = () => p.evaluate(() => +/aus (\d+) Bewertung/.exec(document.querySelector('[data-screen]').innerText)[1]);
+    await h.clickText('button', 'Zugesagt'); await h.sleep(200); await h.clickText('button', 'Termin ist vorbei'); await h.at('17-rolf-wie-war-s');
+    const id = await p.evaluate(() => { const s = Object.values(localStorage).map((v) => { try { return JSON.parse(v); } catch { return null; } }).find((x) => x?.proposals); return s.proposals.find((x) => x.id === s.proposalId).offerId; });
+    await h.goto('angebot-' + id); const vorher = await zahl(); await h.goto('17-rolf-wie-war-s');
+    await h.clickText('[role=radio]', 'Super'); await h.label('4 von 5 Sternen'); await h.clickText('button', 'Antwort senden'); await h.at('18-lena-rueckblick'); await h.expectText('4 von 5 Sternen');
+    await h.goto('angebot-' + id); await h.expectText('4 Sterne vergeben'); if ((await zahl()) !== vorher + 1) throw new Error('rating not counted');
+  },
   /** Schon bei AROUND: Rolf und Inge übernehmen, ohne ein Profil anzulegen. */
   async kontaktUebernehmen(p, h) {
     const namen = () => p.evaluate(() => Object.values(localStorage).map((v) => { try { return JSON.parse(v).people; } catch { return null; } }).find(Array.isArray).map((x) => x.name + ':' + x.relation + ':' + x.status).join());

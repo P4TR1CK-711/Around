@@ -1,5 +1,7 @@
 // 05s Alle Angebote: suchen und filtern, für die gerade gewählte Person
 import { scrolleZu, scrollStand } from '../../lib/scroll';
+import { Sterne } from '../../components/Sterne';
+import { bewertungFor } from '../../lib/bewertung';
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
 import { TextInput } from '../../components/form/Fields';
@@ -29,6 +31,7 @@ const filters: { id: string; label: string; test: (o: Offer, saved: string[]) =>
   { id: 'frei', label: 'Kostenlos', test: (o) => /^(kostenlos|ehrenamt)/i.test(o.price) },
   { id: 'fahrt', label: 'Mit Fahrdienst', test: (o) => !!o.ride },
   { id: 'wochenende', label: 'Am Wochenende', test: weekend },
+  { id: 'gut', label: 'Gut bewertet', test: (o) => (bewertungFor(o)?.schnitt ?? 0) >= 4.65 },
   { id: 'nah', label: 'In meiner Nähe', test: (o) => o.km <= 5 },
   { id: 'gemerkt', label: 'Gemerkt', test: (o, saved) => saved.includes(o.id) },
 ];
@@ -122,6 +125,7 @@ export default function Suchen() {
                   <span className={u.info}>{whenText(o)}</span>
                   <span className={u.info}>{withKm(o.place, o)}</span>
                   <span className={s.preis}>{o.price}</span>
+                  <Sterne offer={o} />
                   {m && <span className={`${u.tag} ${u.tagLila}`}>{m}</span>}
                   {saved.includes(o.id) && <span className={u.tag}>Gemerkt</span>}
                 </span>

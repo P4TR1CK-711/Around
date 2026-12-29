@@ -2,6 +2,7 @@
 import { useState, type ComponentType } from 'react';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
+import { Sterne } from '../../components/Sterne';
 import { Tap } from '../../components/Tap';
 import { agesText, allOffers, contactFor, dateOf, longDate, monthlyPay, offerById, reasonFor, timeText, whenText, withKm } from '../../lib/offers';
 import { isPast, statusText } from '../../lib/status';
@@ -88,6 +89,7 @@ function OfferDetail({ id }: { id?: string }) {
       <div>
         <h1 className={s.title}>{o.title}</h1>
         <p className={s.org}>{o.org}</p>
+        <Sterne offer={o} lang className={s.sterne} />
       </div>
       <div className={s.tools}>
         <Vorlesen text={spokenText(o, { when: whenText(o, proposal?.date) })} />
@@ -114,6 +116,12 @@ function OfferDetail({ id }: { id?: string }) {
       <div className={s.match}>
         <p className={s.matchLabel}>{p.me ? 'Passt zu dir' : `Passt zu ${firstName(p.name)}`}</p>
         <p className={s.text}>{reasonFor(p, o)}</p>
+      </div>
+      <div>
+        <h2 className={s.heading}>Bewertungen</h2>
+        <p className={s.text}><Sterne offer={o} lang /></p>
+        {proposal?.stars && <p className={s.text}>{p.me ? 'Du hast' : `${displayName(p)} hat`} {proposal.stars === 1 ? 'einen Stern' : `${proposal.stars} Sterne`} vergeben.</p>}
+        <p className={s.hinweis}>Bewerten kann nur, wer dabei war. Öffentlich sind nur die Sterne, ohne Namen.{o.own ? '' : ' Beispieldaten.'}</p>
       </div>
       <div className={s.spacer} />
       {overlap && <p className={s.note}>{overlap}</p>}

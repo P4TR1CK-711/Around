@@ -1,0 +1,2 @@
+.root { display: inline-flex; gap: 5px; align-items: center; font: 700 14px/18px var(--font-text); color: var(--dunkel); }
+.root svg { flex-shrink: 0; width: 16px; height: 16px; fill: var(--orange); }
