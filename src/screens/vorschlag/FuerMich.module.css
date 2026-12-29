@@ -1,4 +1,4 @@
-.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: 54px 24px 40px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; }
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: calc(54px - var(--rand, 0px)) 24px 40px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; }
 .header { display: flex; justify-content: space-between; align-items: center; }
 .profil { width: 48px; height: 48px; border: 0; border-radius: 50%; background: center / cover no-repeat; }
 .titel { margin: 0; font: 700 30px/38px var(--font-display); letter-spacing: -0.015em; color: var(--dunkel); }

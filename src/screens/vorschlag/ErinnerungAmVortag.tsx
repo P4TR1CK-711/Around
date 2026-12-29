@@ -37,7 +37,7 @@ export default function ErinnerungAmVortag() {
     go('11-rolf-du-bist-dabei');
   };
   return (
-    <Page bg="#f3ece4" gap={12} pad="50px 24px 34px 24px" framed={false}>
+    <Page bg="#f3ece4" gap={12} pad="calc(50px - var(--rand, 0px)) 24px 34px 24px" framed={false}>
       <PhonePill person={person} />
       <div className={s.chatHead}>
         <Logo layout="hoch" className={s.logo} />

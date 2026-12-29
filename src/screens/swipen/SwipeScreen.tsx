@@ -124,13 +124,15 @@ function Deck({ person: p, category, art, state }: { person: Person; category: C
   const along = p.kids ? grownUpFor(doneOffer, state) : undefined;
   const confirmation = done && (
     <div className={s.done} role="status">
-      <p>{isJob(doneOffer) ? `${jobStand(p)}: ${done.title}. ${needsParents(p) ? 'Mit Einverständnis der Eltern geht es los.' : 'Vor dem ersten Einsatz sprecht ihr miteinander.'}`
-        : p.kids ? `${firstName(p.name)} ist angemeldet: ${done.title}. ${along ? 'Wer kommt mit?' : kidsNote(p)}` : `Du bist dabei: ${done.title}. Du kannst jederzeit absagen.`}</p>
+      <span className={s.haken}><Icon name="check-white-30" /></span>
+      <p className={s.doneTitel}>{isJob(doneOffer) ? `${jobStand(p)}: ${done.title}` : p.kids ? `${firstName(p.name)} ist angemeldet: ${done.title}` : `Du bist dabei: ${done.title}`}</p>
+      <p className={s.doneText}>{isJob(doneOffer) ? (needsParents(p) ? 'Mit Einverständnis der Eltern geht es los.' : 'Vor dem ersten Einsatz sprecht ihr miteinander.') : p.kids ? (along ? 'Wer kommt mit?' : kidsNote(p)) : 'Du kannst jederzeit absagen.'}</p>
       {p.kids && p.note?.trim() && <p className={s.gutZuWissen}>Das erfährt der Anbieter: „{p.note.trim()}“</p>}
       <div>
         {along && <button type="button" className={s.along} onClick={() => inviteAlong(along, doneOffer!, go)}>{displayName(along)} dazu einladen</button>}
         <button type="button" onClick={takeBack}>Doch nicht</button>
         <button type="button" onClick={() => show(done.offerId, done.page)}>Ansehen</button>
+        <button type="button" className={along ? s.weiter : s.along} onClick={() => setDone(null)}>Weiter wischen</button>
       </div>
     </div>
   );

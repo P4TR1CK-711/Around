@@ -23,7 +23,7 @@ export default function Start() {
     go(start.create.to);
   };
   return (
-    <Screen variant="flow" gap={16} padTop={56}>
+    <Screen variant="flow" gap={12} padTop={56}>
       <div className={s.kopf}>
         <Logo layout="hoch" className={s.logo} />
         <button type="button" className={s.schrift} onClick={() => go('lesehilfe')}>Schrift größer stellen</button>
@@ -44,8 +44,10 @@ export default function Start() {
       </div>
       <p className={s.kosten}>{start.kosten}</p>
       <Spacer />
-      <Button kind="primary" className={s.btn} onClick={() => create()}>{start.create.label}</Button>
-      <Button kind="secondary" className={s.btn} to={start.login.to}>{start.login.label}</Button>
+      <div className={s.knoepfe}>
+        <Button kind="primary" className={s.btn} onClick={() => create()}>{start.create.label}</Button>
+        <Button kind="secondary" className={s.btn} to={start.login.to}>{start.login.label}</Button>
+      </div>
       <button type="button" className={s.personas} onClick={() => create('anbieter')}>{start.anbieten}</button>
       <button type="button" className={s.personas} onClick={() => go('p1-personas')}>Erst mal umsehen: Beispielpersonen</button>
     </Screen>

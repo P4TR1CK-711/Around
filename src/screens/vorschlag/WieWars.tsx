@@ -54,7 +54,7 @@ function Feedback({ c: { p, person, offer, user, date } }: { c: Current }) {
     });
   };
   return (
-    <Page bg="var(--weiss)" gap={14} framed={false}>
+    <Page bg="var(--weiss)" gap={10} framed={false}>
       <Deko tone="bunt" size="b" />
       <PhonePill person={person} />
       {!isPast(date) && <Note icon={{ name: 'info-b35f00-20', size: 20 }}>Demo: Wir tun so, als wäre der Termin schon vorbei.</Note>}

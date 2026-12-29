@@ -1,5 +1,5 @@
 /* Gemeinsame Bausteine der Übersichts-Screens */
-.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: 54px 24px 100px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: calc(54px - var(--rand, 0px)) 24px calc(var(--leiste) + 12px); background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
 .titel { position: relative; margin: 0; font: 700 26px/33px var(--font-display); letter-spacing: -0.015em; color: var(--dunkel); }
 .abschnitt { position: relative; margin: 6px 0 0; font: 700 17px/24px var(--font-display); color: var(--dunkel); }
 .text { position: relative; font: 400 15px/21px var(--font-text); color: var(--grau); }

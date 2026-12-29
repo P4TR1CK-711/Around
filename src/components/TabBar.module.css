@@ -6,4 +6,5 @@
 .active .icon { padding: 4px 16px; background: var(--orange-hell); }
 .small { padding: 4px 16px; }
 /* Am Rechner bleibt die Leiste im Handyrahmen unten stehen */
-@media (min-width: 1100px) { .bar { position: fixed; z-index: 4; } }
+@media (min-width: 1100px), (max-width: 480px) { .bar { position: fixed; z-index: 4; } }
+@media (max-width: 480px) { .bar { height: var(--leiste); padding: 7px 18px 0; } .icon { height: 30px; } .active .icon, .small { padding-block: 2px; } .tab { gap: 1px; } }

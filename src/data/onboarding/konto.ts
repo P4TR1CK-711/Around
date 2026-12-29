@@ -13,7 +13,7 @@ export const start = {
   ],
   kosten: 'Kostenlos für dich und deine Familie. Kein Abo.',
   create: { label: 'Konto erstellen', to: 'a2-konto-erstellen' },
-  login: { label: 'Ich habe schon ein Konto', to: 'a3-anmelden' },
+  login: { label: 'Anmelden', to: 'a3-anmelden' },
 };
 
 export const kontoErstellen = {

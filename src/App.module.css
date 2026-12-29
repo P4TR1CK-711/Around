@@ -10,14 +10,28 @@
 @media (min-width: 1100px) {
   .layout { display: flex; justify-content: center; align-items: safe center; gap: clamp(24px, 4vw, 64px); min-height: 100%; padding: 16px 24px; }
   .layout .stage { flex-shrink: 0; min-height: 0; padding: 0; }
-  .layout .frame { width: 410px; height: 864px; border: 10px solid var(--dunkel); border-radius: 52px; background: var(--hintergrund); overflow: hidden; transform: translateZ(0); box-shadow: 0 24px 60px #33213f33; }
+  .layout .frame { width: 410px; height: 890px; border: 10px solid var(--dunkel); border-radius: 52px; background: var(--hintergrund); overflow: hidden; transform: translateZ(0); box-shadow: 0 24px 60px #33213f33; }
   .layout .screen { height: 100%; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .layout .frame { --rand: 30px; --fuss: 16px; }
   .layout .screen > * { min-height: 100%; max-width: calc(390px / var(--zoom, 1)); border-radius: 0; box-shadow: none; }
 }
 .missing { font: 600 15px/1.4 var(--font-text); color: var(--dunkel); }
 @keyframes fade { from { opacity: 0.4; } }
 @keyframes push { from { opacity: 0.4; transform: translateX(60px); } }
-@media (max-width: 480px) { .stage { padding: 0; } }
+/* Auf dem Handy: feste Bildschirmhöhe wie bei einer App. Nur der Inhalt scrollt, Kopf und Menüleiste bleiben stehen. */
+@media (max-width: 480px) {
+  .stage { min-height: 0; padding: 0; display: block; }
+  .frame { width: 100%; height: calc(100dvh - var(--badge, 0px)); background: var(--hintergrund); overflow: hidden; transform: translateZ(0); --rand: 36px; --fuss: 16px; }
+  .mitPerson { --rand: 12px; }
+  .screen { height: 100%; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .screen::-webkit-scrollbar { display: none; }
+  .stage .screen > * { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; }
+}
 @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
 /* Netlify blendet unten rechts ein Logo ein (64 px hoch). Platz lassen, damit es nach dem Scrollen keine Knöpfe verdeckt. */
-@media (max-width: 700px) { :global(body:has(#nl-badge-frame)) .stage { padding-bottom: 64px; } }
+@media (max-width: 480px) { :global(body:has(#nl-badge-frame)) .stage { --badge: 64px; } }
+@media (min-width: 481px) and (max-width: 700px) { :global(body:has(#nl-badge-frame)) .stage { padding-bottom: 64px; } }
+
+/* Wie in einer App: Der wichtigste Knopf bleibt auf langen Seiten am unteren Rand sichtbar. */
+.stage .screen [class*='spacer'] + button { position: sticky; bottom: 14px; z-index: 3; box-shadow: 0 6px 20px #33214033; }
+.stage .screen:has(nav) [class*='spacer'] + button { bottom: calc(var(--leiste) + 12px); }

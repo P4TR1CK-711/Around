@@ -1,0 +1,6 @@
+.hinweis { position: fixed; z-index: 6; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; align-items: center; padding: 10px 6px 10px 12px; border-radius: 18px; background: var(--dunkel); color: var(--weiss); font: 500 14px/19px var(--font-text); box-shadow: 0 12px 32px #33213f59; }
+.icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; }
+.text { flex: 1; min-width: 0; }
+.titel { font: 700 16px/21px var(--font-display); }
+.ja { flex-shrink: 0; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--orange); color: var(--dunkel); font: 700 15px/20px var(--font-text); }
+.zu { flex-shrink: 0; width: 44px; height: 44px; border: 0; background: none; color: var(--weiss); font: 400 26px/1 var(--font-text); }

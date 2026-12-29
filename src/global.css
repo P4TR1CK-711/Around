@@ -21,6 +21,7 @@
   --font-display: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
   --font-text: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
   --radius-control: 14px;
+  --leiste: 84px; /* Höhe der Menüleiste */
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -31,3 +32,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Handy: Bedienung wie in einer App, kein Markieren beim Tippen, kein Nachfedern der Seite */
+@media (max-width: 480px) {
+  :root { --leiste: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  html, body { overflow: hidden; overscroll-behavior: none; background: var(--hintergrund); }
+  body { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  button, a, nav, label, h1, h2, img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  button:active:not(:disabled) { opacity: 0.8; }
+}

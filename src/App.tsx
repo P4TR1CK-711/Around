@@ -1,5 +1,6 @@
 import { DesktopGuide, DesktopPanel } from './components/DesktopPanel';
-import { PersonaBar } from './components/PersonaBar';
+import { InstallHint } from './components/InstallHint';
+import { PersonaBar, zeigtLeiste } from './components/PersonaBar';
 import { PhotoDialog } from './components/PhotoCrop';
 import { Toaster } from './components/Toast';
 import { useEffect, useState } from 'react';
@@ -9,7 +10,7 @@ import { screens } from './screens';
 import s from './App.module.css';
 
 /** Am Rechner das Handy auf die Fensterhöhe verkleinern (höchstens auf 72 %), auf dem Handy bleibt alles wie es ist. */
-const passend = () => (innerWidth < 1100 ? 1 : Math.min(1, Math.max(0.72, (innerHeight - 32) / 864)));
+const passend = () => (innerWidth < 1100 ? 1 : Math.min(1, Math.max(0.72, (innerHeight - 24) / 890)));
 function useZoom() {
   const [zoom, setZoom] = useState(passend);
   useEffect(() => {
@@ -37,12 +38,13 @@ function Stage() {
       {panel && <DesktopPanel />}
       <main className={s.stage}>
         {Screen ? (
-          <div className={s.frame} style={zoom < 1 && !/dashboard/.test(slug) ? { zoom } : undefined}>
+          <div className={`${s.frame} ${zeigtLeiste(slug, persona) ? s.mitPerson : ''}`} style={zoom < 1 && !/dashboard/.test(slug) ? { zoom } : undefined}>
             <PersonaBar />
             <div key={`${pos}/${slug}`} className={`${s.screen} ${s[transition]}`} data-screen={slug}>
               {!locked && <Screen />}
             </div>
             <Toaster />
+            <InstallHint slug={slug} />
           </div>
         ) : (
           <p className={s.missing}>

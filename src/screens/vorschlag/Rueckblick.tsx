@@ -53,7 +53,7 @@ export default function Rueckblick() {
           ? { title: `Das war nichts für ${name}`, fit: 'gering', text: 'Gut zu wissen. Die nächste Idee darf ganz anders sein.', next: 'Probier etwas aus einem anderen Bereich aus.' }
           : { title: `Rückblick für ${name}`, fit: 'noch offen', text: `${me ? 'Du hast' : `${name} hat`} noch nichts zurückgemeldet.`, next: 'Nach dem Termin fragen wir nach, wie es war.' };
   return (
-    <Page bg="var(--hintergrund)" gap={12} pad="54px 24px 100px 24px" framed={false}>
+    <Page bg="var(--hintergrund)" gap={12} pad="calc(54px - var(--rand, 0px)) 24px 100px 24px" framed={false}>
       <Deko tone="bunt" size="b" />
       <Header />
       <p className={cx(base.line, s.title)}>{v.title}</p>

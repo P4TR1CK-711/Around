@@ -1,4 +1,4 @@
-.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 16px; padding: 56px 24px 34px; background: var(--weiss); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 16px; padding: calc(56px - var(--rand, 0px)) 24px calc(34px - var(--fuss, 0px)); background: var(--weiss); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: clip; }
 .back { align-self: flex-start; flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #33214024; }
 .photo { flex-shrink: 0; height: 200px; border-radius: 18px; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }

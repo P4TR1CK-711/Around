@@ -1,4 +1,4 @@
-.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: 54px 24px 100px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
+.root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; gap: 12px; padding: calc(54px - var(--rand, 0px)) 24px 100px; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
 /* Farbe der Kopfzone je Kategorie */
 .aktivitaet, .kinder { --head-bg: linear-gradient(90deg, var(--lila-dunkel), var(--lila)); --head-fg: var(--weiss); --tab-bg: var(--lila-dunkel); --tab-fg: var(--weiss); }
 .job { --head-bg: linear-gradient(90deg, var(--orange), #ffb666); --head-fg: var(--dunkel); --tab-bg: var(--orange); --tab-fg: var(--dunkel); }
@@ -58,10 +58,16 @@
 .action .undo { margin-block: 12px; }
 .read { position: absolute; z-index: 2; left: 22px; top: 22px; }
 .ortButton { position: relative; align-self: center; min-height: 44px; border: 0; background: none; font: 700 15px/20px var(--font-text); color: var(--lila-dunkel); text-decoration: underline; text-underline-offset: 3px; }
-.done { position: relative; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--lila-hell); font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.done { position: fixed; z-index: 5; left: 0; bottom: 0; width: 100%; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 20px 24px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--weiss); box-shadow: 0 -12px 40px #33213f40; animation: hoch 220ms ease-out; font: 700 15px/20px var(--font-text); color: var(--dunkel); }
+.haken { align-self: center; width: 52px; height: 52px; padding: 12px; border-radius: 50%; background: var(--orange); }
+.haken img { filter: brightness(0.2); }
+.done p { text-align: center; }
+.doneTitel { font: 700 21px/27px var(--font-display); }
+.doneText { font-weight: 500; color: var(--grau); }
+@keyframes hoch { from { transform: translateY(60px); opacity: 0; } }
 .done div { display: flex; flex-wrap: wrap; gap: 8px; }
 .done button { flex: 1 1 110px; min-height: 44px; border: 0; border-radius: var(--radius-control); background: var(--weiss); box-shadow: inset 0 0 0 1.5px var(--linie-stark); font: 700 15px/20px var(--font-text); color: var(--dunkel); }
-.done .along { flex-basis: 100%; background: var(--orange); box-shadow: none; }
+.done .along { flex-basis: 100%; min-height: 50px; background: var(--orange); box-shadow: none; }
 .round { flex-shrink: 0; display: flex; border: 0; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #292e3d1f; }
 .round:active { transform: scale(0.96); }
 .big { width: 68px; height: 68px; padding: 19px; }
@@ -82,22 +88,47 @@
 .suchen svg { flex-shrink: 0; width: 18px; height: 18px; }
 /* Große Schrift: Platz für das Logo, die Lupe genügt */
 :global(html[data-schrift='sehrgross']) .suchen span { display: none; }
-/* Kleine Handys: Ja und Nein ohne Scrollen erreichbar */
-@media (max-width: 480px) and (max-height: 780px) {
-  .root { gap: 10px; overflow: clip; }
-  .actions { position: sticky; z-index: 3; bottom: 0; margin: 0 -24px; padding: 6px 24px 8px; background: var(--hintergrund); }
-  .photo { flex-basis: 110px; }
-  :global(html[data-schrift='sehrgross']) .photo { flex-basis: 64px; }
-  :global(html[data-schrift='sehrgross']) .cardBody { gap: 5px; }
-}
 .gutZuWissen { font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .root { border-radius: 0; } }
-@media (prefers-reduced-motion: reduce) { .snap { transition: none; } .round:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .snap { transition: none; } .round:active { transform: none; } .done { animation: none; } }
 .suggestion { position: relative; display: flex; gap: 10px; justify-content: space-between; align-items: center; min-height: 44px; margin: 0; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--dunkel); color: var(--weiss); font: 700 15px/20px var(--font-text); text-align: left; }
-/* Am Rechner: Ja und Nein stehen immer direkt über der Menüleiste */
-@media (min-width: 1100px) {
-  .root { padding-top: 28px; overflow: clip; }
+/* Am Rechner und auf dem Handy passt alles auf einen Bildschirm: Das Foto gibt nach, Ja und Nein stehen über der Menüleiste. */
+@media (min-width: 1100px), (max-width: 480px) {
+  .root { padding-bottom: var(--leiste); overflow: clip; }
   .headerBg { height: 266px; }
-  .photo { flex-basis: 120px; }
-  .actions { position: sticky; z-index: 3; bottom: 84px; margin: 0 -24px -16px; padding: 6px 24px 8px; background: var(--hintergrund); }
+  .photo { flex: 1 1 84px; min-height: 84px; }
+  .actions { position: sticky; z-index: 3; bottom: var(--leiste); margin: 0 -24px; padding: 6px 24px 8px; background: var(--hintergrund); }
+}
+@media (max-width: 480px) and (max-height: 760px) {
+  .root { gap: 6px; }
+  .headerBg { height: 230px; }
+  .person .avatar { width: 38px; height: 38px; }
+  .person { gap: 2px; }
+  .tabs { padding: 2px; }
+  .card { gap: 6px; padding: 10px; }
+  .cardBody { gap: 5px; }
+  .reason { padding: 6px 10px; }
+  .title { font-size: 19px; line-height: 23px; }
+  .big { width: 58px; height: 58px; padding: 15px; }
+  .info { width: 46px; height: 46px; padding: 12px; }
+  .action .info { margin-block: 6px; }
+  .action .undo { margin-block: 7px; }
+  .actions { padding: 2px 24px 4px; }
+  .action { gap: 1px; }
+}
+/* Kleine Handys: nur die erste Reihe Etiketten, der Rest steht unter „Mehr“ */
+@media (max-width: 480px) and (max-height: 700px) { .pills { max-height: 24px; overflow: hidden; } }
+@media (max-width: 480px) and (max-height: 610px) {
+  .photo { flex-basis: 60px; min-height: 60px; }
+  .reason, .action > span { display: none; }
+  .kopfzeile { margin-block: -4px; }
+}
+/* Wenig Platz durch das Netlify-Logo oder sehr große Schrift: lieber ganz weglassen als anschneiden (steht auch unter „Mehr“) */
+@media (max-width: 480px) and (max-height: 740px) {
+  :global(body:has(#nl-badge-frame)) .reason, :global(html[data-schrift='sehrgross']) .reason, :global(html[data-schrift='gross']) .reason { display: none; }
+}
+@media (max-width: 480px) and (max-height: 740px) {
+  :global(html[data-schrift='sehrgross']) .photo { flex-basis: 44px; min-height: 44px; }
+  :global(html[data-schrift='sehrgross']) .action > span { display: none; }
+  :global(html[data-schrift='sehrgross']) .kopfzeile { margin-block: -5px; }
 }

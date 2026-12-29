@@ -1,6 +1,6 @@
 .root { position: relative; width: min(390px, 100vw); min-height: 844px; display: flex; flex-direction: column; background: var(--hintergrund); border-radius: 36px; box-shadow: 0 12px 40px 0 #292e3d1f; overflow: hidden; }
 .mitLeiste { padding-bottom: 84px; }
-.head { display: flex; flex-direction: column; gap: 18px; padding: 54px 24px 24px; background: linear-gradient(135deg, var(--lila-dunkel), #7a5ec2); border-radius: 0 0 28px 28px; }
+.head { display: flex; flex-direction: column; gap: 18px; padding: calc(54px - var(--rand, 0px)) 24px 24px; background: linear-gradient(135deg, var(--lila-dunkel), #7a5ec2); border-radius: 0 0 28px 28px; }
 .headRow { display: flex; gap: 12px; align-items: center; }
 .back { flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--weiss); box-shadow: 0 4px 16px #33214026; }
 .title { font: 600 16px/22px var(--font-text); color: var(--weiss); }

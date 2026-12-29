@@ -71,6 +71,8 @@ export default function ZusagenOderAbsagen() {
         <Button kind="primary" className={base.stretch} to="r1-fuer-mich">Zurück zu deinen Vorschlägen</Button>
       ) : (
         <>
+      {/* Hält „Ja“ in der Reihe: Ja und Nein sollen gleich gut zu sehen sein, nur „Ja“ festzuhalten würde drängen. */}
+      <span hidden />
       <Button kind="primary" className={base.stretch} to="11-rolf-du-bist-dabei" onClick={yes}>Ja, ich probier's</Button>
       <Button kind="secondary" className={base.stretch} to="10b-rolf-anderer-tag">{date ? 'Lieber an einem anderen Tag' : 'Lieber zu einer anderen Zeit'}</Button>
       <button type="button" data-to="10c-rolf-lieber-nicht" className={shared.link} onClick={() => go('10c-rolf-lieber-nicht')}>Nein, danke</button>

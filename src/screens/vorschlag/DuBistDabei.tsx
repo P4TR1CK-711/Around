@@ -26,7 +26,7 @@ export default function DuBistDabei() {
   if (p.status === 'anruf') {
     return (
       <ConfirmPage
-        bg="var(--weiss)" gap={18} deko="orange" top={<PhonePill person={person} />} icon={{ name: 'phone-b35f00-26', size: 44, pad: 26 }}
+        bg="var(--weiss)" gap={12} deko="orange" top={<PhonePill person={person} />} icon={{ name: 'phone-b35f00-26', size: 44, pad: 26 }}
         title={`Alles klar, ${first}! ${user} ruft dich an.`} titleSize={28} text="Ihr sucht euch am Telefon zusammen einen Tag aus." actions={done}
       />
     );
@@ -38,7 +38,7 @@ export default function DuBistDabei() {
   };
   return (
     <ConfirmPage
-      bg="var(--weiss)" gap={18} confetti={-15} deko="orange" top={<PhonePill person={person} />} icon={{ name: 'check-b35f00-48', size: 48, pad: 26 }}
+      bg="var(--weiss)" gap={12} confetti={-15} deko="orange" top={<PhonePill person={person} />} icon={{ name: 'check-b35f00-48', size: 44, pad: 20 }}
       title={p.moved ? `Danke, ${first}! Dein Wunschtermin ist angefragt.` : `Super, ${first}! Du bist dabei.`} titleSize={30}
       actions={
         <>
@@ -47,7 +47,7 @@ export default function DuBistDabei() {
         </>
       }
     >
-      <Card pad={19} gap={14} shadow="ring">
+      <Card pad={15} gap={9} shadow="ring">
         {factsFor(c).map((r) => <InfoRow key={r.title} {...r} />)}
       </Card>
       {p.moved && <Note icon={{ name: 'info-b35f00-20', size: 20 }}>Der Anbieter bestätigt den Tag noch.</Note>}
