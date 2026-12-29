@@ -151,8 +151,8 @@ const KEY = 'around-prototyp-v8';
 const base = { phone: '', cc: '49', status: 'dabei' as const, demo: true, surprise: 'Alles zeigen', abilities: {} };
 export const demoPeople: Person[] = [
   { ...base, id: 'mia', name: 'Mia', relation: 'Kind', age: 6, ort: 'Homburg', channel: 'WhatsApp', phone: '0171 5550199', photo: miaPhoto, kids: true, interests: ['Tiere', 'Basteln & Malen', 'Sport'], kinds: ['kinder'], km: 30 },
-  { ...base, id: 'inge', name: 'Inge Müller', relation: 'Oma', age: 86, ort: 'Bischmisheim', channel: 'Anruf', phone: '069 90009012', photo: ingePhoto, interests: ['Singen & Musik', 'Kaffee & Kuchen', 'Karten & Spiele'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 20 },
-  { ...base, id: 'rolf', name: 'Rolf Becker', relation: 'Papa', age: 66, ort: 'Homburg', channel: 'WhatsApp', phone: '0171 3920012', photo: rolfPhoto, interests: ['Fußball', 'Wandern', 'Werkeln'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 30 },
+  { ...base, id: 'inge', abilities: { unterwegs: ['Kurze Strecken'], koerperlich: ['Gemütlich'], kopf: ['Geistig fit'], hinkommen: ['Fahrdienst nötig'] }, name: 'Inge Müller', relation: 'Oma', age: 86, ort: 'Bischmisheim', channel: 'Anruf', phone: '069 90009012', photo: ingePhoto, interests: ['Singen & Musik', 'Kaffee & Kuchen', 'Karten & Spiele'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 20 },
+  { ...base, id: 'rolf', abilities: { unterwegs: ['Gut zu Fuß'], koerperlich: ['Mittel'], kopf: ['Geistig fit'], hinkommen: ['Bus & Bahn'] }, name: 'Rolf Becker', relation: 'Papa', age: 66, ort: 'Homburg', channel: 'WhatsApp', phone: '0171 3920012', photo: rolfPhoto, interests: ['Fußball', 'Wandern', 'Werkeln'], kinds: ['aktivitaet', 'job', 'ehrenamt', 'verein'], km: 30 },
 ];
 
 const ago = (days: number) => new Date(Date.now() - days * 864e5).toISOString();

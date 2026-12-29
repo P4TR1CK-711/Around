@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { addDays, allOffers, today } from '../../../lib/offers';
 import { getState, update, userName, type Draft, type ProviderKind, type Published } from '../../../lib/store';
+import { angebot } from '../../../lib/beispiel';
 import { galleryChoice } from './gallery';
 import { futureDate, type Rule } from '../../../lib/validate';
 
@@ -51,7 +52,7 @@ export const LIMIT_TEXT = 'Als Privatperson kannst du höchstens 2 Angebote glei
 export const draftFor = (kind: ProviderKind): Draft => {
   const { offer, provider } = getState();
   // Ältere gespeicherte Entwürfe haben noch nicht alle Felder.
-  const d = offer && offer.kind === kind ? { ...empty(kind), ...offer } : empty(kind);
+  const d = offer && offer.kind === kind ? { ...empty(kind), ...offer } : { ...empty(kind), ...angebot(kind) };
   return d.place ? d : { ...d, place: provider?.ort ?? '' };
 };
 

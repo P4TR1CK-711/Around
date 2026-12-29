@@ -1,4 +1,5 @@
 // C1b Anbieter anmelden: Felder je nach Art
+import { anbieterDaten } from '../../lib/beispiel';
 import { Button } from '../../components/Button';
 import { PhoneInput, TextInput } from '../../components/form/Fields';
 import { dependsOn, useForm } from '../../components/form/useForm';
@@ -33,15 +34,16 @@ export default function C1bAnbieterProfil() {
   const { provider, user, self } = getState();
   const old = provider?.kind === kind ? provider : null;
   const privat = kind === 'privat', verein = kind === 'verein', kommune = kind === 'kommune';
+  const vor = anbieterDaten(kind);
   const f = useForm(
     {
-      name: old?.name ?? (privat ? user.vorname : ''),
-      register: old?.register ?? '',
-      contact: old?.contact ?? '',
+      name: old?.name ?? (privat ? user.vorname : vor.name ?? ''),
+      register: old?.register ?? vor.register ?? '',
+      contact: old?.contact ?? vor.contact ?? '',
       email: old?.email ?? (user.kontakt.includes('@') ? user.kontakt : ''),
-      phone: old?.phone ?? (privat ? self.phone : ''),
+      phone: old?.phone ?? (vor.phone || (privat ? self.phone : '')),
       cc: old?.cc ?? '49',
-      ort: old?.ort ?? (privat ? self.ort : ''),
+      ort: old?.ort ?? (vor.ort || (privat ? self.ort : '')),
     },
     {
       name: privat ? fullName : text(kommune ? 'den Namen der Gemeinde' : verein ? 'den Vereinsnamen' : 'den Firmennamen', verein || kommune ? 3 : 2, 80),

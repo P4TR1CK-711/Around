@@ -5,6 +5,7 @@ import { ChipSelect, PhoneInput, Segmented, TextInput } from '../../components/f
 import { PhotoField } from '../../components/form/PhotoField';
 import { dependsOn, useForm } from '../../components/form/useForm';
 import { toast } from '../../components/Toast';
+import { neuePerson } from '../../lib/beispiel';
 import { inPilotArea } from '../../lib/places';
 import { addPerson, firstName, newPerson, personById, update, updatePerson, useStore } from '../../lib/store';
 import { isEmail, name, phone, place, type Rule } from '../../lib/validate';
@@ -37,12 +38,14 @@ export default function ProfilAnlegen() {
   const existing = personById(id, state);
   const edit = mode === 'bearbeiten' && !!existing;
   const me = !!existing?.me;
-  const [draft] = useState(newPerson);
+  // Bei Lena ist die nächste Person schon ausgefüllt
+  const [vorlage] = useState(() => neuePerson(kid));
+  const [draft] = useState(() => ({ ...newPerson(), ...vorlage }));
   // Neue Personen: Die Beziehung wird nicht vorausgewählt.
-  const base = existing ?? { ...draft, relation: kid ? 'Kind' : '' };
+  const base = existing ?? { ...draft, relation: kid ? 'Kind' : vorlage.relation ?? '' };
   const channels = invite ? ['WhatsApp', 'SMS'] : ['WhatsApp', 'SMS', 'Anruf'];
   // '-' im Ablauf heißt: Foto bewusst entfernt
-  const [photo, setPhoto] = useState(() => (getFlow().photo === '-' ? '' : getFlow().photo || base.photo));
+  const [bild, setPhoto] = useState(() => (getFlow().photo === '-' ? '' : getFlow().photo || base.photo));
   // Beim zweiten Kind steht die Nummer der Eltern schon da
   const geschwister = existing ? undefined : state.people.find((x) => x.kids && !x.demo && x.phone);
   type V = { name: string; age: string; ort: string; phone: string; cc: string; relation: string; channel: string; note: string };
@@ -60,6 +63,10 @@ export default function ProfilAnlegen() {
     `person-${n}${kid ? '-kind' : ''}`,
   );
   const v = f.values;
+  // Heißt die Person anders, passen Foto, Interessen und Fähigkeiten der Vorlage nicht mehr.
+  const andere = !existing && !!vorlage.name && v.name.trim() !== vorlage.name;
+  const photo = andere && bild === vorlage.photo ? '' : bild;
+  const neu = andere ? { ...draft, interests: [], abilities: {} } : draft;
   const channel = channels.includes(v.channel) ? v.channel : 'WhatsApp';
   const first = firstName(v.name);
   // Eine frei eingetragene Beziehung bleibt wählbar
@@ -90,7 +97,7 @@ export default function ProfilAnlegen() {
         update({ activeId: existing.id });
       } else {
         setFlow({ id: draft.id });
-        addPerson({ ...draft, ...data, status: 'dabei', kids: true, kinds: ['kinder'], km: 25 });
+        addPerson({ ...neu, ...data, status: 'dabei', kids: true, kinds: ['kinder'], km: 25 });
       }
       update({ category: 'kinder' });
       return go('04-was-passt-zu-rolf');
@@ -100,7 +107,7 @@ export default function ProfilAnlegen() {
       update({ activeId: existing.id });
     } else {
       setFlow({ id: draft.id });
-      addPerson({ ...draft, ...data });
+      addPerson({ ...neu, ...data });
     }
     go('a7-einverstaendnis-einholen');
   });

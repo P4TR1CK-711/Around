@@ -3,6 +3,7 @@ import lenaPhoto from '../assets/images/0c54a484b7.jpg';
 import peterPhoto from '../assets/images/22c4ffd067.jpg';
 import rolfPhoto from '../assets/images/1ef0fb39cb.jpg';
 import sabinePhoto from '../assets/images/0dd7c6db1c.jpg';
+import { istVorlage } from './beispiel';
 import { addDays, today } from './dates';
 import { offerById } from './offers';
 import { demoPeople, getState, initial, newPerson, update, type PersonaId, type Person, type Proposal, type Published, type State } from './store';
@@ -53,7 +54,11 @@ export function enterPersona(id: PersonaId) {
   const fresh = !s.persona;
   const world: State = fresh ? { ...initial(), published: peterOffers() } : s;
   if (fresh) world.proposals = [...world.proposals, forSabine()];
-  const [mia, rolf, inge] = ['mia', 'rolf', 'inge'].map((x) => (fresh ? undefined : s.people.find((p) => p.id === x)) ?? demoPeople.find((p) => p.id === x)!);
+  const [mia, rolf, inge] = ['mia', 'rolf', 'inge'].map((x) => {
+    const demo = demoPeople.find((p) => p.id === x)!, alt = fresh ? undefined : s.people.find((p) => p.id === x);
+    // Ältere gespeicherte Stände kennen die Angaben zur Beweglichkeit noch nicht.
+    return alt ? { ...alt, abilities: Object.keys(alt.abilities).length ? alt.abilities : demo.abilities } : demo;
+  });
   const p = personas.find((x) => x.id === id)!;
   const lena = { vorname: 'Lena Schneider', kontakt: 'lena.schneider@mail.de', photo: lenaPhoto };
   const me = s.people.find((x) => x.id === 'ich' && x.name === 'Sabine Klein') ?? sabine();
@@ -69,7 +74,8 @@ export function enterPersona(id: PersonaId) {
   };
   // Peters Verein gehört nur Peter: Alle anderen bieten höchstens selbst etwas an
   const provider = s.persona === id ? s.provider : null;
-  update({ ...world, provider, ...byId[id], persona: id, category: 'aktivitaet', kidsArt: 'einmal', loggedIn: true, loggedOut: false });
+  const offer = s.persona !== id && istVorlage(world.offer) ? null : world.offer;
+  update({ ...world, provider, offer, ...byId[id], persona: id, category: 'aktivitaet', kidsArt: 'einmal', loggedIn: true, loggedOut: false });
 }
 
 /** Eigenes Konto wiederherstellen, das beim Wechsel in eine Persona gesichert wurde. `match` prüft die Zugangsdaten. */

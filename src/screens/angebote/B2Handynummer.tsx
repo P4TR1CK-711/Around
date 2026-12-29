@@ -3,6 +3,7 @@ import { Button } from '../../components/Button';
 import { PhoneInput } from '../../components/form/Fields';
 import { dependsOn, useForm } from '../../components/form/useForm';
 import { handynummer as d, schrittLabels, REGISTRIERUNG_SCHRITTE } from '../../data/angebote/registrierung';
+import { lenaDaten } from '../../lib/beispiel';
 import { update, useStore } from '../../lib/store';
 import { isEmail, parsePhone, phone } from '../../lib/validate';
 import { useNav } from '../../nav';
@@ -20,7 +21,7 @@ export default function B2Handynummer() {
   // Ist das Konto auf eine Handynummer angelegt, steht sie schon da.
   const account = user.kontakt && !isEmail(user.kontakt) ? parsePhone(user.kontakt) : null;
   type V = { phone: string; cc: string };
-  const f = useForm<V>({ phone: self.phone || (account?.ok ? account.pretty : ''), cc: self.cc }, { phone: dependsOn<V>((v) => phone(v.cc, true)) }, 'b2');
+  const f = useForm<V>({ phone: self.phone || (account?.ok ? account.pretty : lenaDaten().phone ?? ''), cc: self.cc }, { phone: dependsOn<V>((v) => phone(v.cc, true)) }, 'b2');
   return (
     <ScreenFrame gap={16}>
       <StepHeader back="back" label={schrittLabels[1]} progress={{ current: 1, total: REGISTRIERUNG_SCHRITTE }} />

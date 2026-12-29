@@ -12,6 +12,7 @@ import { getSenior, PILOT_HINT, setSenior } from '../onboarding/flow';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { StepHeader } from './parts/StepHeader';
 import { Heading, Label } from './parts/Text';
+import { lenaDaten } from '../../lib/beispiel';
 import s from './B2Handynummer.module.css';
 
 export const routes = { 'b3-ueber-mich': B3UeberMich };
@@ -21,7 +22,7 @@ export default function B3UeberMich() {
   const state = useStore();
   const { self, user } = state;
   const f = useForm(
-    { vorname: self.vorname || user.vorname, geburtsjahr: self.geburtsjahr, ort: self.ort, km: `${getSenior(state).km} km` },
+    { vorname: self.vorname || user.vorname, geburtsjahr: self.geburtsjahr || (lenaDaten().geburtsjahr ?? ''), ort: self.ort || (lenaDaten().ort ?? ''), km: `${getSenior(state).km} km` },
     { vorname: name, geburtsjahr: birthYear, ort: place },
     'b3',
   );

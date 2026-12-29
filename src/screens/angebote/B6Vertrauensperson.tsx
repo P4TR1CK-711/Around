@@ -5,6 +5,7 @@ import { PhoneInput, TextInput } from '../../components/form/Fields';
 import { dependsOn, useForm } from '../../components/form/useForm';
 import { toast } from '../../components/Toast';
 import { vertrauensperson as d, schrittLabels, REGISTRIERUNG_SCHRITTE } from '../../data/angebote/registrierung';
+import { lenaDaten } from '../../lib/beispiel';
 import { avatar } from '../../lib/live';
 import { dateOf, deckFor } from '../../lib/offers';
 import { addProposal, firstName, getState, personById, update, useStore } from '../../lib/store';
@@ -34,7 +35,7 @@ export default function B6Vertrauensperson() {
   const { self } = useStore();
   type V = { trustName: string; trustPhone: string; trustCc: string };
   const f = useForm<V>(
-    { trustName: self.trustName, trustPhone: self.trustPhone, trustCc: self.trustCc },
+    { trustName: self.trustName || (lenaDaten().trustName ?? ''), trustPhone: self.trustPhone || (lenaDaten().trustPhone ?? ''), trustCc: self.trustCc },
     { trustName: name, trustPhone: dependsOn<V>((v) => phone(v.trustCc, true)) },
     'b6',
   );

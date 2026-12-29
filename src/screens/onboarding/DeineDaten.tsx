@@ -4,6 +4,7 @@ import { TextInput } from '../../components/form/Fields';
 import { PhotoField } from '../../components/form/PhotoField';
 import { useForm } from '../../components/form/useForm';
 import { toast } from '../../components/Toast';
+import { lenaDaten } from '../../lib/beispiel';
 import { update, useStore } from '../../lib/store';
 import { emailOrPhone, isEmail, name, phone, place } from '../../lib/validate';
 import { useNav } from '../../nav';
@@ -30,7 +31,7 @@ export function DeineDaten() {
   const { user, self, persona, people, provider, role } = useStore();
   // Bei Peter steht Sabine als „me“ in der Liste; nur bei ihr selbst zählt sie.
   const ich = !persona || persona === 'sabine' ? people.find((p) => p.me) : undefined;
-  const own: { phone?: string; ort?: string } = persona ? extra(persona) : self;
+  const own: { phone?: string; ort?: string } = persona ? { ...lenaDaten(), ...extra(persona) } : self;
   const f = useForm(
     { vorname: user.vorname, kontakt: user.kontakt, handy: own.phone || ich?.phone || '', ort: own.ort || ich?.ort || '' },
     {
