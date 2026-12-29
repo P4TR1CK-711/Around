@@ -58,7 +58,7 @@ export default function EinladungGesendet() {
           ? `Das ist völlig in Ordnung. ${first} entscheidet selbst, und es wird nichts verschickt. Vielleicht passt es ein anderes Mal.`
           : yes
             ? `Wie schön! Jetzt kannst du Passendes für ${first} aussuchen.`
-            : 'Du musst nicht warten: Du kannst schon Interessen angeben und stöbern.'}
+            : p.kontakt ? `Du musst nicht warten: Das Profil von ${first} gibt es schon, du kannst gleich stöbern.` : 'Du musst nicht warten: Du kannst schon Interessen angeben und stöbern.'}
       </Lead>
       <Spacer />
       {no ? (
@@ -70,7 +70,11 @@ export default function EinladungGesendet() {
         <Button kind="primary" onClick={() => to('a7-einverstaendnis-einholen')}>Zur Nachricht</Button>
       ) : (
         <>
-          <Button kind="primary" onClick={() => to('04a-was-kann-rolf')}>{`Weiter: Was passt zu ${first}?`}</Button>
+          {p.kontakt ? (
+            <Button kind="primary" onClick={() => { update({ category: 'aktivitaet' }); to('05-swipen'); }}>{`Passendes für ${first} ansehen`}</Button>
+          ) : (
+            <Button kind="primary" onClick={() => to('04a-was-kann-rolf')}>{`Weiter: Was passt zu ${first}?`}</Button>
+          )}
           {!call && (
             <button type="button" className={s.demo} onClick={() => go('a8-rolf-stimmt-zu')}>
               <span className={s.tag}>Demo</span>

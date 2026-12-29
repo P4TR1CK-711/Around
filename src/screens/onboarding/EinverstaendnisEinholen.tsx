@@ -19,7 +19,9 @@ export const routes = { 'a7-einverstaendnis-einholen': EinverstaendnisEinholen }
 const linkName = (n: string) => firstName(n).toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') || 'du';
 
 const message = (p: Person, mode: Mode, user: string) =>
-  mode === 'einladen'
+  p.kontakt
+    ? `Hallo ${addressOf(p)}! Ich habe dich bei AROUND gefunden. Darf ich dir ab und zu etwas ${p.ort ? `in ${p.ort}` : 'in deiner Nähe'} vorschlagen? Du entscheidest immer selbst. Liebe Grüße, ${user}`
+    : mode === 'einladen'
     ? `Hallo ${addressOf(p)}! Ich möchte dir bei AROUND ab und zu etwas in deiner Nähe vorschlagen. Über den Link kannst du zusagen. Du brauchst keine App und kein Passwort. Liebe Grüße, ${user}`
     : `Hallo ${addressOf(p)}! Ich habe dich bei AROUND eingetragen. Ab und zu schlage ich dir etwas ${p.ort ? `in ${p.ort}` : 'in deiner Nähe'} vor. Du entscheidest immer selbst. Liebe Grüße, ${user}`;
 
@@ -36,7 +38,8 @@ export default function EinverstaendnisEinholen() {
   const [ok, setOk] = useState(() => hasConsent(p.id));
   const [tried, setTried] = useState(false);
   // Am Telefon zählt immer der Haken, sonst gäbe es keine Zustimmung.
-  const needsConsent = mode === 'profil' || call;
+  // Kontakte bei AROUND haben ihr Profil selbst und antworten auch selbst.
+  const needsConsent = (mode === 'profil' && !p.kontakt) || call;
   const now = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
   const send = () => {
@@ -77,7 +80,7 @@ export default function EinverstaendnisEinholen() {
       <TextInput {...f.field('text')} label="Text anpassen" rows={4} maxLength={400} counter />
       {needsConsent && (
         <Checkbox id="consent" checked={ok} onChange={(c) => { setOk(c); setConsent(p.id, c); }} error={tried && !ok ? (call ? 'Bitte bestätige das Einverständnis. Niemand wird ohne Zustimmung angemeldet.' : `Bitte sprich kurz mit ${addressOf(p)} und setz dann den Haken.`) : null}>
-          {call ? `${first} weiß Bescheid und ist einverstanden, dass ich dieses Profil anlege.` : `Ich habe mit ${addressOf(p)} kurz darüber gesprochen.`}
+          {call ? `${first} weiß Bescheid und ist einverstanden, ${p.kontakt ? 'dass ich ab und zu etwas vorschlage' : 'dass ich dieses Profil anlege'}.` : `Ich habe mit ${addressOf(p)} kurz darüber gesprochen.`}
         </Checkbox>
       )}
       <Spacer />

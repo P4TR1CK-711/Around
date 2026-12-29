@@ -32,6 +32,8 @@ export type Person = {
   demo?: boolean;
   kids?: boolean;
   me?: boolean;
+  /** Aus „Schon bei AROUND“ übernommen: Das Profil gibt es schon, gefragt wird trotzdem */
+  kontakt?: boolean;
   interests: string[];
   kinds: Category[];
   km: number;
@@ -293,10 +295,12 @@ export const demoVisible = (s: State = state) => s.people.some((p) => p.demo);
 export function setDemo(on: boolean) {
   update((s) => {
     const own = s.people.filter((p) => !p.demo), ids = new Set(demoPeople.map((p) => p.id));
-    const people = on ? [...own, ...demoPeople] : own;
+    // Wer schon als Kontakt übernommen ist, erscheint nicht doppelt.
+    const demo = demoPeople.filter((d) => !own.some((p) => p.name === d.name));
+    const people = on ? [...own, ...demo] : own;
     const proposals = s.proposals.filter((p) => !ids.has(p.personId));
     return {
-      people, proposals: on ? [...proposals, ...demoProposals()] : proposals,
+      people, proposals: on ? [...proposals, ...demoProposals().filter((p) => demo.some((d) => d.id === p.personId))] : proposals,
       activeId: people.some((p) => p.id === s.activeId) ? s.activeId : people[0]?.id ?? '',
     };
   });

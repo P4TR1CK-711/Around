@@ -6,6 +6,7 @@ import { PhotoField } from '../../components/form/PhotoField';
 import { dependsOn, useForm } from '../../components/form/useForm';
 import { toast } from '../../components/Toast';
 import { neuePerson } from '../../lib/beispiel';
+import { kontakte } from '../../lib/kontakte';
 import { inPilotArea } from '../../lib/places';
 import { addPerson, firstName, newPerson, personById, update, updatePerson, useStore } from '../../lib/store';
 import { isEmail, name, phone, place, type Rule } from '../../lib/validate';
@@ -76,6 +77,15 @@ export default function ProfilAnlegen() {
   const ort = f.field('ort');
   const relation = f.field('relation');
 
+  // Hat das andere Elternteil das Kind schon angelegt, reicht ein Tipp.
+  const schonDa = kid && !existing ? kontakte(state).find((k) => k.kids) : undefined;
+  const uebernehmen = () => {
+    if (!schonDa) return;
+    addPerson({ ...schonDa, id: newPerson().id });
+    update({ category: 'kinder' });
+    go('05-swipen');
+  };
+
   const save = () => f.submit((x) => {
     const data = {
       name: x.name.trim(), relation: x.relation, phone: x.phone.trim(), cc: x.cc, channel: channel as typeof base.channel, photo,
@@ -117,6 +127,13 @@ export default function ProfilAnlegen() {
       <StepHeader to="back" label={edit ? 'Daten ändern' : invite ? 'Person einladen' : kid ? 'Mein Kind' : 'Profil anlegen'} />
       {invite && <Lead size={16}>Für die Einladung reichen Name und Handynummer.</Lead>}
       {kid && !edit && <Lead size={16}>Der Vorname reicht. Anbieter sehen Name und Alter erst, wenn du dein Kind anmeldest.</Lead>}
+      {schonDa && (
+        <button type="button" className={s.schonDa} onClick={uebernehmen}>
+          <span className={s.schonDaFoto} style={{ backgroundImage: `url("${schonDa.photo}")` }} />
+          <span className={s.schonDaText}><b>{`${schonDa.name}, ${schonDa.age} ist schon bei AROUND`}</b>Beispiel: vom anderen Elternteil angelegt</span>
+          <span className={s.schonDaKnopf}>Übernehmen</span>
+        </button>
+      )}
       <PhotoField photo={photo} name={v.name} onChange={(url) => { setPhoto(url); setFlow({ photo: url || '-' }); }}>
         <p className={s.name}>{v.name.trim() || (kid ? 'Dein Kind' : 'Neue Person')}</p>
         <p className={s.photoHint}>{kid ? 'Ein Foto ist freiwillig. Nur du siehst es.' : 'Ein Foto ist freiwillig.'}</p>

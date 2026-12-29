@@ -5,3 +5,9 @@
   align-self: stretch;
   position: relative;
 }
+
+.schonDa { flex-shrink: 0; align-self: stretch; position: relative; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 0; border-radius: 16px; background: var(--orange-hell); text-align: left; color: var(--dunkel); }
+.schonDaFoto { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: center / cover; }
+.schonDaText { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; font: 400 13px/18px var(--font-text); }
+.schonDaText b { font: 700 15px/20px var(--font-text); }
+.schonDaKnopf { flex-shrink: 0; font: 700 14px/19px var(--font-text); color: var(--orange-dunkel); text-decoration: underline; text-underline-offset: 3px; }

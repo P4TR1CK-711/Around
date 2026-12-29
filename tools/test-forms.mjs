@@ -277,6 +277,29 @@ const flows = {
     if (!(await p.$eval('[data-screen] button[aria-label^="Profilbild"]', (e) => e.style.backgroundImage.includes('data:image/jpeg')))) throw new Error('photo not shown in Konto');
     await h.clickText('[data-screen] button', 'Foto entfernen'); await h.sleep(100); if (await photo()) throw new Error('photo not removed'); await h.expectText('Foto hinzufügen'); await h.noText('Foto entfernen');
   },
+  /** Schon bei AROUND: Rolf und Inge übernehmen, ohne ein Profil anzulegen. */
+  async kontaktUebernehmen(p, h) {
+    const namen = () => p.evaluate(() => Object.values(localStorage).map((v) => { try { return JSON.parse(v).people; } catch { return null; } }).find(Array.isArray).map((x) => x.name + ':' + x.relation + ':' + x.status).join());
+    const ist = async (soll) => { const n = await namen(); if (n !== soll) throw new Error(`people: ${n}, expected ${soll}`); };
+    await account(p, h); await h.pick('Für Oma'); await h.next(); await h.at('a5-wen-unterstuetzt-du'); await h.expectText('Schon bei AROUND');
+    await h.label('Rolf Becker, 66'); await h.expectText('Wer ist Rolf für dich?'); await h.clickText('[role=radio]', 'Opa'); await h.next(); await h.at('a7-einverstaendnis-einholen');
+    await h.expectText('Hallo Opa! Ich habe dich bei AROUND gefunden'); await ist('Rolf Becker:Opa:entwurf');
+    await h.back(); await h.at('a5-wen-unterstuetzt-du'); await h.expectText('Weiter mit Rolf'); await h.clickText('[role=radio]', 'Nachbar'); await h.next(); await h.at('a7-einverstaendnis-einholen'); await h.expectText('Hallo Rolf'); await ist('Rolf Becker:Nachbar:in:entwurf');
+    await h.back(); await h.at('a5-wen-unterstuetzt-du'); await h.label('Sabine Klein, 60'); await h.next(); await h.at('a7-einverstaendnis-einholen'); await ist('Sabine Klein:Freund:in:entwurf');
+    await h.back(); await h.at('a5-wen-unterstuetzt-du'); await h.clickText('[role=radio]', 'jemand anderes'); await h.next(); await h.at('a6-profil-anlegen'); await h.noText('Sabine'); await ist('');
+    await h.goto('a5-wen-unterstuetzt-du'); await h.label('Rolf Becker, 66'); await h.next(); await h.next(); await h.at('a7b-einladung-gesendet'); await h.expectText('steht aus');
+    await h.clickText('button', 'Was Rolf sieht'); await h.at('a8-rolf-stimmt-zu'); await h.clickText('button', 'Ja, ich bin dabei'); await h.at('a7b-einladung-gesendet'); await h.next(); await h.at('05-swipen'); await h.expectText('Passt zu Rolf');
+    await h.goto('a5-wen-unterstuetzt-du'); await h.noText('Rolf'); await h.label('Inge Müller, 86'); await h.next(); await h.at('a7-einverstaendnis-einholen'); await h.next(); await h.at('a7-einverstaendnis-einholen'); await h.expectText('bestätige das Einverständnis');
+    await p.click('[data-screen] input[type="checkbox"]'); await h.next(); await h.at('a7b-einladung-gesendet'); await h.next(); await h.at('05-swipen'); await ist('Inge Müller:Oma:dabei,Rolf Becker:Papa:dabei');
+    await h.goto('15-deine-kontakte'); await h.expectText('Oma Inge'); await h.clickText('button', 'Beispielpersonen zeigen'); await h.sleep(200); if ((await namen()).split('Rolf Becker').length !== 2) throw new Error('Rolf twice');
+  },
+  /** Mein Kind: Hat das andere Elternteil es schon angelegt, reicht ein Tipp. */
+  async kindUebernehmen(p, h) {
+    await h.open('a1-start'); await h.clickText('button', 'Mein Kind'); await h.at('a2-konto-erstellen'); await account(p, h, false, 'a6-profil-anlegen');
+    await h.expectText('Mia, 6 ist schon bei AROUND'); await h.clickText('button', 'Übernehmen'); await h.at('05-swipen'); await h.expectText('Passt zu Mia');
+    await h.goto('a5-wen-unterstuetzt-du'); await h.noText('Mia'); await h.clickText('[role=radio]', 'Mein Kind'); await h.next(); await h.at('a6-profil-anlegen'); await h.noText('Übernehmen');
+    await h.open('p1-personas'); await h.clickText('[data-screen] button', 'Lena Schneider'); await h.at('05-swipen'); await h.goto('a5-wen-unterstuetzt-du'); await h.expectText('Peter'); await h.noText('Rolf', 'Inge');
+  },
   /** Persönliche Daten: Beispielperson und eigenes Konto ändern ohne Passwort, gespeichert wird zurück ins Konto. */
   async datenAendern(p, h) {
     const open = async () => { await h.clickText('button', 'Persönliche Daten'); await h.at('a2b-deine-daten'); await h.noText('Passwort', 'Konto erstellen'); };

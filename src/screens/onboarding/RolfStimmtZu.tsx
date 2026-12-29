@@ -23,7 +23,7 @@ export default function RolfStimmtZu() {
   const via = p.channel === 'Anruf' ? 'Per Anruf' : `Per ${p.channel}`;
   const points = [
     { icon: 'check-b35f00-20', title: 'Du entscheidest', text: 'Jeder Vorschlag ist freiwillig.' },
-    { icon: 'msg-b35f00-20', title: 'Ganz einfach', text: `${via}. Ohne App, ohne Konto, ohne Passwort.` },
+    { icon: 'msg-b35f00-20', title: 'Ganz einfach', text: p.kontakt ? `${via}. Dein Profil bleibt, wie es ist.` : `${via}. Ohne App, ohne Konto, ohne Passwort.` },
     { icon: 'shield-b35f00-20-2', title: 'Deine Daten', text: `${user} sieht deinen Namen, deine Nummer, dein Alter und deinen Wohnort. Ein Anbieter erfährt nur deinen Vornamen, und erst nach deinem Ja.` },
   ];
   const answer = (yes: boolean) => {
