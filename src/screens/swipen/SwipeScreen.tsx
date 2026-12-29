@@ -368,7 +368,7 @@ function preset(patch: () => Partial<State>): ComponentType {
       // Nur beim ersten Besuch: „Zurück“ soll die inzwischen getroffene Auswahl nicht überschreiben.
       if (!history.state?.aroundPreset) {
         update(patch());
-        history.replaceState({ aroundPreset: true }, '');
+        history.replaceState({ ...history.state, aroundPreset: true }, '');
       }
       setReady(true);
     }, []);

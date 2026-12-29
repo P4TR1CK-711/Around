@@ -94,3 +94,10 @@
 @media (max-width: 480px) { .root { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .snap { transition: none; } .round:active { transform: none; } }
 .suggestion { position: relative; display: flex; gap: 10px; justify-content: space-between; align-items: center; min-height: 44px; margin: 0; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--dunkel); color: var(--weiss); font: 700 15px/20px var(--font-text); text-align: left; }
+/* Am Rechner: Ja und Nein stehen immer direkt über der Menüleiste */
+@media (min-width: 1100px) {
+  .root { padding-top: 28px; overflow: clip; }
+  .headerBg { height: 266px; }
+  .photo { flex-basis: 120px; }
+  .actions { position: sticky; z-index: 3; bottom: 84px; margin: 0 -24px -16px; padding: 6px 24px 8px; background: var(--hintergrund); }
+}

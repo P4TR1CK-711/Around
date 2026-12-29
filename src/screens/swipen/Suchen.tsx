@@ -1,4 +1,5 @@
 // 05s Alle Angebote: suchen und filtern, für die gerade gewählte Person
+import { scrolleZu, scrollStand } from '../../lib/scroll';
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
 import { TextInput } from '../../components/form/Fields';
@@ -58,7 +59,7 @@ export default function Suchen() {
   });
   // Nach „Zurück“ wieder an die alte Stelle der Liste
   useEffect(() => {
-    const t = setTimeout(() => scrollTo(0, suche.y), 0);
+    const t = setTimeout(() => scrolleZu(suche.y), 0);
     return () => clearTimeout(t);
   }, []);
 
@@ -75,7 +76,7 @@ export default function Suchen() {
   const chips = filters.filter((f) => f.id !== 'nah' || p.ort?.trim());
 
   const show = (o: Offer) => {
-    set({ y: scrollY });
+    set({ y: scrollStand() });
     update({ offerId: o.id });
     go(o.own ? 'angebot-neu' : `angebot-${o.id}`);
   };

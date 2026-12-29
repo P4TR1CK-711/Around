@@ -1,4 +1,5 @@
 // Gemeinsames Formular für alle Anbieterarten in drei Schritten: 1 Was und für wen, 2 Bild und Themen, 3 Wann, wo und Kosten
+import { nachOben } from '../../../lib/scroll';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../../components/Button';
 import { ChipSelect, Segmented, Stepper, Switch, TextInput } from '../../../components/form/Fields';
@@ -53,6 +54,8 @@ export const startFormFresh = () => { backFromPreview = false; };
 
 type Props = { kind: ProviderKind; header: string; intro?: ReactNode; footnote?: string; phone?: boolean };
 
+const gemerkterSchritt = () => (history.state as { schritt?: number } | null)?.schritt;
+
 export function OfferForm({ kind, header, intro, footnote, phone }: Props) {
   const { go } = useNav();
   const draft = draftFor(kind);
@@ -103,11 +106,24 @@ export function OfferForm({ kind, header, intro, footnote, phone }: Props) {
   // Solange niemand selbst wählt, gilt der Vorschlag zum Titel.
   const [own, setOwn] = useState<string[] | undefined>(draft.interests?.length ? draft.interests : undefined);
   const [checked, setChecked] = useState(false);
-  const [step, setStep] = useState(() => (backFromPreview ? 3 : 1));
-  useEffect(() => { backFromPreview = false; }, []);
+  const [step, setStep] = useState(() => gemerkterSchritt() ?? (backFromPreview ? 3 : 1));
+  useEffect(() => {
+    backFromPreview = false;
+    const start = step, hier = location.hash;
+    const zurueck = () => {
+      if (location.hash !== hier) return;
+      setStep(gemerkterSchritt() ?? start);
+      nachOben();
+    };
+    addEventListener('popstate', zurueck);
+    return () => removeEventListener('popstate', zurueck);
+  }, []);
   const show = (n: number) => {
+    // Jeder Schritt ist ein Eintrag im Browser-Verlauf: „Zurück“ geht einen Schritt zurück und verlässt nicht das Formular.
+    if (n > step) history.pushState({ ...history.state, schritt: n }, '');
+    else if (gemerkterSchritt() === step) return history.back();
     setStep(n);
-    scrollTo(0, 0);
+    nachOben();
   };
   const options = topicOptions(kids);
   const topics = (own ?? suggestTopics(v.title, kids)).filter((t) => (options as readonly string[]).includes(t));

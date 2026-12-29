@@ -144,8 +144,6 @@ export type State = {
   category: Category;
   /** Gewählter Reiter, wenn für ein Kind gesucht wird */
   kidsArt: KidsArt;
-  /** Zuletzt als Lena gewählte Person */
-  lenaPick?: string;
 };
 
 const KEY = 'around-prototyp-v8';

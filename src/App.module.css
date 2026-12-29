@@ -1,15 +1,19 @@
 .stage { min-height: 100%; display: grid; place-items: safe center; padding: 24px; }
 .layout, .allein { display: contents; }
-@media (min-width: 1100px) {
-  .layout { display: flex; justify-content: center; align-items: center; gap: 40px; min-height: 100%; padding: 0 24px; }
-  .layout .stage { min-height: 0; padding-inline: 0; }
-}
 .frame { position: relative; }
-.screen { animation: 300ms ease-out both; }
+.screen { animation: 300ms ease-out backwards; }
 .smart, .dissolve { animation-name: fade; }
 .dissolve { animation-duration: 200ms; }
 .push { animation-name: push; animation-duration: 350ms; }
 .none { animation: none; }
+/* Am Rechner: ein Handy mit fester Größe. Nur der Inhalt darin scrollt, die Menüleiste bleibt unten stehen. */
+@media (min-width: 1100px) {
+  .layout { display: flex; justify-content: center; align-items: safe center; gap: clamp(24px, 4vw, 64px); min-height: 100%; padding: 16px 24px; }
+  .layout .stage { flex-shrink: 0; min-height: 0; padding: 0; }
+  .layout .frame { width: 410px; height: 864px; border: 10px solid var(--dunkel); border-radius: 52px; background: var(--hintergrund); overflow: hidden; transform: translateZ(0); box-shadow: 0 24px 60px #33213f33; }
+  .layout .screen { height: 100%; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .layout .screen > * { min-height: 100%; max-width: calc(390px / var(--zoom, 1)); border-radius: 0; box-shadow: none; }
+}
 .missing { font: 600 15px/1.4 var(--font-text); color: var(--dunkel); }
 @keyframes fade { from { opacity: 0.4; } }
 @keyframes push { from { opacity: 0.4; transform: translateX(60px); } }

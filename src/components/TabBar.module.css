@@ -5,3 +5,5 @@
 .icon { width: 58px; height: 34px; border-radius: 999px; }
 .active .icon { padding: 4px 16px; background: var(--orange-hell); }
 .small { padding: 4px 16px; }
+/* Am Rechner bleibt die Leiste im Handyrahmen unten stehen */
+@media (min-width: 1100px) { .bar { position: fixed; z-index: 4; } }

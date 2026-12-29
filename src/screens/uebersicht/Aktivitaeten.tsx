@@ -6,7 +6,6 @@ import { TabBar } from '../../components/TabBar';
 import { toast } from '../../components/Toast';
 import { offerById, whenText } from '../../lib/offers';
 import { photoOf, userPhoto } from '../../lib/live';
-import { enterPersona } from '../../lib/personas';
 import { isPast, statusText } from '../../lib/status';
 import { currentProposal, firstName, toggleSaved, update, updateProposal, userName, useStore, type Person } from '../../lib/store';
 import { isJob, jobStand } from '../swipen/accept';
@@ -37,7 +36,7 @@ function stand({ p, person, date, offer }: Eintrag) {
 
 export default function Aktivitaeten() {
   const state = useStore();
-  const { go } = useNav();
+  const { go, als } = useNav();
   const { zu, detail } = useOeffnen();
   // Unbeantwortete Vorschläge an einen selbst gehen vor. Sonst bestimmt der zuletzt angesehene den Reiter, damit „Zurück“ wieder dort landet.
   const [tab, setTab] = useState<Gruppe>(() => {
@@ -81,8 +80,7 @@ export default function Aktivitaeten() {
     // Die Demo-Person Rolf hat eine eigene Ansicht, alle anderen zeigen die Handy-Vorschau
     if (state.persona && e.person.id === 'rolf') {
       update({ proposalId: e.p.id });
-      enterPersona('rolf');
-      go('r1-fuer-mich');
+      als('rolf');
     } else zu(e, '10-rolf-zusagen-oder-absagen');
   };
   /** Ein Vorschlag an mich selbst, den ich noch beantworten muss */

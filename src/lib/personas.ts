@@ -8,12 +8,17 @@ import { offerById } from './offers';
 import { demoPeople, getState, initial, newPerson, update, type PersonaId, type Person, type Proposal, type Published, type State } from './store';
 
 /** Die fünf Personas aus dem Projekt „DigEn“ (AROUND_CS2_Personas). Andere Beispielpersonen gibt es im Prototyp nicht. */
-export const personas: { id: PersonaId; name: string; age: number; photo: string; type: string; text: string; start: string }[] = [
-  { id: 'lena', name: 'Lena Schneider', age: 36, photo: lenaPhoto, type: 'Sucht für andere aus', text: 'Projektmanagerin und Mutter mit wenig Zeit. Sucht für ihre Tochter Mia, für Oma Inge und Papa Rolf.', start: '05-swipen' },
-  { id: 'rolf', name: 'Rolf Becker', age: 66, photo: rolfPhoto, type: 'Bekommt Vorschläge', text: 'Seit zwei Jahren in Rente. Kommt mit, wenn ihn jemand mitnimmt, sucht aber nicht selbst.', start: 'r1-fuer-mich' },
-  { id: 'inge', name: 'Inge Müller', age: 86, photo: ingePhoto, type: 'Ohne Smartphone, per Anruf', text: 'Mag Karten, Musik und Gesellschaft. Lena ruft sie an und liest die Vorschläge vor.', start: 'd5-lena-ruft-oma-inge-an' },
-  { id: 'sabine', name: 'Sabine Klein', age: 60, photo: sabinePhoto, type: 'Sucht für sich selbst', text: 'Arbeitet in der Bank, bald in Rente. Will Neues ausprobieren und ab und zu helfen.', start: '05-swipen' },
-  { id: 'peter', name: 'Peter Schmitt', age: 70, photo: peterPhoto, type: 'Bietet etwas an', text: 'Im Vorstand des Sportvereins. Sucht Mitmacher und helfende Hände.', start: '13-verein-uebersicht' },
+export const personas: { id: PersonaId; name: string; age: number; photo: string; type: string; text: string; start: string; siehst: string; probier: string[] }[] = [
+  { id: 'lena', name: 'Lena Schneider', age: 36, photo: lenaPhoto, type: 'Sucht für andere aus', text: 'Projektmanagerin und Mutter mit wenig Zeit. Sucht für ihre Tochter Mia, für Oma Inge und Papa Rolf.', start: '05-swipen',
+    siehst: 'Die Wischkarten. Oben wählt Lena, für wen sie sucht: Mia, Oma Inge oder Papa Rolf.', probier: ['Oben auf „Papa Rolf“ tippen.', 'Bei einer Karte auf „Ja“ tippen oder nach rechts wischen.', 'Den Vorschlag abschicken. Danach als Rolf antworten.'] },
+  { id: 'rolf', name: 'Rolf Becker', age: 66, photo: rolfPhoto, type: 'Bekommt Vorschläge', text: 'Seit zwei Jahren in Rente. Kommt mit, wenn ihn jemand mitnimmt, sucht aber nicht selbst.', start: 'r1-fuer-mich',
+    siehst: 'Die Vorschläge, die Lena für ihn ausgesucht hat. Rolf muss nichts suchen, nur antworten.', probier: ['Den Vorschlag von Lena lesen.', '„Annehmen“, „Ablehnen“ oder einen anderen Tag wählen.', 'Zu Lena wechseln: Unter „Termine“ steht seine Antwort.'] },
+  { id: 'inge', name: 'Inge Müller', age: 86, photo: ingePhoto, type: 'Ohne Smartphone, per Anruf', text: 'Mag Karten, Musik und Gesellschaft. Lena ruft sie an und liest die Vorschläge vor.', start: 'd5-lena-ruft-oma-inge-an',
+    siehst: 'Lenas Handy beim Anruf. Inge hat kein Smartphone, deshalb liest Lena ihr den Vorschlag vor.', probier: ['Die kurze Anleitung für das Gespräch lesen.', 'Einen Tag wählen, der Inge passt.', 'Eintragen, was Inge am Telefon sagt.'] },
+  { id: 'sabine', name: 'Sabine Klein', age: 60, photo: sabinePhoto, type: 'Sucht für sich selbst', text: 'Arbeitet in der Bank, bald in Rente. Will Neues ausprobieren und ab und zu helfen.', start: '05-swipen',
+    siehst: 'Die Wischkarten für sie selbst: Aktivitäten, kleine Jobs, Ehrenamt und Vereine.', probier: ['Oben zwischen Aktivitäten, Jobs und Ehrenamt wechseln.', 'Mit „Ja“ zusagen oder mit „Nein“ weiterblättern.', 'Peters Einladung öffnen und beantworten.'] },
+  { id: 'peter', name: 'Peter Schmitt', age: 70, photo: peterPhoto, type: 'Bietet etwas an', text: 'Im Vorstand des Sportvereins. Sucht Mitmacher und helfende Hände.', start: '13-verein-uebersicht',
+    siehst: 'Die Übersicht seines Vereins: eigene Angebote und wer zugesagt hat.', probier: ['Unten auf „Erstellen“ tippen.', 'In drei kurzen Schritten ein Angebot einstellen.', 'Danach findet Lena es beim Wischen für Papa Rolf.'] },
 ];
 
 const sabine = (): Person => ({
@@ -46,8 +51,6 @@ export function enterPersona(id: PersonaId) {
   const s = getState();
   if (!s.persona && s.user.kontakt) localStorage.setItem(OWN, JSON.stringify(s));
   const fresh = !s.persona;
-  // Als Lena zuletzt gewählte Person merken, damit man beim Zurückkommen wieder bei ihr ist
-  const lenaPick = fresh ? undefined : s.persona === 'lena' ? s.activeId : s.lenaPick;
   const world: State = fresh ? { ...initial(), published: peterOffers() } : s;
   if (fresh) world.proposals = [...world.proposals, forSabine()];
   const [mia, rolf, inge] = ['mia', 'rolf', 'inge'].map((x) => (fresh ? undefined : s.people.find((p) => p.id === x)) ?? demoPeople.find((p) => p.id === x)!);
@@ -55,7 +58,7 @@ export function enterPersona(id: PersonaId) {
   const lena = { vorname: 'Lena Schneider', kontakt: 'lena.schneider@mail.de', photo: lenaPhoto };
   const me = s.people.find((x) => x.id === 'ich' && x.name === 'Sabine Klein') ?? sabine();
   const byId: Record<PersonaId, Partial<State>> = {
-    lena: { role: 'angehoerige', user: lena, people: [mia, inge, rolf], activeId: lenaPick && ['mia', 'inge', 'rolf'].includes(lenaPick) ? lenaPick : 'mia' },
+    lena: { role: 'angehoerige', user: lena, people: [mia, inge, rolf], activeId: 'mia' },
     rolf: { role: 'empfaenger', user: lena, people: [mia, inge, rolf], activeId: 'rolf' },
     inge: { role: 'angehoerige', user: lena, people: [mia, inge, rolf], activeId: 'inge', proposalId: world.proposals.find((x) => x.personId === 'inge' && x.status === 'anruf')?.id ?? world.proposals.find((x) => x.personId === 'inge')?.id ?? '' },
     sabine: { role: 'selbst', user: { vorname: p.name, kontakt: 'sabine.klein@mail.de', photo: sabinePhoto }, people: [me], activeId: 'ich' },
@@ -64,7 +67,9 @@ export function enterPersona(id: PersonaId) {
       provider: { kind: 'verein', name: club, register: 'VR 1910', contact: p.name, email: 'peter.schmitt@mail.de', phone: '06841 12345', cc: '49', ort: 'Homburg', plan: 'Verein', verified: true },
     },
   };
-  update({ ...world, ...byId[id], lenaPick, persona: id, category: 'aktivitaet', loggedIn: true, loggedOut: false });
+  // Peters Verein gehört nur Peter: Alle anderen bieten höchstens selbst etwas an
+  const provider = s.persona === id ? s.provider : null;
+  update({ ...world, provider, ...byId[id], persona: id, category: 'aktivitaet', kidsArt: 'einmal', loggedIn: true, loggedOut: false });
 }
 
 /** Eigenes Konto wiederherstellen, das beim Wechsel in eine Persona gesichert wurde. `match` prüft die Zugangsdaten. */
