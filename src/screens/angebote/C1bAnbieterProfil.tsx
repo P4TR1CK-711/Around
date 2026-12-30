@@ -6,8 +6,9 @@ import { dependsOn, useForm } from '../../components/form/useForm';
 import { toast } from '../../components/Toast';
 import { getState, update, type ProviderKind } from '../../lib/store';
 import { email, name, phone, place, text, type Rule } from '../../lib/validate';
+import { PLUS, preis } from '../../data/angebote/preise';
 import { useNav } from '../../nav';
-import { chosenKind } from './parts/offer';
+import { chosenKind, SIGNUP_KEY } from './parts/offer';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { StepHeader } from './parts/StepHeader';
 import { Heading, Lead } from './parts/Text';
@@ -35,6 +36,8 @@ export default function C1bAnbieterProfil() {
   const old = provider?.kind === kind ? provider : null;
   const privat = kind === 'privat', verein = kind === 'verein', kommune = kind === 'kommune';
   const vor = anbieterDaten(kind);
+  // Auf der Preisseite gewählt: wird mit dieser Anmeldung gebucht.
+  const buchen = privat && sessionStorage.getItem(SIGNUP_KEY) === PLUS;
   const f = useForm(
     {
       name: old?.name ?? (privat ? user.vorname : vor.name ?? ''),
@@ -75,11 +78,13 @@ export default function C1bAnbieterProfil() {
           phone: v.phone.trim(),
           cc: v.cc,
           ort: v.ort.trim(),
-          plan: old?.plan ?? '',
+          plan: buchen ? PLUS : old?.plan ?? '',
           verified: geprueft,
         },
       }));
-      if (geaendert) toast(`Name oder ${kommune ? 'Fachbereich' : 'Registernummer'} geändert: Die Prüfung beginnt neu.`);
+      sessionStorage.removeItem(SIGNUP_KEY);
+      if (buchen) toast(`${PLUS} ist gebucht (Beispiel, es wird nichts berechnet).`);
+      else if (geaendert) toast(`Name oder ${kommune ? 'Fachbereich' : 'Registernummer'} geändert: Die Prüfung beginnt neu.`);
       else if (geprueft) toast('Gespeichert.');
       go(privat || geprueft ? '13-verein-uebersicht' : 'e1-preise-fuer-anbieter');
     });
@@ -89,6 +94,7 @@ export default function C1bAnbieterProfil() {
       <StepHeader back="c1-wer-bietet-an" label={t.header} progress={privat ? undefined : { current: 1, total: 3 }} />
       <Heading size={26}>{t.title}</Heading>
       <Lead size={15}>{t.lead}</Lead>
+      {buchen && <Lead size={15}>{`Mit „Weiter“ buchst du ${PLUS} (${preis.plus} pro Monat).`}</Lead>}
       <div className={s.fields}>
         <TextInput {...f.field('name')} placeholder={kommune ? 'z. B. Stadt Homburg' : undefined} hint={privat ? 'Andere sehen nur deinen Vornamen und den ersten Buchstaben des Nachnamens.' : undefined} label={privat ? 'Vor- und Nachname' : kommune ? 'Name der Gemeinde oder Stadt' : verein ? 'Vereinsname' : 'Firmenname'} autoComplete={privat ? 'name' : 'organization'} maxLength={80} />
         {!privat && (

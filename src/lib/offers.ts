@@ -23,7 +23,7 @@ export const kidsArten: { id: KidsArt; label: string; single: string }[] = [
 const files = import.meta.glob<string>('../assets/offers/*.{jpg,webp,png}', { eager: true, import: 'default' });
 const photos = Object.fromEntries(Object.entries(files).map(([p, url]) => [p.split('/').pop()!.replace(/\.\w+$/, ''), url]));
 
-export type Offer = OfferItem & { photo: string; own?: boolean; online?: boolean; seats?: number; /** Kein Wohnort bekannt: keine Entfernung zeigen */ noKm?: boolean; /** Volle Adresse, nur bei privaten Angeboten: erst nach der Zusage zeigen */ address?: string };
+export type Offer = OfferItem & { photo: string; own?: boolean; online?: boolean; /** Anbieter von AROUND geprüft: zeigt das Siegel */ geprueft?: boolean; seats?: number; /** Kein Wohnort bekannt: keine Entfernung zeigen */ noKm?: boolean; /** Volle Adresse, nur bei privaten Angeboten: erst nach der Zusage zeigen */ address?: string };
 
 const everyText = { woche: 'Jeden', zweiwochen: 'Alle zwei Wochen am', monat: 'Einmal im Monat, erster Termin' };
 /** „Jeden Dienstag, 18:00 bis 19:30 Uhr, ab 5. Januar“ */
@@ -60,11 +60,11 @@ const fromPublished = (p: Published, teen = false): Offer => {
     id: p.id, category: kids || teenJob ? 'kinder' : category, art: teenJob ? 'job' : kids ? (p.audience === 'gemeinsam' ? 'zusammen' : every ? 'hobby' : 'einmal') : undefined, ages: teenJob ? [p.minAge!, 17] : kids ? p.ages : undefined, title: p.title, org: privat ? shortName(p.org) : p.org, place: privat ? town() : p.place, address: privat ? p.place : undefined, km: 1,
     inDays: job || every ? undefined : days, time: job || every ? undefined : p.time, end: job || every ? undefined : p.end || undefined, regular: job ? regular : every, ride: p.ride,
     price: job ? `${p.wage.replace('.', ',')} € pro Stunde` : p.price ? `${p.price.replace('.', ',')} €` : 'Kostenlos', interests: p.interests?.length ? (p.interests as OfferItem['interests']) : offers.find((o) => o.id === p.gallery)?.interests ?? [], about: p.description || 'Neues Angebot aus deiner Nähe.',
-    needs: p.requirements.join(', ') || 'Keine besonderen Voraussetzungen.', hint: 'Etwas Neues in der Nähe', photo: p.photos[0] || photos[p.gallery ?? (job ? 'j23' : 'a18')] || fallback, own: true, online: p.online && !p.paused, seats: job ? undefined : p.seats,
+    needs: p.requirements.join(', ') || 'Keine besonderen Voraussetzungen.', hint: 'Etwas Neues in der Nähe', photo: p.photos[0] || photos[p.gallery ?? (job ? 'j23' : 'a18')] || fallback, own: true, online: p.online && !p.paused, geprueft: !!p.online && !privat, seats: job ? undefined : p.seats,
   };
 };
 
-const all: Offer[] = offers.map((o) => ({ ...o, photo: photos[o.id] ?? fallback }));
+const all: Offer[] = offers.map((o) => ({ ...o, photo: photos[o.id] ?? fallback, geprueft: true }));
 
 /** Alle Angebote: eigene veröffentlichte zuerst, dann die festen. Entfernung vom Wohnort von `p` aus. */
 export const allOffers = (s: State = getState(), p: Person = activePerson(s)): Offer[] => [...s.published.map((x) => fromPublished(x, p.kids)), ...all].map((o) => ({ ...o, km: distance(p.ort, o.place, o.km), noKm: !p.ort?.trim() }));

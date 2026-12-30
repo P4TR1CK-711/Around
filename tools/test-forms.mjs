@@ -208,6 +208,30 @@ const flows = {
     await h.setDate('Erster Termin', day); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('c5-geschafft'); await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht');
     if ((await p.$$('[aria-label="Testkurs Aquarell kopieren"]')).length !== 2) throw new Error('copy not published as second offer');
   },
+  /** Preise laut Präsentation; 2 Angebote kostenlos, das dritte erst mit Privat Plus, zurück nur mit höchstens 2. */
+  async privatPlus(p, h) {
+    const day = new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10);
+    const plan = () => p.evaluate(() => JSON.parse(localStorage.getItem('around-prototyp-v8')).provider.plan);
+    const signUp = async () => { await h.type('Vor- und Nachname', 'Jo Kern'); await h.type('Telefon', '0171 2345678'); await h.type('Ort', 'Homburg'); await h.next(); await h.at('13-verein-uebersicht'); };
+    const create = async (t) => { await h.goto('c2-privatperson-bingo-abend'); await h.type('Titel', t); await h.type('Worum geht es', 'Wir treffen uns und machen etwas Schönes.'); await toStep3(h); await h.setDate('Datum', day); await h.setDate('Uhrzeit', '10:00'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.next(); await h.at('c5-geschafft'); };
+    const overview = async () => { await h.clickText('button', 'Zur Übersicht'); await h.at('13-verein-uebersicht'); };
+    await account(p, h); await h.goto('c1-wer-bietet-an'); await h.expectText('5,99 €'); await h.expectText('100 €'); await h.noText('60 €'); await h.pick('Privatperson'); await h.next(); await signUp();
+    await h.goto('e1-preise-fuer-anbieter'); for (const x of ['0 €', '5,99 €', '100 €', '25 €', '1.200 €']) await h.expectText(x); await h.noText('60 €');
+    await create('Spieleabend'); await overview(); await create('Gartenhilfe'); await h.expectText('Privat Plus ansehen'); await overview();
+    await h.clickText('button', 'Angebot erstellen'); await h.at('13-verein-uebersicht'); await h.expectText('höchstens 2 Angebote'); await h.expectText('Privat Plus ansehen');
+    await h.label('Spieleabend kopieren'); await h.at('c2-privatperson-bingo-abend'); await h.expectText('Du hast schon 2 Angebote');
+    await h.clickText('button', 'Privat Plus ansehen'); await h.at('e1-preise-fuer-anbieter'); await h.expectText('Privat Plus buchen'); await h.next(); await h.at('13-verein-uebersicht');
+    if ((await plan()) !== 'Privat Plus') throw new Error('plan not booked');
+    await create('Lesekreis'); await overview(); await h.expectText('Lesekreis');
+    await h.goto('e1-preise-fuer-anbieter'); await h.expectText('Zurück zur Übersicht'); await h.pick('Privatperson'); await h.expectText('Zu kostenlos wechseln'); await h.next(); await h.at('e1-preise-fuer-anbieter'); await h.expectError('bis nur noch 2 übrig sind');
+    if ((await plan()) !== 'Privat Plus') throw new Error('switched to free with 3 offers');
+    await h.goto('13-verein-uebersicht'); await h.label('Lesekreis löschen'); await h.clickText('button', 'Ja, löschen'); await h.sleep(100);
+    await h.goto('e1-preise-fuer-anbieter'); await h.pick('Privatperson'); await h.next(); await h.at('13-verein-uebersicht');
+    if ((await plan()) !== 'Privatperson') throw new Error('switch to free not saved');
+    // Ohne Anmeldung gewählt: der Plan übersteht die Anmeldung.
+    await h.open('e1-preise-fuer-anbieter'); await h.pick('Privat Plus'); await h.expectText('Als Privatperson anmelden'); await h.next(); await h.at('c1b-anbieter-profil'); await h.expectText('buchst du Privat Plus'); await p.reload(); await h.at('c1b-anbieter-profil'); await signUp();
+    if ((await plan()) !== 'Privat Plus') throw new Error('plan lost during sign-up');
+  },
   async firma(p, h) {
     await h.open('c3-unternehmen-minijob'); await h.type('Stelle', 'Aushilfe Kasse'); await h.type('Worum geht es', 'Du sitzt an der Kasse und hilfst beim Einpacken.'); await toStep3(h); await h.type('Arbeitsort', 'Homburg'); await h.type('Umfang', '20'); await h.type('Lohn', '10'); await h.next(); await h.expectError('Mindestlohn');
     await h.type('Lohn', '15,50'); await h.expectText('über der Minijob-Grenze'); await h.type('Umfang', '6'); await h.next(); await h.at('c4-vorschau-und-pruefung'); await h.expectText('Aushilfe Kasse');
@@ -277,6 +301,11 @@ const flows = {
     if (!(await p.$eval('[data-screen] button[aria-label^="Profilbild"]', (e) => e.style.backgroundImage.includes('data:image/jpeg')))) throw new Error('photo not shown in Konto');
     await h.clickText('[data-screen] button', 'Foto entfernen'); await h.sleep(100); if (await photo()) throw new Error('photo not removed'); await h.expectText('Foto hinzufügen'); await h.noText('Foto entfernen');
   },
+  /** Siegel: auf geprüften Angeboten und beim geprüften Verein sichtbar. */
+  async siegel(p, h) {
+    await h.open('angebot-a01'); await h.expectText('Geprüfter Anbieter');
+    await h.goto('p1-personas'); await h.clickText('button', 'Peter Schmitt'); await h.sleep(300); await h.goto('13-verein-uebersicht'); await h.expectText('Geprüfter Anbieter');
+  },
   /** Sterne: Rolfs Bewertung zählt beim Angebot mit; der Filter „Gut bewertet“ greift. */
   async bewertung(p, h) {
     await h.open('16-deine-naechsten-aktivitaeten');
@@ -344,11 +373,11 @@ const res = await run(Object.keys(flows).filter((f) => !want.length || want.incl
     /** Title of the top swipe card, '' when the deck is empty. */
     async card() { return page.evaluate(() => document.querySelector('[aria-label*="Pfeil rechts"]')?.getAttribute('aria-label').split('. Enter')[0] ?? ''); },
     async drag(dx) { const b = await (await page.$('[aria-label*="Pfeil rechts"]')).boundingBox(); const x = b.x + b.width / 2, y = b.y + 120; await page.mouse.move(x, y); await page.mouse.down(); for (let i = 1; i <= 8; i++) { await page.mouse.move(x + (dx * i) / 8, y); await h.sleep(12); } await page.mouse.up(); await h.sleep(500); },
-    async noText(...names) { const t = await page.$eval('[data-screen]', (e) => e.innerText + ' ' + [...e.querySelectorAll('input,textarea')].map((i) => i.value).join(' ')); for (const n of names) if (new RegExp(`\\b${n}`, 'i').test(t)) throw new Error(`"${n}" must not appear on ${await page.$eval('[data-screen]', (e) => e.dataset.screen)}`); },
+    async noText(...names) { const t = await page.$eval('[data-screen]', (e) => e.innerText.replace(/\u00a0/g, ' ') + ' ' + [...e.querySelectorAll('input,textarea')].map((i) => i.value).join(' ')); for (const n of names) if (new RegExp(`\\b${n}`, 'i').test(t)) throw new Error(`"${n}" must not appear on ${await page.$eval('[data-screen]', (e) => e.dataset.screen)}`); },
     async errors() { return page.$$eval('[role="alert"]', (e) => e.map((x) => x.textContent)); },
     async expectError(part) { const e = await h.errors(); if (!e.some((x) => x.includes(part))) throw new Error(`no error "${part}" (have: ${e.join(' | ') || 'none'})`); },
     async expectErrors(parts) { for (const x of parts) await h.expectError(x); },
-    async expectText(t) { const ok = await page.$eval('[data-screen]', (e, t) => e.innerText.toLowerCase().includes(t.toLowerCase()) || [...e.querySelectorAll('input,textarea')].some((i) => i.value.includes(t)), t); if (!ok) throw new Error(`text "${t}" not on screen`); },
+    async expectText(t) { const ok = await page.$eval('[data-screen]', (e, t) => e.innerText.replace(/\u00a0/g, ' ').toLowerCase().includes(t.toLowerCase()) || [...e.querySelectorAll('input,textarea')].some((i) => i.value.includes(t)), t); if (!ok) throw new Error(`text "${t}" not on screen`); },
     async clickText(sel, text) { const ok = await page.evaluate((s, t) => { const el = [...document.querySelectorAll(s)].find((x) => x.textContent.includes(t)); el?.click(); return !!el; }, sel, text); if (!ok) throw new Error(`no ${sel} with "${text}"`); await new Promise((r) => setTimeout(r, 40)); },
   };
   const errs = []; page.removeAllListeners('pageerror'); page.on('pageerror', (e) => errs.push(e.message));

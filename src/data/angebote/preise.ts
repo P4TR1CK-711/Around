@@ -1,18 +1,24 @@
 import type { PricePlanData } from './types';
 
+/** Preise, die an mehreren Stellen stehen. */
+export const preis = { plus: '5,99 €', verein: '100 €', firma: '25 €', kommune: '1.200 €' };
+/** Titel des bezahlten Plans für Privatpersonen; so steht er auch in `provider.plan`. */
+export const PLUS = 'Privat Plus';
+
 // E1 Preise für Anbieter
 export const preise = {
   headerLabel: 'Preise für Anbieter',
   title: 'Was kostet AROUND?',
-  lead: 'Für Familien und alle, die suchen, ist AROUND immer kostenlos. Du zahlst erst, wenn wir dein Angebot geprüft haben, per Rechnung.',
+  lead: 'Suchen ist für alle immer kostenlos. Zahlen musst du erst, wenn wir dein Angebot geprüft haben, per Rechnung.',
   plans: [
-    { icon: 'user-5b3fa8-22', title: 'Privatperson', text: 'Nachbarschaftsangebote, bis 2 gleichzeitig', price: '0 €', unit: 'kostenlos' },
-    { icon: 'users-6e6475-24', title: 'Verein', text: 'Unbegrenzt Angebote, Vereinsprofil, Statistik', price: '60 €', unit: 'pro Jahr', badge: 'BELIEBT', featured: true },
-    { icon: 'store-5b3fa8-22', title: 'Unternehmen', text: 'Minijobs & Firmen-Ehrenamt, 30 Tage sichtbar', price: '25 €', unit: 'pro Anzeige' },
-    { icon: 'building-5b3fa8-22', title: 'Kommune', text: 'Quartiers-Dashboard, eigene Angebote, Berichte', price: '1.200 €', unit: 'pro Jahr' },
+    { icon: 'user-5b3fa8-22', title: 'Privatperson', text: 'Angebote für Nachbarn, bis 2 gleichzeitig', price: '0 €', unit: 'kostenlos' },
+    { icon: 'user-5b3fa8-22', title: PLUS, text: 'Mehr als 2 Angebote gleichzeitig', price: preis.plus, unit: 'pro Monat' },
+    { icon: 'users-6e6475-24', title: 'Verein', text: 'Angebote ohne Limit, Vereinsprofil, Zusagen im Blick', price: preis.verein, unit: 'pro Jahr', badge: 'BELIEBT', featured: true },
+    { icon: 'store-5b3fa8-22', title: 'Unternehmen', text: 'Jobs und Minijobs, 30 Tage sichtbar', price: preis.firma, unit: 'pro Anzeige' },
+    { icon: 'building-5b3fa8-22', title: 'Kommune', text: 'Quartiers-Dashboard, eigene Angebote, Berichte', price: preis.kommune, unit: 'pro Jahr' },
   ] satisfies PricePlanData[],
   provisionIcon: 'euro-5b3fa8-18',
-  provision: 'Bezahlte Events (z. B. Kurs 15 €): 10 % Provision, nur wenn jemand teilnimmt.',
+  provision: 'Bezahlte Events (z. B. Kurs 15 €): 10 % Provision, nur wenn jemand teilnimmt.',
 };
 
 // E2 Anbieter verifizieren

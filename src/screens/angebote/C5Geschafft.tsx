@@ -2,9 +2,10 @@
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { toast } from '../../components/Toast';
+import { PLUS } from '../../data/angebote/preise';
 import { useStore } from '../../lib/store';
 import { useNav } from '../../nav';
-import { formRoute, limitReached, LIMIT_TEXT, NEW_KEY } from './parts/offer';
+import { formRoute, limitReached, LIMIT_TEXT, NEW_KEY, PICK_KEY } from './parts/offer';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { Heading, Lead } from './parts/Text';
 import s from './C5Geschafft.module.css';
@@ -50,7 +51,9 @@ export default function C5Geschafft() {
       <Spacer />
       {full && <p className={s.note}>{LIMIT_TEXT}</p>}
       <Button kind="primary" className={s.btn} to="13-verein-uebersicht">Zur Übersicht</Button>
-      {!full && <Button kind="secondary" className={s.btn} onClick={() => go(formRoute[item.kind])}>Noch ein Angebot</Button>}
+      {full
+        ? <Button kind="secondary" className={s.btn} onClick={() => { sessionStorage.setItem(PICK_KEY, PLUS); go('e1-preise-fuer-anbieter'); }}>{`${PLUS} ansehen`}</Button>
+        : <Button kind="secondary" className={s.btn} onClick={() => go(formRoute[item.kind])}>Noch ein Angebot</Button>}
       <Button kind="secondary" className={s.btn} onClick={share}>Link teilen</Button>
       <p className={s.note}>Im Prototyp führt der Link zur Startseite von AROUND.</p>
     </ScreenFrame>

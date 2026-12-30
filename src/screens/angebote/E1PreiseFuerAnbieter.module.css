@@ -27,3 +27,4 @@
 }
 .list { flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; gap: 10px; }
 .btn { flex-shrink: 0; align-self: stretch; }
+.hinweis { flex-shrink: 0; align-self: stretch; position: relative; padding: 10px 12px; border-radius: 12px; background: var(--orange-hell); font: 600 14px/19px var(--font-text); color: var(--orange-dunkel); }

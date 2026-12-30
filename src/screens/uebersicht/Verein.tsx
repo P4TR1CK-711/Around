@@ -8,12 +8,13 @@ import { clearDrafts } from '../../components/form/useForm';
 import { TextInput } from '../../components/form/Fields';
 import { toast } from '../../components/Toast';
 import { vereinAngebote, vereinAngeboteTitel, vereinButton, vereinKennzahlen, vereinKopf, vereinNeuigkeit } from '../../data/uebersicht/verein';
+import { PLUS } from '../../data/angebote/preise';
 import { avatar } from '../../lib/live';
 import { categories, offerById, shortDate, whenText } from '../../lib/offers';
 import { firstName, getState, personById, update, updateProposal, useStore, type Published } from '../../lib/store';
 import { useNav } from '../../nav';
 import { audienceText } from '../angebote/parts/Audience';
-import { formRoute, LIMIT_TEXT, limitReached, plaetze } from '../angebote/parts/offer';
+import { formRoute, LIMIT_TEXT, limitReached, PICK_KEY, plaetze } from '../angebote/parts/offer';
 import s from './Verein.module.css';
 
 export const routes = { '13-verein-uebersicht': Verein };
@@ -56,7 +57,8 @@ function OwnOffer({ item, online }: { item: Published; online: boolean }) {
   };
   // Als neues Angebot: ohne Kennung und ohne Termin.
   const copy = () => {
-    if (limitReached(item.kind)) return toast(LIMIT_TEXT);
+    // Der Grenz-Screen erklärt das Limit und führt zu Privat Plus.
+    if (limitReached(item.kind)) return go(formRoute[item.kind]);
     const { id: _, org: __, online: ___, paused: ____, ...draft } = item;
     clearDrafts();
     update({ offer: { ...draft, date: '' } });
@@ -178,6 +180,7 @@ export default function Verein() {
         <div className={s.kopfText}>
           <p className={s.begruessung}>{provider ? `Hallo ${firstName(provider.contact)}` : vereinKopf.greeting}</p>
           <p className={s.verein}>{provider ? provider.name : vereinKopf.club}</p>
+          {provider?.verified && provider.kind !== 'privat' && <p className={s.geprueft}>Geprüfter Anbieter</p>}
         </div>
         <div className={`${s.pill} ${s.pillOrange}`}>
           <p className={s.pillText}>{provider ? badges[provider.kind] : vereinKopf.badge}</p>
@@ -221,7 +224,12 @@ export default function Verein() {
         </div>
       ))}
       <div className={s.spacer} />
-      {limit && provider && limitReached(provider.kind) && <p className={s.hinweis} role="alert">{LIMIT_TEXT}</p>}
+      {limit && provider && limitReached(provider.kind) && (
+        <>
+          <p className={s.hinweis} role="alert">{LIMIT_TEXT}</p>
+          <button type="button" className={s.leise} onClick={() => { sessionStorage.setItem(PICK_KEY, PLUS); go('e1-preise-fuer-anbieter'); }}>{`${PLUS} ansehen`}</button>
+        </>
+      )}
       <Button kind="lila" className={s.btn} onClick={erstellen}>{vereinButton}</Button>
       {provider && <button type="button" className={s.leise} onClick={() => go('c1-wer-bietet-an')}>Als jemand anderes anbieten</button>}
       {provider?.kind === 'privat' && people.length > 0 && <button type="button" className={s.leise} onClick={suchen}>Zurück zu meinen Vorschlägen</button>}

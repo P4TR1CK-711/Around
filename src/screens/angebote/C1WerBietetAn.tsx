@@ -7,7 +7,7 @@ import { werBietetAn as d } from '../../data/angebote/angebot';
 import { getState, update, type ProviderKind } from '../../lib/store';
 import { useNav } from '../../nav';
 import { Notice } from './parts/Notice';
-import { chooseKind, formRoute, KOMMUNE_KEY } from './parts/offer';
+import { chooseKind, formRoute, PICK_KEY } from './parts/offer';
 import { OptionCard } from './parts/OptionCard';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { StepHeader } from './parts/StepHeader';
@@ -41,7 +41,7 @@ export default function C1WerBietetAn() {
         <p className={s.priceText}>{d.priceLink.text}</p>
         <span className={s.icon}><Icon name={d.priceLink.chevron} /></span>
       </Tap>
-      <button type="button" className={s.kommune} onClick={() => { sessionStorage.setItem(KOMMUNE_KEY, '1'); go(d.priceLink.to); }}>{d.kommuneLink}</button>
+      <button type="button" className={s.kommune} onClick={() => { sessionStorage.setItem(PICK_KEY, 'Kommune'); go(d.priceLink.to); }}>{d.kommuneLink}</button>
       <Spacer />
       <Button kind="primary" className={s.btn} onClick={next}>{d.action}</Button>
     </ScreenFrame>

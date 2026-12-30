@@ -89,7 +89,10 @@ function OfferDetail({ id }: { id?: string }) {
       <div>
         <h1 className={s.title}>{o.title}</h1>
         <p className={s.org}>{o.org}</p>
-        <Sterne offer={o} lang className={s.sterne} />
+        <div className={s.vertrauen}>
+          <Sterne offer={o} lang />
+          {o.geprueft && <span className={s.siegel}><span><Icon name="shield-5b3fa8-18" /></span>Geprüfter Anbieter</span>}
+        </div>
       </div>
       <div className={s.tools}>
         <Vorlesen text={spokenText(o, { when: whenText(o, proposal?.date) })} />

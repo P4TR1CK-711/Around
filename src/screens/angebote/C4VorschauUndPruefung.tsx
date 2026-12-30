@@ -9,7 +9,7 @@ import { useStore } from '../../lib/store';
 import { useNav } from '../../nav';
 import { audienceText } from './parts/Audience';
 import { Notice } from './parts/Notice';
-import { formRoute, LIMIT_TEXT, NEW_KEY, previewOffer, publish } from './parts/offer';
+import { formRoute, NEW_KEY, previewOffer, publish } from './parts/offer';
 import { startFormFresh } from './parts/OfferForm';
 import { ScreenFrame, Spacer } from './parts/ScreenFrame';
 import { StepHeader } from './parts/StepHeader';
@@ -48,8 +48,8 @@ export default function C4VorschauUndPruefung() {
     startFormFresh();
     const id = publish(draft);
     if (!id) {
-      toast(LIMIT_TEXT);
-      return go('13-verein-uebersicht');
+      // Nur private Angebote haben ein Limit; der Grenz-Screen führt zu Privat Plus.
+      return go(formRoute[draft.kind]);
     }
     if (draft.id) {
       toast('Gespeichert.');

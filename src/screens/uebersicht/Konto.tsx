@@ -90,7 +90,7 @@ export default function Konto() {
     ],
     anbieter: [
       { icon: 'building-b35f00-20', title: 'Anbieter-Profil', sub: provider?.name || 'Angaben zu deinem Angebot', to: provider ? 'c1b-anbieter-profil' : 'c1-wer-bietet-an' },
-      { icon: 'euro-b35f00-18', title: 'Preise', sub: 'Was AROUND für Anbieter kostet', to: 'e1-preise-fuer-anbieter' },
+      { icon: 'euro-b35f00-18', title: 'Preise', sub: provider?.plan ? `Dein Plan: ${provider.plan}` : 'Was AROUND für Anbieter kostet', to: 'e1-preise-fuer-anbieter' },
     ],
   };
   const untertitel = { empfaenger: `Bekommt Vorschläge von ${userName(state)}`, angehoerige: 'Du suchst für andere aus', selbst: 'Du suchst für dich', anbieter: provider?.name || 'Anbieter' }[role];

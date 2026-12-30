@@ -1,3 +1,4 @@
+import { preis } from '../angebote/preise';
 import type { Link } from './shared';
 
 export const dashboardLogo: Link = { to: 'e1-preise-fuer-anbieter' };
@@ -70,5 +71,5 @@ export const handlungsbedarf = {
 
 export const dashboardLizenz = {
   icon: 'euro-b35f00-18',
-  text: 'Kommunen-Lizenz 1.200 € / Jahr · inkl. Quartiersberichte, eigene Angebote und Schulung für Senioren- und Familienbeauftragte',
+  text: `Kommunen-Lizenz ${preis.kommune} / Jahr · inkl. Quartiersberichte, eigene Angebote und Schulung für Senioren- und Familienbeauftragte`,
 };

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { addDays, allOffers, today } from '../../../lib/offers';
 import { getState, update, userName, type Draft, type ProviderKind, type Published } from '../../../lib/store';
+import { PLUS, preis } from '../../../data/angebote/preise';
 import { angebot } from '../../../lib/beispiel';
 import { galleryChoice } from './gallery';
 import { futureDate, type Rule } from '../../../lib/validate';
@@ -25,14 +26,20 @@ export const formRoute: Record<ProviderKind, string> = { privat: 'c2-privatperso
 
 // Gewählte Anbieterart für c1b; übersteht ein Neuladen.
 const KIND_KEY = 'around-anbieter-art';
-export const chooseKind = (kind: ProviderKind) => sessionStorage.setItem(KIND_KEY, kind);
+/** Auf der Preisseite gewählter bezahlter Plan, der erst mit der Anmeldung gebucht wird. */
+export const SIGNUP_KEY = 'around-plan-buchen';
+export const chooseKind = (kind: ProviderKind, plan?: string) => {
+  sessionStorage.setItem(KIND_KEY, kind);
+  if (plan) sessionStorage.setItem(SIGNUP_KEY, plan);
+  else sessionStorage.removeItem(SIGNUP_KEY);
+};
 export const chosenKind = (): ProviderKind => {
   const k = sessionStorage.getItem(KIND_KEY);
   return k === 'privat' || k === 'verein' || k === 'firma' || k === 'kommune' ? k : getState().provider?.kind ?? 'privat';
 };
 
-/** Merkt für die Preisseite, dass „Kommune“ vorgewählt sein soll. */
-export const KOMMUNE_KEY = 'around-preis-kommune';
+/** Merkt für die Preisseite, welcher Plan (Titel) vorgewählt sein soll. */
+export const PICK_KEY = 'around-preis-plan';
 
 /** Name, unter dem ein Angebot dieser Art erscheint. */
 export const orgName = (kind: ProviderKind) => {
@@ -44,9 +51,16 @@ const empty = (kind: ProviderKind): Draft => ({ kind, title: '', date: '', time:
 
 export const plaetze = (n: number) => `${n} ${n === 1 ? 'Platz' : 'Plätze'}`;
 
-/** Laut Preisseite: Privatpersonen haben höchstens 2 Angebote gleichzeitig. Bearbeiten geht immer. */
-export const limitReached = (kind: ProviderKind, id?: string) => kind === 'privat' && !id && getState().published.filter((p) => p.kind === 'privat').length >= 2;
-export const LIMIT_TEXT = 'Als Privatperson kannst du höchstens 2 Angebote gleichzeitig haben. Lösche eines, um ein neues zu erstellen.';
+/** So viele Angebote haben Privatpersonen kostenlos gleichzeitig. */
+export const FREE_OFFERS = 2;
+export const privateCount = () => getState().published.filter((p) => p.kind === 'privat').length;
+export const hasPlus = () => {
+  const p = getState().provider;
+  return p?.kind === 'privat' && p.plan === PLUS;
+};
+/** Laut Preisseite: mehr als 2 private Angebote gleichzeitig nur mit Privat Plus. Bearbeiten geht immer. */
+export const limitReached = (kind: ProviderKind, id?: string) => kind === 'privat' && !id && !hasPlus() && privateCount() >= FREE_OFFERS;
+export const LIMIT_TEXT = `Kostenlos sind höchstens ${FREE_OFFERS} Angebote gleichzeitig. Lösche eines oder buche ${PLUS} für ${preis.plus} pro Monat.`;
 
 /** Entwurf für eine Anbieterart: der gespeicherte, wenn er von derselben Art ist, sonst leer. Der Ort kommt aus dem Profil. */
 export const draftFor = (kind: ProviderKind): Draft => {

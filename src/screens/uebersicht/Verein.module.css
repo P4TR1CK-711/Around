@@ -73,6 +73,7 @@
   color: var(--linie);
   white-space: pre-wrap;
 }
+.geprueft { position: relative; font: 700 14px/19px var(--font-text); color: var(--weiss); }
 .pill {
   flex-shrink: 0;
   display: flex;
